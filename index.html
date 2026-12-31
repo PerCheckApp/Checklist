@@ -1069,7 +1069,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 }
 
 
-/* ===== v1.8.1: FIXED SHAPE BUTTON, SCALED CORNER ART, CLEAN CLOUD & SCROLL ===== */
+/* ===== v1.8.2: SEAMLESS 3-PIECE VERTICAL SCROLL, 6 CLEAN SHAPES ===== */
 /* 1. Zero-Clipping Clearance for Shape Pill */
 .daily-widget > .w-inner {
   padding-top: 36px !important;
@@ -1091,13 +1091,17 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   right: 0px !important;
 }
 
+/* 3-column grid for our 6 clean widget shapes */
+.wshape-grid { grid-template-columns: repeat(3, 1fr) !important; }
+@media (max-width: 480px) { .wshape-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+
 /* 2. Restored v1.5 Sticky Note (zero clipping on bottom-right buttons) */
 .daily-widget[data-wshape="sticky"] > .w-inner {
   clip-path: none !important;
   border-bottom-right-radius: 16px;
 }
 
-/* 3. Fixed-Aspect Mirrored Corner Artwork Overlays (SCALED UP, ZERO STRETCHING) */
+/* 3. Fixed-Aspect Mirrored Corner Artwork Overlays (ZERO STRETCHING) */
 .w-art-tl, .w-art-br {
   position: absolute;
   pointer-events: none;
@@ -1122,10 +1126,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   padding: 40px 22px 24px !important;
 }
 .daily-widget[data-wshape="dragon"] .w-art-tl {
-  top: -12px; left: -12px; width: 210px; height: 210px;
+  top: -12px; left: -12px; width: 200px; height: 200px;
 }
 .daily-widget[data-wshape="dragon"] .w-art-br {
-  bottom: -12px; right: -12px; width: 210px; height: 210px;
+  bottom: -12px; right: -12px; width: 200px; height: 200px;
 }
 .daily-widget[data-wshape="dragon"] > .w-inner > *:not(.w-art-tl):not(.w-art-br):not(.w-shape-btn) {
   position: relative; z-index: 5;
@@ -1143,44 +1147,50 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   padding: 40px 22px 24px !important;
 }
 .daily-widget[data-wshape="rose"] .w-art-tl {
-  top: -16px; left: -16px; width: 216px; height: 216px;
+  top: -16px; left: -16px; width: 206px; height: 206px;
 }
 .daily-widget[data-wshape="rose"] .w-art-br {
-  bottom: -16px; right: -16px; width: 216px; height: 216px;
+  bottom: -16px; right: -16px; width: 206px; height: 206px;
 }
 .daily-widget[data-wshape="rose"] > .w-inner > *:not(.w-art-tl):not(.w-art-br):not(.w-shape-btn) {
   position: relative; z-index: 5;
 }
 
-/* 4. SLICED ILLUSTRATED VERTICAL SCROLL WIDGET (Clean Caps + Roomier Body) */
+/* 4. SEAMLESS 3-PIECE VERTICAL SCROLL WIDGET (Pixel-Locked Top + Repeating Brocade Mid + Bot) */
+.daily-widget[data-wshape="scroll"] {
+  color: #2B241E;
+}
 .daily-widget[data-wshape="scroll"] .w-cap-top,
 .daily-widget[data-wshape="scroll"] .w-cap-bot {
-  display: flex !important;
-  justify-content: center;
+  display: block !important;
+  width: 100%;
+  line-height: 0;
   overflow: visible;
 }
 .daily-widget[data-wshape="scroll"] .w-cap-top img,
 .daily-widget[data-wshape="scroll"] .w-cap-bot img {
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  display: block;
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  margin: 0 !important;
   pointer-events: none;
 }
-.daily-widget[data-wshape="scroll"] .w-cap-top img { margin-bottom: -2px; }
-.daily-widget[data-wshape="scroll"] .w-cap-bot img { margin-top: -2px; }
 .daily-widget[data-wshape="scroll"] > .w-inner {
-  /* Shaft is 392/560 = 70% width -> 15% inset each side */
-  margin: 0 14.8% !important;
-  background: var(--w-bg);
-  border-left: 3px double #A83228 !important;
-  border-right: 3px double #A83228 !important;
-  box-shadow: inset 6px 0 0 rgba(168, 50, 40, 0.08), inset -6px 0 0 rgba(168, 50, 40, 0.08);
-  padding: 34px 14px 16px !important;
+  width: 100% !important;
+  margin: -1px 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  background-image: url('./art-scroll-mid-v2.png?v=182') !important;
+  background-size: 100% auto !important;
+  background-repeat: repeat-y !important;
+  background-position: top center !important;
+  /* Inner clear parchment is 490/800 = 61.25% -> 19.4% each side */
+  padding: 34px 20.5% 14px !important;
 }
 .daily-widget[data-wshape="scroll"] .w-shape-btn {
-  top: 6px !important;
-  right: 8px !important;
+  top: 4px !important;
+  right: 20.5% !important;
 }
 
 /* 5. FULL 4-SIDED DOUBLE-LINE PUFFY CLOUD FRAME (Generous Padding, Zero Overflow) */
@@ -1211,16 +1221,24 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
 @media (max-width: 580px) {
   .daily-widget[data-wshape="dragon"] .w-art-tl,
-  .daily-widget[data-wshape="dragon"] .w-art-br { width: 146px; height: 146px; top: -10px; left: -10px; }
+  .daily-widget[data-wshape="dragon"] .w-art-br { width: 142px; height: 142px; top: -10px; left: -10px; }
   .daily-widget[data-wshape="dragon"] .w-art-br { top: auto; left: auto; bottom: -10px; right: -10px; }
   .daily-widget[data-wshape="rose"] .w-art-tl,
-  .daily-widget[data-wshape="rose"] .w-art-br { width: 152px; height: 152px; top: -12px; left: -12px; }
+  .daily-widget[data-wshape="rose"] .w-art-br { width: 148px; height: 148px; top: -12px; left: -12px; }
   .daily-widget[data-wshape="rose"] .w-art-br { top: auto; left: auto; bottom: -12px; right: -12px; }
   .daily-widget[data-wshape="dragon"] > .w-inner,
   .daily-widget[data-wshape="rose"] > .w-inner { padding: 36px 14px 18px !important; }
-  .daily-widget[data-wshape="scroll"] .w-cap-top img,
-  .daily-widget[data-wshape="scroll"] .w-cap-bot img { width: 108%; max-width: none; margin-left: -4%; }
-  .daily-widget[data-wshape="scroll"] > .w-inner { margin: 0 11.5% !important; padding: 32px 10px 12px !important; }
+  /* Let the scroll bleed cleanly near screen edges on mobile for roomier text */
+  .daily-widget[data-wshape="scroll"] {
+    margin-left: -10px;
+    margin-right: -10px;
+  }
+  .daily-widget[data-wshape="scroll"] > .w-inner {
+    padding: 32px 20% 12px !important;
+  }
+  .daily-widget[data-wshape="scroll"] .w-shape-btn {
+    right: 20% !important;
+  }
   .daily-widget[data-wshape="cloud"] > .w-inner { padding: 42px 28px 34px !important; }
   .daily-widget[data-wshape="cloud"] .w-shape-btn { top: 14px !important; right: 24px !important; }
 }
@@ -2200,7 +2218,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v1.8.1</h2>
+      <h2>Welcome to Hibi Techo v1.8.2</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -2211,7 +2229,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       </div>
       <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);">
         <strong>Make It Yours</strong>
-        <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-muted);">Tap <strong>Shape</strong> on the top-right of <em>any</em> Daily Page widget to turn it into a <strong>Puffy Cloud, Vintage Scroll, Dragon Crest, Rose Plaque, Torn Sticky Note, Postage Stamp, or Archway</strong>—customized individually every single day.</p>
+        <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-muted);">Tap <strong>Shape</strong> on the top-right of <em>any</em> Daily Page widget to turn it into a <strong>Puffy Cloud, Vintage Scroll, Dragon Crest, Rose Plaque, Torn Sticky Note, or Puffy Cloud</strong>—customized individually every single day.</p>
       </div>
     </div>
     <div class="modal-foot" style="justify-content:space-between;">
@@ -2374,8 +2392,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     {
       id: "scroll", label: "Vintage Scroll",
       preview: `<svg viewBox="0 0 64 42"><rect x="11" y="10" width="42" height="22" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="6" width="54" height="6" rx="3" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="30" width="54" height="6" rx="3" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.8"/></svg>`,
-      top: `<img src="./art-scroll-top.png" alt="" loading="lazy">`,
-      bot: `<img src="./art-scroll-bot.png" alt="" loading="lazy">`
+      top: `<img src="./art-scroll-top-v2.png?v=182" alt="" loading="lazy">`,
+      bot: `<img src="./art-scroll-bot-v2.png?v=182" alt="" loading="lazy">`
     },
     {
       id: "dragon", label: "Dragon Frame",
@@ -2394,18 +2412,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       preview: `<svg viewBox="0 0 64 42"><path d="M10 8 L54 8 L54 29 L45 37 L10 37 Z" fill="#FFF7D6" stroke="currentColor" stroke-width="1.8"/><rect x="23" y="4" width="18" height="6" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.2"/></svg>`,
       top: `<svg viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M1 28 L1 12 L16 16 L32 11 L50 16 L68 11 L86 15 L104 11 L122 16 L142 11 L160 15 L180 11 L200 16 L220 11 L240 15 L260 11 L280 16 L300 11 L320 15 L340 11 L360 16 L380 11 L399 15 L399 28 Z" fill="var(--w-bg)"/><path d="M1 28 L1 12 L16 16 L32 11 L50 16 L68 11 L86 15 L104 11 L122 16 L142 11 L160 15 L180 11 L200 16 L220 11 L240 15 L260 11 L280 16 L300 11 L320 15 L340 11 L360 16 L380 11 L399 15 L399 28" fill="none" stroke="var(--w-stroke)" stroke-width="1.6" vector-effect="non-scaling-stroke"/><rect x="155" y="2" width="90" height="16" rx="2" fill="color-mix(in srgb, var(--accent) 26%, transparent)" stroke="color-mix(in srgb, var(--accent) 55%, transparent)" stroke-width="1.2" transform="rotate(-1.8 200 10)"/></svg>`,
       bot: ""
-    },
-    {
-      id: "stamp", label: "Postage Stamp",
-      preview: `<svg viewBox="0 0 64 42"><rect x="8" y="6" width="48" height="30" fill="var(--surface)" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><rect x="12" y="10" width="40" height="22" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 2"/></svg>`,
-      top: `<svg viewBox="0 0 400 14" preserveAspectRatio="none"><path d="M0 14 L0 6 Q10 0 20 6 Q30 0 40 6 Q50 0 60 6 Q70 0 80 6 Q90 0 100 6 Q110 0 120 6 Q130 0 140 6 Q150 0 160 6 Q170 0 180 6 Q190 0 200 6 Q210 0 220 6 Q230 0 240 6 Q250 0 260 6 Q270 0 280 6 Q290 0 300 6 Q310 0 320 6 Q330 0 340 6 Q350 0 360 6 Q370 0 380 6 Q390 0 400 6 L400 14 Z" fill="var(--w-bg)"/><path d="M0 6 Q10 0 20 6 Q30 0 40 6 Q50 0 60 6 Q70 0 80 6 Q90 0 100 6 Q110 0 120 6 Q130 0 140 6 Q150 0 160 6 Q170 0 180 6 Q190 0 200 6 Q210 0 220 6 Q230 0 240 6 Q250 0 260 6 Q270 0 280 6 Q290 0 300 6 Q310 0 320 6 Q330 0 340 6 Q350 0 360 6 Q370 0 380 6 Q390 0 400 6" fill="none" stroke="var(--w-stroke)" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`,
-      bot: `<svg viewBox="0 0 400 14" preserveAspectRatio="none"><path d="M0 0 L0 8 Q10 14 20 8 Q30 14 40 8 Q50 14 60 8 Q70 14 80 8 Q90 14 100 8 Q110 14 120 8 Q130 14 140 8 Q150 14 160 8 Q170 14 180 8 Q190 14 200 8 Q210 14 220 8 Q230 14 240 8 Q250 14 260 8 Q270 14 280 8 Q290 14 300 8 Q310 14 320 8 Q330 14 340 8 Q350 14 360 8 Q370 14 380 8 Q390 14 400 8 L400 0 Z" fill="var(--w-bg)"/><path d="M0 8 Q10 14 20 8 Q30 14 40 8 Q50 14 60 8 Q70 14 80 8 Q90 14 100 8 Q110 14 120 8 Q130 14 140 8 Q150 14 160 8 Q170 14 180 8 Q190 14 200 8 Q210 14 220 8 Q230 14 240 8 Q250 14 260 8 Q270 14 280 8 Q290 14 300 8 Q310 14 320 8 Q330 14 340 8 Q350 14 360 8 Q370 14 380 8 Q390 14 400 8" fill="none" stroke="var(--w-stroke)" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`
-    },
-    {
-      id: "arch", label: "Arch Window",
-      preview: `<svg viewBox="0 0 64 42"><path d="M12 36 L12 18 Q12 5 32 5 Q52 5 52 18 L52 36 Z" fill="var(--surface)" stroke="currentColor" stroke-width="2"/></svg>`,
-      top: `<svg viewBox="0 0 400 42" preserveAspectRatio="none"><path d="M4 42 L4 34 C4 12, 110 3, 200 3 C290 3, 396 12, 396 34 L396 42 Z" fill="var(--w-bg)"/><path d="M4 42 L4 34 C4 12, 110 3, 200 3 C290 3, 396 12, 396 34 L396 42" fill="none" stroke="var(--w-stroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M22 40 C22 18, 120 11, 200 11 C280 11, 378 18, 378 40" fill="none" stroke="color-mix(in srgb, var(--w-stroke) 45%, transparent)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>`,
-      bot: `<svg viewBox="0 0 400 18" preserveAspectRatio="none"><path d="M4 0 L396 0 L396 9 L400 9 L400 17 L0 17 L0 9 L4 9 Z" fill="var(--w-bg)"/><path d="M4 0 L4 9 L0 9 L0 17 L400 17 L400 9 L396 9 L396 0" fill="none" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`
     }
   ];
 
@@ -3496,8 +3502,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   function getWidgetStyleForDay(wid, log) {
     const dayOv = (log.widgetShapes && log.widgetShapes[wid]) || null;
     const defOv = (state.defaultWidgetShapes && state.defaultWidgetShapes[wid]) || null;
+    const rawShape = (dayOv && dayOv.shape) || (defOv && defOv.shape) || "paper";
+    const validShape = WIDGET_SHAPES.some(s => s.id === rawShape) ? rawShape : "paper";
     return {
-      shape: (dayOv && dayOv.shape) || (defOv && defOv.shape) || "paper",
+      shape: validShape,
       tint:  (dayOv && dayOv.tint)  || (defOv && defOv.tint)  || "auto"
     };
   }
@@ -3639,7 +3647,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       priorities: { shape: "sticky", tint: "cream" },
       habits:     { shape: "cloud",  tint: "sky" },
       timeline:   { shape: "scroll", tint: "parchment" },
-      macros:     { shape: "stamp",  tint: "sage" },
+      macros:     { shape: "paper",  tint: "sage" },
       timer:      { shape: "paper",  tint: "auto" },
       stamp:      { shape: "rose",   tint: "blush" },
       memo:       { shape: "dragon", tint: "obsidian" }
@@ -3823,9 +3831,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         { shape: "scroll", tint: "parchment" },
         { shape: "dragon", tint: "obsidian" },
         { shape: "rose",   tint: "blush" },
-        { shape: "sticky", tint: "cream" },
-        { shape: "stamp",  tint: "sage" },
-        { shape: "arch",   tint: "auto" }
+        { shape: "sticky", tint: "cream" }
       ];
       Object.keys(WIDGET_META).forEach((wid, idx) => {
         const pick = pool[Math.floor(Math.random() * pool.length)];

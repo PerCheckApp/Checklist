@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hibi-techo-v1-8-1';
+const CACHE_NAME = 'hibi-techo-v1-8-2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,8 +7,9 @@ const CORE_ASSETS = [
   './icon-512.png',
   './art-dragon-corner.png',
   './art-rose-corner.png',
-  './art-scroll-top.png',
-  './art-scroll-bot.png'
+  './art-scroll-top-v2.png',
+  './art-scroll-mid-v2.png',
+  './art-scroll-bot-v2.png'
 ];
 
 self.addEventListener('install', (event) => {
