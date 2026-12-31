@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-theme="emerald">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GritQuest — Flexible Discipline &amp; Iron RPG</title>
+
+<!-- PWA & Mobile App Meta Tags -->
+<meta name="theme-color" id="meta-theme-color" content="#0D1117" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="GritQuest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+
+<style>
+/* ===== THEME & MODE TOKENS (OBSIDIAN FORGE RPG) ===== */
+:root {
+  --bg: #0D1117;
+  --surface: #141B24;
+  --surface-2: #1C2532;
+  --surface-3: #253142;
+  --text: #F0F6FC;
+  --text-muted: #8B9BB4;
+  --border: #283548;
+  --accent: #10B981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-text: #06281E;
+  --gold: #F59E0B;
+  --gold-soft: rgba(245, 158, 11, 0.15);
+  --danger: #EF4444;
+  --danger-soft: rgba(239, 68, 68, 0.15);
+  --info: #38BDF8;
+  --info-soft: rgba(56, 189, 248, 0.15);
+  --purple: #A855F7;
+  --purple-soft: rgba(168, 85, 247, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 20px 54px rgba(0, 0, 0, 0.62);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* 5 RPG Color Themes (Dark) */
+[data-theme="indigo"]  { --accent:#818CF8; --accent-hover:#6366F1; --accent-soft:rgba(129,140,248,.16); --accent-text:#0E1030; }
+[data-theme="solar"]   { --accent:#F59E0B; --accent-hover:#D97706; --accent-soft:rgba(245,158,11,.16); --accent-text:#261602; }
+[data-theme="crimson"] { --accent:#F43F5E; --accent-hover:#E11D48; --accent-soft:rgba(244,63,94,.16); --accent-text:#FFFFFF; }
+[data-theme="arctic"]  { --accent:#38BDF8; --accent-hover:#0EA5E9; --accent-soft:rgba(56,189,248,.16); --accent-text:#052030; }
+
+/* Light Mode */
+[data-mode="light"] {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2F7;
+  --surface-3: #E2E8F0;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --border: #CBD5E1;
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: #DCFCE7;
+  --accent-text: #FFFFFF;
+  --gold: #D97706;
+  --gold-soft: #FEF3C7;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+  --info: #0284C7;
+  --info-soft: #E0F2FE;
+  --purple: #7C3AED;
+  --purple-soft: #EDE9FE;
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
+}
+[data-mode="light"][data-theme="indigo"]  { --accent:#4F46E5; --accent-hover:#4338CA; --accent-soft:#E0E7FF; }
+[data-mode="light"][data-theme="solar"]   { --accent:#D97706; --accent-hover:#B45309; --accent-soft:#FEF3C7; }
+[data-mode="light"][data-theme="crimson"] { --accent:#E11D48; --accent-hover:#BE123C; --accent-soft:#FFE4E6; }
+[data-mode="light"][data-theme="arctic"]  { --accent:#0284C7; --accent-hover:#0369A1; --accent-soft:#E0F2FE; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-display); line-height: 1.45; -webkit-font-smoothing: antialiased;
+  transition: background .2s ease, color .2s ease;
+}
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+/* Confetti Canvas */
+#confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; }
+
+/* Floating XP Popup */
+.xp-float {
+  position: fixed; z-index: 190; pointer-events: none;
+  font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-text); box-shadow: var(--shadow-md);
+  animation: xpRise 1.05s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes xpRise {
+  0%   { opacity: 0; transform: translate(-50%, 6px) scale(.85); }
+  18%  { opacity: 1; transform: translate(-50%, -8px) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -52px) scale(.95); }
+}
+@keyframes bossShake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-1deg); }
+  45% { transform: translateX(6px) rotate(1deg); }
+  70% { transform: translateX(-4px); }
+}
+.shake { animation: bossShake .36s ease; }
+
+/* ===== HEADER ===== */
+.app-header {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: max(10px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+}
+.header-inner {
+  max-width: 1180px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-emblem {
+  width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  display: grid; place-items: center; color: #0B1117; font-weight: 900;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.brand h1 { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -.02em; line-height: 1.05; }
+.brand-sub { display: block; font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.offline-badge {
+  display: none; padding: 2px 6px; border-radius: 6px; font-size: 9.5px; font-weight: 800;
+  background: var(--gold-soft); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+}
+.offline-badge.show { display: inline-block; }
+
+.header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.hud-pill {
+  display: inline-flex; align-items: center; gap: 5px; height: 33px; padding: 0 11px;
+  border-radius: 999px; font-size: 12px; font-weight: 800;
+  background: var(--surface-2); border: 1px solid var(--border); white-space: nowrap;
+}
+.hud-pill.lvl { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent); }
+.hud-pill.coins { background: var(--gold-soft); border-color: color-mix(in srgb, var(--gold) 40%, transparent); color: var(--gold); }
+
+.hdr-icon-group {
+  display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+  border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+}
+.hdr-icon-btn {
+  position: relative; width: 30px; height: 30px; border-radius: 999px;
+  display: grid; place-items: center; color: var(--text-muted); transition: background .15s, color .15s;
+}
+.hdr-icon-btn:hover { background: var(--surface-3); color: var(--text); }
+.hdr-icon-btn svg { width: 16px; height: 16px; }
+.theme-accent-dot {
+  position: absolute; bottom: 4px; right: 4px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--accent); border: 1.5px solid var(--surface-2);
+}
+
+/* Theme Popover */
+.theme-wrap { position: relative; }
+.theme-popover {
+  position: absolute; right: 0; top: 42px; width: 220px; padding: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); z-index: 60; display: none;
+}
+.theme-popover.open { display: block; }
+.theme-popover h4 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); }
+.theme-grid { display: grid; gap: 6px; }
+.theme-opt {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12.5px; font-weight: 700;
+}
+.theme-opt.active { border-color: var(--accent); background: var(--accent-soft); }
+.theme-dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+
+/* ===== NAVIGATION ===== */
+.nav-bar {
+  max-width: 1180px; margin: 14px auto 0; padding: 0 16px;
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+}
+.nav-bar::-webkit-scrollbar { display: none; }
+.tab-btn {
+  position: relative; padding: 9px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  color: var(--text-muted); background: transparent; border: 1px solid transparent; white-space: nowrap;
+  transition: all .15s;
+}
+.tab-btn:hover { color: var(--text); background: var(--surface-2); }
+.tab-btn.active { background: var(--accent); color: var(--accent-text); box-shadow: var(--shadow-sm); }
+
+.backup-dot {
+  display: none; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 0 2px var(--surface);
+  position: absolute; top: 4px; right: 6px;
+}
+.backup-dot.show { display: block; }
+
+/* ===== MAIN LAYOUT ===== */
+.main { max-width: 1180px; margin: 16px auto 64px; padding: 0 16px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
+}
+.card-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; gap: 7px; }
+.card-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); }
+
+.grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: start; }
+.grid-even { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+@media (max-width: 860px) { .grid-2, .grid-even { grid-template-columns: 1fr; } }
+
+/* Buttons & Inputs */
+.pill-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  transition: transform .12s, background .15s, border-color .15s; white-space: nowrap;
+}
+.pill-btn:hover { background: var(--surface-3); }
+.pill-btn:active { transform: scale(.97); }
+.pill-btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.pill-btn.primary:hover { background: var(--accent-hover); }
+.pill-btn.gold { background: var(--gold); color: #1A1002; border-color: var(--gold); }
+.pill-btn.danger { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, transparent); }
+.pill-btn.sm { padding: 5px 11px; font-size: 12px; }
+.pill-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.input, .select, .textarea {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  border-radius: var(--radius-sm); padding: 9px 12px; font-size: 13.5px; outline: none;
+}
+.input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.chip {
+  padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+}
+.chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+/* ===== HERO HUD BANNER ===== */
+.hero-hud {
+  background: linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--accent) 11%, var(--surface)) 100%);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+.hud-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hud-rank { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 800; }
+.hud-name { font-size: 20px; font-weight: 900; margin: 2px 0 0; }
+.xp-bar-wrap { margin-top: 12px; }
+.xp-bar-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+.bar-track { height: 10px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .35s ease; }
+.bar-fill.boss { background: linear-gradient(90deg, #EF4444, #F97316); }
+
+.hud-badges { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+.stat-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border);
+}
+.stat-badge.hot { background: var(--gold-soft); color: var(--gold); border-color: color-mix(in srgb, var(--gold) 35%, transparent); }
+.stat-badge.elixir { background: var(--purple-soft); color: var(--purple); border-color: color-mix(in srgb, var(--purple) 40%, transparent); }
+
+/* ===== WEEKLY BOSS MINI STRIP ===== */
+.boss-strip {
+  display: flex; align-items: center; gap: 14px; padding: 12px 14px;
+  border-radius: var(--radius); background: var(--surface); border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--border));
+  margin-bottom: 14px;
+}
+.boss-avatar-sm { width: 46px; height: 46px; border-radius: 12px; background: var(--danger-soft); display: grid; place-items: center; flex-shrink: 0; }
+.boss-strip-info { flex: 1; min-width: 0; }
+
+/* ===== HABIT CARDS + INLINE FOCUS/WORKOUT TIMER ===== */
+.habit-list { display: grid; gap: 10px; }
+.habit-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  transition: border-color .15s, background .15s;
+}
+.habit-card.done {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+}
+.habit-row { display: flex; align-items: center; gap: 11px; }
+.check-btn {
+  width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+  border: 2px solid var(--border); background: var(--surface);
+  display: grid; place-items: center; color: transparent; transition: all .15s;
+}
+.habit-card.done .check-btn { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.habit-meta { flex: 1; min-width: 0; }
+.habit-title { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.habit-card.done .habit-title span:first-child { text-decoration: line-through; opacity: .72; }
+.habit-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 3px; font-size: 11px; color: var(--text-muted); }
+.tag-pill {
+  padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+  background: var(--surface-3); color: var(--text-muted);
+}
+.tag-pill.stat { background: var(--info-soft); color: var(--info); }
+.tag-pill.xp { background: var(--gold-soft); color: var(--gold); }
+.tag-pill.core { background: var(--accent-soft); color: var(--accent); }
+
+.stepper { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px 5px; }
+.stepper button { width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); font-weight: 900; font-size: 14px; display: grid; place-items: center; }
+.stepper span { font-family: var(--font-mono); font-size: 12px; font-weight: 800; min-width: 42px; text-align: center; }
+
+/* Inline Timer Bar inside Timed Habit Cards */
+.inline-timer {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 10px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border);
+}
+.inline-timer.running { border-color: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
+.timer-clock { font-family: var(--font-mono); font-size: 15px; font-weight: 900; letter-spacing: .03em; display: flex; align-items: center; gap: 7px; }
+.timer-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+.inline-timer.running .timer-dot { background: var(--accent); animation: pulseDot 1s infinite; }
+@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+.timer-btns { display: flex; gap: 5px; align-items: center; }
+
+/* ===== IRON PLAN (8-WEEK WEIGHTLIFTING) ===== */
+.max-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+@media (max-width: 720px) { .max-grid { grid-template-columns: repeat(2, 1fr); } }
+.max-box {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 10px; display: flex; flex-direction: column; gap: 5px;
+}
+.max-box label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+.max-input-row { display: flex; align-items: center; gap: 5px; }
+.max-input-row input { width: 100%; font-family: var(--font-mono); font-weight: 900; font-size: 16px; padding: 6px 8px; }
+.max-proj { font-size: 11px; color: var(--accent); font-weight: 700; }
+
+.week-tabs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 12px 0; }
+@media (max-width: 640px) { .week-tabs { grid-template-columns: repeat(4, 1fr); } }
+.wk-btn {
+  padding: 8px 4px; border-radius: 9px; text-align: center; font-size: 12px; font-weight: 800;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+}
+.wk-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.wk-btn.complete { border-color: var(--accent); }
+
+.lift-day-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 760px) { .lift-day-grid { grid-template-columns: 1fr; } }
+.lift-day-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 13px; display: flex; flex-direction: column; gap: 10px;
+}
+.lift-day-card.done { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface-2)); }
+.set-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.set-chip {
+  padding: 7px 11px; border-radius: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  transition: all .14s;
+}
+.set-chip.checked { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.acc-list { font-size: 12px; color: var(--text-muted); padding-top: 8px; border-top: 1px dashed var(--border); display: grid; gap: 3px; }
+
+/* Rest Timer Floating Bar on Iron Plan */
+.rest-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 11px 14px; border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--info) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--info) 35%, var(--border));
+  margin-bottom: 12px;
+}
+
+/* ===== ARENA (BOSS, SHOP, ACHIEVEMENTS) ===== */
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+.shop-item {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 12px; display: flex; flex-direction: column; gap: 7px;
+}
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.ach-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 11px; display: flex; gap: 10px; align-items: flex-start; opacity: .62;
+}
+.ach-card.unlocked { opacity: 1; border-color: color-mix(in srgb, var(--gold) 50%, var(--border)); }
+
+/* ===== HERO (RADAR, N-DAY GRID, PHOTOS) ===== */
+.day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; margin-top: 10px; }
+.day-cell {
+  aspect-ratio: 1; border-radius: 7px; font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+  display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+}
+.day-cell.won { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.day-cell.shielded { background: var(--info-soft); color: var(--info); border-color: var(--info); }
+.day-cell.today { outline: 2px solid var(--gold); outline-offset: 1px; color: var(--text); }
+
+.photo-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.photo-slot {
+  aspect-ratio: 3/4; border-radius: var(--radius-sm); border: 1px dashed var(--border);
+  background: var(--surface-2); overflow: hidden; display: grid; place-items: center; position: relative;
+}
+.photo-slot img { width: 100%; height: 100%; object-fit: cover; transition: filter .2s; }
+.photo-slot img.blurred { filter: blur(18px); }
+.photo-lbl { position: absolute; bottom: 6px; left: 6px; background: rgba(0,0,0,.72); color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+
+/* ===== MODALS & TOAST ===== */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 90; background: rgba(6, 10, 16, .68);
+  backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  width: 100%; max-width: 560px; max-height: 88vh; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lg); overflow: hidden;
+}
+.modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.modal-head h2 { margin: 0; font-size: 18px; font-weight: 900; }
+.modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
+.modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+
+.toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; box-shadow: var(--shadow-lg);
+  opacity: 0; pointer-events: none; transition: all .2s; z-index: 180;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== MOBILE BOTTOM NAV ===== */
+.mobile-bottom-nav {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.mob-nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; max-width: 580px; margin: 0 auto; padding: 6px; }
+.mob-tab-btn {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 6px 2px; border-radius: 11px; color: var(--text-muted); font-size: 10px; font-weight: 700;
+}
+.mob-tab-btn svg { width: 19px; height: 19px; }
+.mob-tab-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+
+@media (max-width: 767px) {
+  .nav-bar { display: none; }
+  .mobile-bottom-nav { display: block; }
+  .brand-sub { display: none; }
+  .main { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <h1>GritQuest</h1>
+          <span id="offline-badge" class="offline-badge">Offline</span>
+        </div>
+        <span class="brand-sub">Flexible Discipline &amp; Iron RPG</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="hud-pill lvl" id="hdr-lvl">Lv. 1</div>
+      <div class="hud-pill coins" id="hdr-coins">&#129689; 0</div>
+      <div class="hdr-icon-group">
+        <button class="hdr-icon-btn" id="btn-sound" title="Toggle Sound FX" aria-label="Toggle Sound FX"></button>
+        <div class="theme-wrap">
+          <button class="hdr-icon-btn" id="btn-theme-menu" title="RPG Theme" aria-label="RPG Theme">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            <span class="theme-accent-dot"></span>
+          </button>
+          <div class="theme-popover" id="theme-popover">
+            <h4>Forge Theme</h4>
+            <div class="theme-grid" id="theme-options"></div>
+          </div>
+        </div>
+        <button class="hdr-icon-btn" id="btn-mode-toggle" title="Dark / Light Mode" aria-label="Dark / Light Mode"></button>
+        <button class="hdr-icon-btn" id="btn-open-welcome" title="Guide & PWA Install" aria-label="Guide">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9.75 9.25a2.25 2.25 0 114.08 1.3c-.44.63-1.08.96-1.45 1.45-.25.33-.38.7-.38 1.25M12 16.5h.01"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Main sections">
+  <button class="tab-btn active" data-tab="quests">Quests (Today)</button>
+  <button class="tab-btn" data-tab="iron">Iron Plan (8-Wk Lift)</button>
+  <button class="tab-btn" data-tab="arena">Arena &amp; Shop</button>
+  <button class="tab-btn" data-tab="hero">Hero &amp; Progress</button>
+  <button class="tab-btn" data-tab="loadout">
+    Loadout &amp; Data
+    <span class="backup-dot" id="backup-dot-desk" title="Backup recommended"></span>
+  </button>
+</nav>
+
+<main class="main">
+
+  <!-- ===== TAB 1: QUESTS (TODAY + INLINE TIMERS) ===== -->
+  <section id="tab-quests" class="panel active">
+    <div class="card hero-hud">
+      <div class="hud-top">
+        <div>
+          <div class="hud-rank" id="hud-rank">NOVICE INITIATE</div>
+          <div class="hud-name" id="hud-title">Day 1 of 75 &bull; Flex Mode</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="pill-btn sm" id="btn-open-presets">Protocol Presets</button>
+          <button class="pill-btn sm primary" id="btn-add-habit">+ New Quest</button>
+        </div>
+      </div>
+      <div class="xp-bar-wrap">
+        <div class="xp-bar-meta">
+          <span id="hud-xp-text">0 / 200 XP</span>
+          <span id="hud-today-pct">0% Today</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="hud-xp-fill" style="width:0%"></div></div>
+      </div>
+      <div class="hud-badges">
+        <span class="stat-badge hot" id="badge-streak">&#128293; 0d Streak (1.0x XP)</span>
+        <span class="stat-badge" id="badge-shields">&#128737; 2 Grace Shields</span>
+        <span class="stat-badge elixir" id="badge-elixir" style="display:none;">&#9889; 2x XP Elixir Active</span>
+        <select id="rule-mode-select" class="select" style="padding:3px 9px;font-size:11.5px;font-weight:700;border-radius:999px;">
+          <option value="flex">Rule: Flex Mode (Grace Shields)</option>
+          <option value="80">Rule: 80% Rule (Win at 80%)</option>
+          <option value="strict">Rule: Strict 75 (100% Core)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Weekly Boss Mini Strip -->
+    <div class="boss-strip" id="boss-strip">
+      <div class="boss-avatar-sm" id="boss-mini-svg"></div>
+      <div class="boss-strip-info">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:13.5px;" id="boss-mini-name">The Procrastination Drake</strong>
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:var(--danger);" id="boss-mini-hp">300 / 300 HP</span>
+        </div>
+        <div class="bar-track" style="margin-top:5px;height:8px;"><div class="bar-fill boss" id="boss-mini-bar" style="width:100%"></div></div>
+      </div>
+      <button class="pill-btn sm" data-jump="arena">Arena &rarr;</button>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <!-- Quick Custom Focus Timer -->
+        <div class="card" style="padding:12px 14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:13.5px;">&#9201; Quick Focus / Workout Timer</strong>
+              <div style="font-size:11.5px;color:var(--text-muted);">Stand-alone session timer (+15 XP on finish)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span id="qtimer-clock" style="font-family:var(--font-mono);font-size:16px;font-weight:900;min-width:56px;text-align:center;">25:00</span>
+              <button class="pill-btn sm primary" id="btn-qtimer-toggle">Start</button>
+              <button class="pill-btn sm" id="btn-qtimer-reset">Reset</button>
+            </div>
+          </div>
+          <div class="chip-row" style="margin-top:8px;">
+            <button class="chip" data-qmin="10">10m</button>
+            <button class="chip" data-qmin="20">20m</button>
+            <button class="chip active" data-qmin="25">25m</button>
+            <button class="chip" data-qmin="45">45m</button>
+            <button class="chip" data-qmin="60">60m</button>
+          </div>
+        </div>
+
+        <!-- Daily Quests List -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <h2 class="card-title">Today's Discipline Quests</h2>
+            <div class="chip-row">
+              <button class="chip active" data-stack-filter="all">All</button>
+              <button class="chip" data-stack-filter="Morning">Morning</button>
+              <button class="chip" data-stack-filter="Midday">Midday</button>
+              <button class="chip" data-stack-filter="Evening">Evening</button>
+            </div>
+          </div>
+          <div class="habit-list" id="today-habits"></div>
+        </div>
+      </div>
+
+      <div>
+        <!-- Daily Bonus Quests -->
+        <div class="card">
+          <h2 class="card-title">&#9876; Daily Bonus Bounties</h2>
+          <p class="card-sub">Complete conditions to claim bonus XP &amp; Grit Coins.</p>
+          <div class="habit-list" id="daily-bounties" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- End-of-Day Summary -->
+        <div class="card">
+          <h2 class="card-title">&#127942; Daily Campaign Check</h2>
+          <p class="card-sub" id="day-verdict-sub">Complete your quests to lock in today's victory and extend your streak.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button class="pill-btn primary" id="btn-complete-day" style="flex:1;">Claim Day Victory</button>
+            <button class="pill-btn" id="btn-use-shield" title="Use a Grace Shield to protect today's streak">Use Grace Shield</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAB 2: IRON PLAN (8-WEEK WEIGHTLIFTING) ===== -->
+  <section id="tab-iron" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h2 class="card-title">&#127947; 8-Week Progressive Overload Plan</h2>
+          <p class="card-sub">Enter your current 1-Rep Maxes (max outs). Working weights auto-scale across all 8 weeks.</p>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <select id="iron-unit" class="select" style="padding:6px 10px;font-size:12px;font-weight:800;">
+            <option value="lbs">Units: lbs (round 5)</option>
+            <option value="kg">Units: kg (round 2.5)</option>
+          </select>
+          <button class="pill-btn sm" id="btn-toggle-1rm-calc">1RM Estimator</button>
+        </div>
+      </div>
+
+      <!-- Optional 1RM Estimator Drawer -->
+      <div id="calc-1rm-box" style="display:none;margin-top:12px;padding:12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);">
+        <strong style="font-size:12.5px;">Don't know your true 1RM? Estimate it (Epley Formula):</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;">
+          <select id="calc-lift" class="select" style="padding:7px 10px;font-size:12.5px;">
+            <option value="bench">Bench Press</option>
+            <option value="squat">Back Squat</option>
+            <option value="deadlift">Deadlift</option>
+            <option value="ohp">Overhead Press</option>
+          </select>
+          <input type="number" id="calc-wt" class="input" placeholder="Weight (e.g. 185)" style="width:130px;padding:7px 10px;">
+          <input type="number" id="calc-reps" class="input" placeholder="Reps (e.g. 5)" min="1" max="15" style="width:105px;padding:7px 10px;">
+          <button class="pill-btn sm primary" id="btn-apply-1rm">Calculate &amp; Apply</button>
+          <span id="calc-result" style="font-family:var(--font-mono);font-size:12.5px;font-weight:800;color:var(--accent);"></span>
+        </div>
+      </div>
+
+      <!-- 4 Core Lift Max Inputs -->
+      <div class="max-grid">
+        <div class="max-box">
+          <label for="max-bench">Bench Press 1RM</label>
+          <div class="max-input-row">
+            <input type="number" id="max-bench" class="input" min="20" max="1000" step="5" value="185">
+            <span class="iron-u-lbl" style="font-size:12px;font-weight:800;color:var(--text-muted);">lbs</span>
+          </div>
+          <span class="max-proj" id="proj-bench">Wk 8 Target: 195 lbs</span>
+        </div>
+        <div class="max-box">
+          <label for="max-squat">Back Squat 1RM</label>
+          <div class="max-input-row">
+            <input type="number" id="max-squat" class="input" min="20" max="1200" step="5" value="245">
+            <span class="iron-u-lbl" style="font-size:12px;font-weight:800;color:var(--text-muted);">lbs</span>
+          </div>
+          <span class="max-proj" id="proj-squat">Wk 8 Target: 260 lbs</span>
+        </div>
+        <div class="max-box">
+          <label for="max-deadlift">Deadlift 1RM</label>
+          <div class="max-input-row">
+            <input type="number" id="max-deadlift" class="input" min="20" max="1500" step="5" value="315">
+            <span class="iron-u-lbl" style="font-size:12px;font-weight:800;color:var(--text-muted);">lbs</span>
+          </div>
+          <span class="max-proj" id="proj-deadlift">Wk 8 Target: 330 lbs</span>
+        </div>
+        <div class="max-box">
+          <label for="max-ohp">Overhead Press 1RM</label>
+          <div class="max-input-row">
+            <input type="number" id="max-ohp" class="input" min="20" max="600" step="5" value="115">
+            <span class="iron-u-lbl" style="font-size:12px;font-weight:800;color:var(--text-muted);">lbs</span>
+          </div>
+          <span class="max-proj" id="proj-ohp">Wk 8 Target: 120 lbs</span>
+        </div>
+      </div>
+
+      <!-- 8-Week Progress Bar -->
+      <div class="xp-bar-wrap">
+        <div class="xp-bar-meta">
+          <span id="iron-prog-text">0 / 32 Sessions Completed</span>
+          <span id="iron-phase-label" style="color:var(--accent);">Week 1: Hypertrophy Base (70%)</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="iron-prog-bar" style="width:0%"></div></div>
+      </div>
+
+      <!-- Week 1 to 8 Selector -->
+      <div class="week-tabs" id="iron-week-tabs"></div>
+    </div>
+
+    <!-- Built-in Rest Timer Bar -->
+    <div class="rest-bar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <strong style="font-size:13px;">&#9201; Set Rest Timer</strong>
+        <span id="rest-clock" style="font-family:var(--font-mono);font-size:17px;font-weight:900;color:var(--info);">01:30</span>
+        <label style="font-size:11.5px;color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+          <input type="checkbox" id="rest-auto" checked> Auto-start on set tap
+        </label>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button class="pill-btn sm" data-rest="60">60s</button>
+        <button class="pill-btn sm" data-rest="90">90s</button>
+        <button class="pill-btn sm" data-rest="120">2m</button>
+        <button class="pill-btn sm" data-rest="180">3m</button>
+        <button class="pill-btn sm danger" id="btn-rest-stop">Stop</button>
+      </div>
+    </div>
+
+    <!-- 4 Lifting Days for Selected Week -->
+    <div class="lift-day-grid" id="iron-days-grid"></div>
+  </section>
+
+  <!-- ===== TAB 3: ARENA (BOSS, SHOP, ACHIEVEMENTS) ===== -->
+  <section id="tab-arena" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <span style="font-size:11px;font-weight:800;color:var(--danger);text-transform:uppercase;letter-spacing:.07em;">Weekly Boss Encounter</span>
+            <h2 class="card-title" id="boss-full-name" style="margin-top:2px;">The Procrastination Drake</h2>
+          </div>
+          <span class="stat-badge hot" id="boss-slain-count">0 Slain</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;margin:14px 0;flex-wrap:wrap;">
+          <div id="boss-full-svg" style="width:92px;height:92px;border-radius:16px;background:var(--danger-soft);display:grid;place-items:center;flex-shrink:0;"></div>
+          <div style="flex:1;min-width:190px;">
+            <p id="boss-desc" style="margin:0 0 10px;font-size:13px;color:var(--text-muted);"></p>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:5px;">
+              <span>Boss Health</span>
+              <span style="font-family:var(--font-mono);color:var(--danger);" id="boss-full-hp">300 / 300 HP</span>
+            </div>
+            <div class="bar-track" style="height:12px;"><div class="bar-fill boss" id="boss-full-bar" style="width:100%"></div></div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:7px;">Every completed quest deals <strong>15–25 DMG</strong>. Completing an Iron Plan lift day deals <strong>40 DMG</strong>!</div>
+          </div>
+        </div>
+        <button class="pill-btn gold" id="btn-claim-boss" style="display:none;width:100%;">Claim Boss Bounty (+150 XP &amp; +80 Coins) &amp; Summon Next</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 class="card-title">&#128722; Grit Coin Shop</h2>
+          <span class="hud-pill coins" id="shop-coins">&#129689; 0</span>
+        </div>
+        <p class="card-sub">Spend hard-earned coins on tactical power-ups or real-life rewards.</p>
+        <div class="shop-grid" id="shop-grid"></div>
+        <div style="display:flex;gap:6px;margin-top:12px;">
+          <input type="text" id="custom-rew-name" class="input" placeholder="Add real-life reward (e.g. Cheat Meal)" style="flex:1;">
+          <input type="number" id="custom-rew-cost" class="input" value="120" min="10" step="10" style="width:82px;">
+          <button class="pill-btn primary sm" id="btn-add-reward">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">&#127941; Achievements &amp; Bounties</h2>
+      <p class="card-sub">Unlock milestones across habits, streaks, bosses, and your 8-week Iron Plan.</p>
+      <div class="ach-grid" id="ach-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== TAB 4: HERO & PROGRESS ===== -->
+  <section id="tab-hero" class="panel">
+    <div class="grid-even">
+      <div class="card">
+        <h2 class="card-title">&#128737; 6-Stat Hero Radar</h2>
+        <p class="card-sub">Stats grow automatically from completed quests &amp; Iron Plan lifts.</p>
+        <div id="radar-wrap" style="display:grid;place-items:center;margin:10px 0;"></div>
+        <div id="stat-pills" class="chip-row" style="justify-content:center;"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 class="card-title">&#128247; Progress Check-In Photos</h2>
+          <label style="font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="photo-blur-toggle"> Privacy Blur
+          </label>
+        </div>
+        <p class="card-sub">Stored 100% locally &amp; compressed on your device.</p>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <label class="pill-btn sm primary" style="cursor:pointer;">
+            Upload Today's Photo
+            <input type="file" id="photo-file" accept="image/*" style="display:none;">
+          </label>
+          <button class="pill-btn sm" id="btn-clear-photos">Clear Photos</button>
+        </div>
+        <div class="photo-compare">
+          <div class="photo-slot" id="photo-first"><span style="font-size:12px;color:var(--text-muted);">Day 1 Photo</span></div>
+          <div class="photo-slot" id="photo-latest"><span style="font-size:12px;color:var(--text-muted);">Latest Photo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-even">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 class="card-title" id="grid-title">&#128197; 75-Day Campaign Grid</h2>
+          <span style="font-size:11.5px;color:var(--text-muted);" id="grid-summary">0 Days Won</span>
+        </div>
+        <div class="day-grid" id="campaign-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">&#128221; Daily Reflection Log (+20 XP)</h2>
+        <p class="card-sub">Log your mood &amp; win of the day.</p>
+        <div class="chip-row" style="margin:10px 0;" id="mood-chips">
+          <button class="chip active" data-mood="Locked In">&#128293; Locked In</button>
+          <button class="chip" data-mood="Steady">&#9989; Steady</button>
+          <button class="chip" data-mood="Tired">&#128564; Tired</button>
+          <button class="chip" data-mood="Grinding">&#9876; Grinding</button>
+        </div>
+        <textarea id="journal-text" class="textarea" rows="4" style="width:100%;" placeholder="What went well today? What's the focus tomorrow?"></textarea>
+        <button class="pill-btn primary" id="btn-save-journal" style="margin-top:10px;">Save Reflection (+20 XP)</button>
+        <div id="journal-history" style="margin-top:12px;display:grid;gap:7px;max-height:180px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAB 5: LOADOUT & DATA ===== -->
+  <section id="tab-loadout" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <h2 class="card-title">&#128218; Habit Quest Vault</h2>
+          <p class="card-sub">Toggle curated habits into your active daily loadout (timed quests include inline timers).</p>
+        </div>
+        <div class="chip-row" id="vault-cat-chips"></div>
+      </div>
+      <div class="shop-grid" id="vault-grid" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="grid-even">
+      <div class="card">
+        <h2 class="card-title">&#128241; Install as Offline App (PWA)</h2>
+        <p class="card-sub">GritQuest works 100% offline with zero subscriptions or accounts.</p>
+        <ul style="font-size:13px;color:var(--text-muted);padding-left:18px;display:grid;gap:6px;margin:10px 0;">
+          <li><strong>iPhone / iPad (Safari):</strong> Tap the <em>Share</em> icon &rarr; <em>Add to Home Screen</em>.</li>
+          <li><strong>Android (Chrome):</strong> Tap the <em>&#8942; Menu</em> &rarr; <em>Install App</em> or <em>Add to Home Screen</em>.</li>
+          <li><strong>Desktop (Chrome / Edge):</strong> Click the install icon in the right side of the address bar.</li>
+        </ul>
+        <button class="pill-btn primary sm" id="btn-pwa-install" style="display:none;">Install GritQuest Now</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">&#128190; Print, Backup &amp; Sample Hero</h2>
+        <p class="card-sub" id="backup-status-line">All data is stored privately on this device.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="pill-btn primary sm" id="btn-exp-json">Export JSON Backup</button>
+          <label class="pill-btn sm" style="cursor:pointer;">
+            Restore JSON
+            <input type="file" id="imp-json-file" accept=".json,application/json" style="display:none;">
+          </label>
+          <button class="pill-btn sm" id="btn-exp-html">Printable Wall Tracker</button>
+          <button class="pill-btn sm" id="btn-exp-csv">Export CSV Log</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+          <button class="pill-btn sm gold" id="btn-load-sample">Load Sample Hero (Lv. 5)</button>
+          <button class="pill-btn sm danger" id="btn-reset-all">Reset All Data</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Protocol Presets Modal -->
+<div class="modal-backdrop" id="modal-presets">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Choose a Discipline Protocol</h2>
+      <button class="pill-btn sm" data-close="modal-presets">&times;</button>
+    </div>
+    <div class="modal-body" id="presets-list"></div>
+  </div>
+</div>
+
+<!-- Add Custom Habit Modal -->
+<div class="modal-backdrop" id="modal-habit">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head">
+      <h2>Create Custom Quest</h2>
+      <button class="pill-btn sm" data-close="modal-habit">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <label style="font-size:12px;font-weight:700;">Quest Name</label>
+        <input type="text" id="nh-name" class="input" style="width:100%;margin-top:4px;" placeholder="e.g. 45-Min Weightlifting or 10k Steps">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-size:12px;font-weight:700;">RPG Stat</label>
+          <select id="nh-stat" class="select" style="width:100%;margin-top:4px;">
+            <option value="STR">STR (Strength)</option>
+            <option value="CON">CON (Vitality)</option>
+            <option value="INT">INT (Mind)</option>
+            <option value="WIS">WIS (Wisdom)</option>
+            <option value="CHA">CHA (Social/Create)</option>
+            <option value="WIL">WIL (Willpower)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Time Stack</label>
+          <select id="nh-stack" class="select" style="width:100%;margin-top:4px;">
+            <option value="Morning">Morning</option>
+            <option value="Midday">Midday</option>
+            <option value="Evening">Evening</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-size:12px;font-weight:700;">Inline Timer (Minutes, 0 = none)</label>
+          <input type="number" id="nh-mins" class="input" style="width:100%;margin-top:4px;" value="0" min="0" max="180">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Target Count (1 = checkbox)</label>
+          <input type="number" id="nh-target" class="input" style="width:100%;margin-top:4px;" value="1" min="1" max="20">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-size:12px;font-weight:700;">XP Reward</label>
+          <input type="number" id="nh-xp" class="input" style="width:100%;margin-top:4px;" value="25" min="10" max="100" step="5">
+        </div>
+        <div style="display:flex;align-items:flex-end;padding-bottom:6px;">
+          <label style="font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="nh-core" checked> Core Habit (Required)
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="pill-btn" data-close="modal-habit">Cancel</button>
+      <button class="pill-btn primary" id="btn-save-habit">Add Quest</button>
+    </div>
+  </div>
+</div>
+
+<!-- Welcome Modal -->
+<div class="modal-backdrop" id="modal-welcome">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-head">
+      <h2>Welcome to GritQuest</h2>
+      <button class="pill-btn sm" data-close="modal-welcome">&times;</button>
+    </div>
+    <div class="modal-body" style="font-size:13.5px;">
+      <p style="margin:0;">A 100% offline self-improvement RPG inspired by 75 Hard—but flexible enough for real life.</p>
+      <div style="padding:11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+        <strong>&#9201; Inline Focus &amp; Workout Timers</strong>
+        <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-muted);">Timed quests run right on the card and auto-complete with chimes &amp; XP when the clock hits 00:00.</p>
+      </div>
+      <div style="padding:11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+        <strong>&#127947; 8-Week Iron Plan</strong>
+        <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-muted);">Plug in your current 1RM maxes for Bench, Squat, Deadlift, and OHP to get an 8-week progressive overload plan with a built-in rest timer.</p>
+      </div>
+      <div style="padding:11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+        <strong>&#128737; Flex Mode &amp; Boss Battles</strong>
+        <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-muted);">Earn XP, Grit Coins, and Grace Shields so one busy day doesn't wipe out your momentum.</p>
+      </div>
+    </div>
+    <div class="modal-foot" style="justify-content:space-between;">
+      <button class="pill-btn" id="btn-welcome-fresh">Start Fresh (Lv. 1)</button>
+      <button class="pill-btn primary" id="btn-welcome-sample">Load Sample Hero (Lv. 5)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Fixed Bottom Nav -->
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+  <div class="mob-nav-grid">
+    <button class="mob-tab-btn active" data-mob-tab="quests">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span>Quests</span>
+    </button>
+    <button class="mob-tab-btn" data-mob-tab="iron">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg>
+      <span>Iron Plan</span>
+    </button>
+    <button class="mob-tab-btn" data-mob-tab="arena">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      <span>Arena</span>
+    </button>
+    <button class="mob-tab-btn" data-mob-tab="hero">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg>
+      <span>Hero</span>
+    </button>
+    <button class="mob-tab-btn" data-mob-tab="loadout">
+      <span class="backup-dot" id="backup-dot-mob" style="top:4px;right:12px;"></span>
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Loadout</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== 1. DATA & PRESETS =====
+  const STORAGE_KEY = "gritquest_v2_state";
+
+  const THEMES = [
+    { id: "emerald", name: "Emerald Forge", color: "#10B981" },
+    { id: "indigo",  name: "Cyber Indigo",  color: "#818CF8" },
+    { id: "solar",   name: "Solar Gold",    color: "#F59E0B" },
+    { id: "crimson", name: "Crimson Iron",  color: "#F43F5E" },
+    { id: "arctic",  name: "Arctic Frost",  color: "#38BDF8" }
+  ];
+
+  const RANKS = [
+    "Novice Initiate", "Iron Apprentice", "Steady Vanguard", "Discipline Knight",
+    "Forge Captain", "Relentless Warden", "Titan of Grit", "Ascended Legend"
+  ];
+
+  const BOSSES = [
+    { id: "drake", name: "The Procrastination Drake", maxHp: 300, desc: "Feeds on 'I will start Monday.' Every completed quest scorches its scales.", color: "#EF4444" },
+    { id: "golem", name: "The Burnout Golem", maxHp: 380, desc: "Heavy stone giant forged from zero sleep and skipped recovery. Steady consistency shatters it.", color: "#F97316" },
+    { id: "hydra", name: "The Distraction Hydra", maxHp: 460, desc: "Every time you doomscroll, another head grows. Deep focus timers deal critical damage.", color: "#A855F7" }
+  ];
+
+  const VAULT_HABITS = [
+    { id:"v1",  name:"45-Min Strength / Workout", stat:"STR", stack:"Morning", mins:45, target:1, xp:35, core:true,  cat:"Body" },
+    { id:"v2",  name:"10,000 Steps / Outdoor Walk", stat:"CON", stack:"Midday",  mins:30, target:1, xp:30, core:true,  cat:"Body" },
+    { id:"v3",  name:"Hit Daily Protein & Macros",  stat:"CON", stack:"Evening", mins:0,  target:1, xp:25, core:true,  cat:"Nutrition" },
+    { id:"v4",  name:"Hydration (8 Glasses)",       stat:"CON", stack:"Midday",  mins:0,  target:8, xp:20, core:true,  cat:"Nutrition" },
+    { id:"v5",  name:"Read 10 Pages Non-Fiction",   stat:"INT", stack:"Evening", mins:15, target:1, xp:25, core:true,  cat:"Mind" },
+    { id:"v6",  name:"25-Min Deep Work Sprint",     stat:"INT", stack:"Morning", mins:25, target:1, xp:30, core:false, cat:"Mind" },
+    { id:"v7",  name:"10-Min Mindfulness / Breath", stat:"WIS", stack:"Morning", mins:10, target:1, xp:20, core:false, cat:"Mind" },
+    { id:"v8",  name:"No Junk Food / Zero Alcohol", stat:"WIL", stack:"Evening", mins:0,  target:1, xp:30, core:true,  cat:"Discipline" },
+    { id:"v9",  name:"Phone-Free First 30 Mins",    stat:"WIL", stack:"Morning", mins:30, target:1, xp:25, core:false, cat:"Discipline" },
+    { id:"v10", name:"15-Min Mobility & Stretch",   stat:"STR", stack:"Evening", mins:15, target:1, xp:20, core:false, cat:"Body" },
+    { id:"v11", name:"Create / Ship 1 Thing",       stat:"CHA", stack:"Midday",  mins:30, target:1, xp:35, core:false, cat:"Create" },
+    { id:"v12", name:"Sleep 7.5+ Hours",            stat:"WIS", stack:"Evening", mins:0,  target:1, xp:25, core:false, cat:"Body" }
+  ];
+
+  const PRESETS = [
+    {
+      id: "75soft", name: "75 Soft (Flexible)", days: 75, rule: "flex",
+      desc: "45m workout, protein/clean eating, hydration, 10 pages reading, plus Grace Shields.",
+      habitIds: ["v1","v2","v3","v4","v5"]
+    },
+    {
+      id: "75medium", name: "75 Medium (80% Rule)", days: 75, rule: "80",
+      desc: "Balanced grit: workout, walk, nutrition, reading, mindfulness. Win the day at 80%.",
+      habitIds: ["v1","v2","v3","v4","v5","v7"]
+    },
+    {
+      id: "75hard", name: "75 Hard Classic", days: 75, rule: "strict",
+      desc: "Zero compromises: 100% Core quests required daily to protect the streak.",
+      habitIds: ["v1","v2","v3","v4","v5","v8"]
+    },
+    {
+      id: "monk30", name: "Monk Mode 30", days: 30, rule: "flex",
+      desc: "30-day sprint: Deep Work, Phone-Free Morning, Workout, Reading, No Junk.",
+      habitIds: ["v1","v6","v9","v5","v8"]
+    }
+  ];
+
+  // 8-Week Periodized Weightlifting Structure
+  const IRON_WEEKS = [
+    { w:1, phase:"Hypertrophy Base",  pct:0.70,  sets:4, reps:"8",  note:"Controlled tempo, leave 2-3 reps in reserve." },
+    { w:2, phase:"Volume Build",      pct:0.725, sets:4, reps:"8",  note:"Add a slight jump while keeping crisp bar speed." },
+    { w:3, phase:"Strength Intro",    pct:0.775, sets:4, reps:"6",  note:"Transition into heavier strength sets. Rest 2 min." },
+    { w:4, phase:"Strength Push",     pct:0.80,  sets:4, reps:"6",  note:"Solid bracing on every rep. Eat high protein." },
+    { w:5, phase:"Heavy Power",       pct:0.825, sets:5, reps:"4",  note:"5 heavy sets of 4. Rest 2-3 min between sets." },
+    { w:6, phase:"Peak Intensity",    pct:0.875, sets:5, reps:"3",  note:"Peak heavy triples. Focus on explosive drive." },
+    { w:7, phase:"Deload & Prime",    pct:0.65,  sets:3, reps:"5",  note:"Active recovery week so your CNS peaks for Week 8." },
+    { w:8, phase:"PR Max-Out Week",   pct:1.05,  sets:5, reps:"PR", note:"Ramp up: 50%x5, 70%x3, 85%x1, 95%x1, then 105% New PR!" }
+  ];
+
+  const IRON_SPLIT = [
+    { day:1, lift:"bench",    title:"Day 1: Bench Press (Push)",    acc:["Incline DB Press — 3×10", "Cable Flyes — 3×12", "Tricep Rope Pushdowns — 3×12"] },
+    { day:2, lift:"squat",    title:"Day 2: Back Squat (Legs)",       acc:["Romanian Deadlift — 3×10", "Walking Lunges — 3×12/leg", "Hanging Knee Raises — 3×15"] },
+    { day:3, lift:"ohp",      title:"Day 3: Overhead Press (Upper)",  acc:["Pull-Ups / Lat Pulldown — 3×10", "DB Lateral Raises — 3×15", "Barbell / DB Curls — 3×12"] },
+    { day:4, lift:"deadlift", title:"Day 4: Deadlift (Pull)",         acc:["Barbell / Chest-Supported Row — 3×10", "Face Pulls — 3×15", "Farmer's Carries — 3×40s"] }
+  ];
+
+  const ACHIEVEMENTS = [
+    { id:"a1",  name:"First Blood",      desc:"Complete your first daily quest",          coins:25, check: s => s.totalQuestsDone >= 1 },
+    { id:"a2",  name:"3-Day Spark",      desc:"Reach a 3-day active streak",              coins:40, check: s => s.streak >= 3 },
+    { id:"a3",  name:"Iron Will (7d)",   desc:"Reach a 7-day active streak",              coins:80, check: s => s.streak >= 7 },
+    { id:"a4",  name:"Level 5 Hero",     desc:"Reach Hero Level 5",                       coins:100, check: s => getLevelInfo(s.xp).level >= 5 },
+    { id:"a5",  name:"Boss Slayer",      desc:"Defeat your first Weekly Boss",            coins:100, check: s => s.bossesSlain >= 1 },
+    { id:"a6",  name:"First Iron Session",desc:"Complete 1 workout in the 8-Week Iron Plan",coins:40, check: s => countIronSessions(s) >= 1 },
+    { id:"a7",  name:"Halfway to Peak",  desc:"Complete 16 sessions in the 8-Week Iron Plan",coins:120, check: s => countIronSessions(s) >= 16 },
+    { id:"a8",  name:"PR Crusher",       desc:"Log a new Personal Record in Week 8",      coins:150, check: s => s.prsLogged >= 1 },
+    { id:"a9",  name:"Timer Tactician",  desc:"Finish an inline focus/workout timer",     coins:45, check: s => s.timersFinished >= 1 },
+    { id:"a10", name:"Reflective Mind",  desc:"Save 3 daily reflection logs",             coins:40, check: s => s.journal.length >= 3 },
+    { id:"a11", name:"Shopkeeper's Pal", desc:"Buy an item from the Grit Coin Shop",      coins:30, check: s => s.shopBuys >= 1 },
+    { id:"a12", name:"Unbreakable 30",   desc:"Win 30 campaign days",                     coins:200, check: s => Object.values(s.days).filter(v => v === "won").length >= 30 }
+  ];
+
+  // ===== 2. STATE MANAGEMENT =====
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  }
+
+  function defaultState() {
+    return {
+      mode: "dark", theme: "emerald", sound: true, seenWelcome: false,
+      ruleMode: "flex", targetDays: 75, currentDay: 1, lastActiveDate: todayKey(),
+      xp: 0, coins: 60, streak: 0, shields: 2, elixirActive: false,
+      stats: { STR: 10, CON: 10, INT: 10, WIS: 10, CHA: 10, WIL: 10 },
+      habits: VAULT_HABITS.slice(0, 5).map(h => ({ ...h })),
+      todayProgress: {}, // habitId -> count
+      bountiesClaimed: {}, // key -> true
+      bossIndex: 0, bossHp: BOSSES[0].maxHp, bossesSlain: 0,
+      days: {}, // dayNum -> 'won' | 'shielded'
+      journal: [], // {date, mood, text}
+      photos: { first: null, latest: null },
+      customRewards: [{ id: "cr1", name: "Guilt-Free Movie Night", cost: 120 }],
+      claimedAch: {},
+      totalQuestsDone: 0, timersFinished: 0, shopBuys: 0, prsLogged: 0,
+      iron: {
+        unit: "lbs",
+        week: 1,
+        maxes: { bench: 185, squat: 245, deadlift: 315, ohp: 115 },
+        sets: {}, // "w1-d1": [true, false, ...]
+        completedDays: {} // "w1-d1": true
+      },
+      editsSinceBackup: 0, lastBackupAt: 0
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      const base = defaultState();
+      return {
+        ...base, ...parsed,
+        stats: { ...base.stats, ...(parsed.stats || {}) },
+        photos: { ...base.photos, ...(parsed.photos || {}) },
+        iron: {
+          ...base.iron, ...(parsed.iron || {}),
+          maxes: { ...base.iron.maxes, ...((parsed.iron && parsed.iron.maxes) || {}) },
+          sets: (parsed.iron && parsed.iron.sets) || {},
+          completedDays: (parsed.iron && parsed.iron.completedDays) || {}
+        }
+      };
+    } catch (e) { return defaultState(); }
+  }
+
+  let state = loadState();
+
+  // Roll over daily progress if new calendar day
+  if (state.lastActiveDate !== todayKey()) {
+    state.todayProgress = {};
+    state.bountiesClaimed = {};
+    state.lastActiveDate = todayKey();
+  }
+
+  function saveState(countEdit = true) {
+    if (countEdit) state.editsSinceBackup = (state.editsSinceBackup || 0) + 1;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateBackupUI();
+  }
+
+  // ===== 3. AUDIO FX & CONFETTI =====
+  let audioCtx = null;
+  function playTone(freqs, dur = 0.12, type = "triangle") {
+    if (!state.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + idx * 0.08);
+        osc.stop(audioCtx.currentTime + idx * 0.08 + dur + 0.02);
+      });
+    } catch (e) {}
+  }
+
+  const confCanvas = document.getElementById("confetti-canvas");
+  const confCtx = confCanvas.getContext("2d");
+  let particles = [];
+  function fireConfetti(count = 45) {
+    confCanvas.width = window.innerWidth;
+    confCanvas.height = window.innerHeight;
+    const colors = ["#10B981", "#F59E0B", "#38BDF8", "#F43F5E", "#A855F7"];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: window.innerWidth * (0.25 + Math.random() * 0.5),
+        y: window.innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -Math.random() * 10 - 3,
+        size: 5 + Math.random() * 5,
+        color: colors[i % colors.length],
+        life: 70 + Math.random() * 35
+      });
+    }
+    if (particles.length === count) requestAnimationFrame(tickConfetti);
+  }
+  function tickConfetti() {
+    confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.life--;
+      confCtx.fillStyle = p.color;
+      confCtx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+    });
+    if (particles.length) requestAnimationFrame(tickConfetti);
+  }
+
+  function floatXP(text, x, y) {
+    const el = document.createElement("div");
+    el.className = "xp-float";
+    el.textContent = text;
+    el.style.left = (x || window.innerWidth / 2) + "px";
+    el.style.top = (y || 140) + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1100);
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+  }
+
+  // ===== 4. RPG MATH =====
+  function getLevelInfo(xp) {
+    let level = 1, needed = 200, rem = Math.max(0, xp);
+    while (rem >= needed) { rem -= needed; level++; needed = Math.round(needed * 1.25); }
+    const rank = RANKS[Math.min(RANKS.length - 1, Math.floor((level - 1) / 2))];
+    return { level, cur: rem, needed, pct: Math.min(100, Math.round((rem / needed) * 100)), rank };
+  }
+
+  function getMultiplier() {
+    const base = Math.min(2.0, 1 + Math.floor(state.streak / 3) * 0.1);
+    return +(base * (state.elixirActive ? 2 : 1)).toFixed(1);
+  }
+
+  function awardRewards(baseXp, baseCoins, statKey, bossDmg, ev) {
+    const mult = getMultiplier();
+    const xpGain = Math.round(baseXp * mult);
+    const prevLvl = getLevelInfo(state.xp).level;
+    state.xp = Math.max(0, state.xp + xpGain);
+    state.coins = Math.max(0, state.coins + baseCoins);
+    if (statKey && state.stats[statKey] !== undefined) {
+      state.stats[statKey] = Math.max(10, state.stats[statKey] + (baseXp > 0 ? 4 : -4));
+    }
+    if (bossDmg > 0 && state.bossHp > 0) {
+      state.bossHp = Math.max(0, state.bossHp - bossDmg);
+      const strip = document.getElementById("boss-strip");
+      if (strip) { strip.classList.remove("shake"); void strip.offsetWidth; strip.classList.add("shake"); }
+    }
+    const newLvl = getLevelInfo(state.xp).level;
+    if (xpGain > 0) {
+      playTone(newLvl > prevLvl ? [523, 659, 784, 1046] : [523, 659], 0.14);
+      if (newLvl > prevLvl) { fireConfetti(70); showToast(`LEVEL UP! You reached Level ${newLvl}!`); }
+      floatXP(`+${xpGain} XP · +${baseCoins}c`, ev && ev.clientX, ev && ev.clientY);
+    }
+  }
+
+  function countIronSessions(s) {
+    return Object.values((s.iron && s.iron.completedDays) || {}).filter(Boolean).length;
+  }
+
+  // ===== 5. INLINE HABIT TIMERS & QUICK FOCUS TIMER =====
+  // Map of habitId -> { remainingSec, running, endAt }
+  const habitTimers = {};
+  let qTimer = { totalSec: 25 * 60, remainingSec: 25 * 60, running: false, endAt: 0 };
+  let restTimer = { remainingSec: 90, running: false, endAt: 0 };
+
+  function fmtClock(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+  }
+
+  setInterval(() => {
+    const now = Date.now();
+    // Update inline habit timers
+    Object.keys(habitTimers).forEach(hid => {
+      const t = habitTimers[hid];
+      if (!t.running) return;
+      t.remainingSec = Math.max(0, (t.endAt - now) / 1000);
+      const el = document.getElementById("htimer-" + hid);
+      if (el) el.textContent = fmtClock(t.remainingSec);
+      if (t.remainingSec <= 0) {
+        t.running = false;
+        const h = state.habits.find(x => x.id === hid);
+        if (h) {
+          t.remainingSec = h.mins * 60;
+          state.timersFinished = (state.timersFinished || 0) + 1;
+          completeHabitDirect(hid);
+          playTone([587, 784, 987, 1174], 0.18);
+          fireConfetti(55);
+          showToast(`Timer Done! "${h.name}" auto-completed!`);
+        }
+      }
+    });
+
+    // Update quick focus timer
+    if (qTimer.running) {
+      qTimer.remainingSec = Math.max(0, (qTimer.endAt - now) / 1000);
+      const qc = document.getElementById("qtimer-clock");
+      if (qc) qc.textContent = fmtClock(qTimer.remainingSec);
+      if (qTimer.remainingSec <= 0) {
+        qTimer.running = false;
+        qTimer.remainingSec = qTimer.totalSec;
+        document.getElementById("btn-qtimer-toggle").textContent = "Start";
+        state.timersFinished = (state.timersFinished || 0) + 1;
+        awardRewards(15, 10, "INT", 15);
+        saveState(true); renderAll();
+        fireConfetti(40);
+        showToast("Focus Timer Complete! +15 XP & +10 Coins");
+      }
+    }
+
+    // Update Iron Plan rest timer
+    if (restTimer.running) {
+      restTimer.remainingSec = Math.max(0, (restTimer.endAt - now) / 1000);
+      const rc = document.getElementById("rest-clock");
+      if (rc) rc.textContent = fmtClock(restTimer.remainingSec);
+      if (restTimer.remainingSec <= 0) {
+        restTimer.running = false;
+        playTone([660, 880, 660, 880], 0.14, "sine");
+        showToast("Rest Over! Hit your next set!");
+      }
+    }
+  }, 250);
+
+  function completeHabitDirect(hid, ev) {
+    const h = state.habits.find(x => x.id === hid);
+    if (!h) return;
+    const cur = state.todayProgress[hid] || 0;
+    if (cur >= h.target) return;
+    state.todayProgress[hid] = h.target;
+    state.totalQuestsDone++;
+    awardRewards(h.xp, Math.round(h.xp * 0.5), h.stat, 20, ev);
+    saveState(true);
+    renderAll();
+  }
+
+  // ===== 6. APPEARANCE & HEADER =====
+  function applyAppearance() {
+    document.documentElement.setAttribute("data-mode", state.mode);
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const modeBtn = document.getElementById("btn-mode-toggle");
+    modeBtn.innerHTML = state.mode === "dark"
+      ? `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`
+      : `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
+    const sndBtn = document.getElementById("btn-sound");
+    sndBtn.innerHTML = state.sound
+      ? `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>`
+      : `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>`;
+    const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    const meta = document.getElementById("meta-theme-color");
+    if (meta && bg) meta.setAttribute("content", bg);
+
+    document.getElementById("theme-options").innerHTML = THEMES.map(t => `
+      <button class="theme-opt ${state.theme === t.id ? "active" : ""}" data-theme-pick="${t.id}">
+        <span>${t.name}</span><span class="theme-dot" style="background:${t.color};"></span>
+      </button>`).join("");
+  }
+
+  function updateBackupUI() {
+    const remind = (state.editsSinceBackup || 0) >= 15;
+    document.getElementById("backup-dot-desk").classList.toggle("show", remind);
+    document.getElementById("backup-dot-mob").classList.toggle("show", remind);
+    const el = document.getElementById("backup-status-line");
+    if (el) {
+      el.textContent = remind
+        ? `${state.editsSinceBackup} unsaved edits — JSON backup recommended!`
+        : (state.lastBackupAt ? `Last backup: ${new Date(state.lastBackupAt).toLocaleDateString()}` : "All data is stored privately on this device.");
+    }
+  }
+
+  // ===== 7. RENDER QUESTS TAB =====
+  let activeStackFilter = "all";
+
+  function todayCompletionPct() {
+    if (!state.habits.length) return 0;
+    const done = state.habits.filter(h => (state.todayProgress[h.id] || 0) >= h.target).length;
+    return Math.round((done / state.habits.length) * 100);
+  }
+
+  function bossSvgMarkup(boss, size = 32) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4L40 14V30L24 44L8 30V14L24 4Z" fill="${boss.color}" fill-opacity="0.2" stroke="${boss.color}" stroke-width="2.6"/>
+      <circle cx="18" cy="21" r="3" fill="${boss.color}"/><circle cx="30" cy="21" r="3" fill="${boss.color}"/>
+      <path d="M16 31C19 28 29 28 32 31" stroke="${boss.color}" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function renderQuests() {
+    const lvl = getLevelInfo(state.xp);
+    const pct = todayCompletionPct();
+    document.getElementById("hdr-lvl").textContent = `Lv. ${lvl.level}`;
+    document.getElementById("hdr-coins").innerHTML = `&#129689; ${state.coins}`;
+    document.getElementById("hud-rank").textContent = lvl.rank.toUpperCase();
+    const ruleLabel = state.ruleMode === "strict" ? "Strict 75" : (state.ruleMode === "80" ? "80% Rule" : "Flex Mode");
+    document.getElementById("hud-title").textContent = `Day ${state.currentDay} of ${state.targetDays} · ${ruleLabel}`;
+    document.getElementById("hud-xp-text").textContent = `${lvl.cur} / ${lvl.needed} XP (Lv. ${lvl.level})`;
+    document.getElementById("hud-today-pct").textContent = `${pct}% Today`;
+    document.getElementById("hud-xp-fill").style.width = lvl.pct + "%";
+    document.getElementById("badge-streak").innerHTML = `&#128293; ${state.streak}d Streak (${getMultiplier()}x XP)`;
+    document.getElementById("badge-shields").innerHTML = `&#128737; ${state.shields} Grace Shields`;
+    document.getElementById("badge-elixir").style.display = state.elixirActive ? "inline-flex" : "none";
+    document.getElementById("rule-mode-select").value = state.ruleMode;
+
+    // Boss strip
+    const boss = BOSSES[state.bossIndex % BOSSES.length];
+    const bhpPct = Math.round((state.bossHp / boss.maxHp) * 100);
+    document.getElementById("boss-mini-svg").innerHTML = bossSvgMarkup(boss, 30);
+    document.getElementById("boss-mini-name").textContent = state.bossHp <= 0 ? `${boss.name} (DEFEATED!)` : boss.name;
+    document.getElementById("boss-mini-hp").textContent = `${state.bossHp} / ${boss.maxHp} HP`;
+    document.getElementById("boss-mini-bar").style.width = bhpPct + "%";
+
+    // Habits list
+    const list = state.habits.filter(h => activeStackFilter === "all" || h.stack === activeStackFilter);
+    const box = document.getElementById("today-habits");
+    if (!list.length) {
+      box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">No quests in this stack yet. Add one or switch to All.</div>`;
+    } else {
+      box.innerHTML = list.map(h => {
+        const cur = state.todayProgress[h.id] || 0;
+        const done = cur >= h.target;
+        if (h.mins > 0 && !habitTimers[h.id]) {
+          habitTimers[h.id] = { remainingSec: h.mins * 60, running: false, endAt: 0 };
+        }
+        const t = habitTimers[h.id];
+        const timerHtml = h.mins > 0 ? `
+          <div class="inline-timer ${t.running ? "running" : ""}">
+            <div class="timer-clock">
+              <span class="timer-dot"></span>
+              <span id="htimer-${h.id}">${fmtClock(t.remainingSec)}</span>
+            </div>
+            <div class="timer-btns">
+              <button class="pill-btn sm ${t.running ? "gold" : "primary"}" data-ht-toggle="${h.id}">${t.running ? "Pause" : "Start Timer"}</button>
+              <button class="pill-btn sm" data-ht-plus="${h.id}">+1m</button>
+              <button class="pill-btn sm" data-ht-reset="${h.id}">Reset</button>
+            </div>
+          </div>` : "";
+
+        const stepperHtml = h.target > 1 ? `
+          <div class="stepper">
+            <button data-step-dec="${h.id}">&minus;</button>
+            <span>${cur}/${h.target}</span>
+            <button data-step-inc="${h.id}">+</button>
+          </div>` : "";
+
+        return `
+          <div class="habit-card ${done ? "done" : ""}">
+            <div class="habit-row">
+              <button class="check-btn" data-toggle-habit="${h.id}" aria-label="Toggle ${h.name}">&#10003;</button>
+              <div class="habit-meta">
+                <div class="habit-title">
+                  <span>${h.name}</span>
+                  ${h.core ? `<span class="tag-pill core">CORE</span>` : `<span class="tag-pill">BONUS</span>`}
+                </div>
+                <div class="habit-tags">
+                  <span class="tag-pill stat">${h.stat}</span>
+                  <span class="tag-pill xp">+${h.xp} XP</span>
+                  <span>${h.stack}</span>
+                </div>
+              </div>
+              ${stepperHtml}
+              <button class="pill-btn sm" style="padding:4px 8px;color:var(--text-muted);" data-del-habit="${h.id}" title="Remove">&times;</button>
+            </div>
+            ${timerHtml}
+          </div>`;
+      }).join("");
+    }
+
+    // Daily Bonus Bounties
+    const doneCount = state.habits.filter(h => (state.todayProgress[h.id] || 0) >= h.target).length;
+    const bounties = [
+      { id:"b1", title:"Warm-Up Strike", desc:"Complete at least 2 quests today", ready: doneCount >= 2, xp:25, coins:15 },
+      { id:"b2", title:"Halfway Grit",   desc:"Reach 50%+ daily completion",      ready: pct >= 50,      xp:35, coins:20 },
+      { id:"b3", title:"Perfect Sweep",  desc:"Complete 100% of today's quests",  ready: pct === 100 && state.habits.length > 0, xp:60, coins:35 }
+    ];
+    document.getElementById("daily-bounties").innerHTML = bounties.map(b => {
+      const claimed = Boolean(state.bountiesClaimed[b.id]);
+      return `
+        <div class="habit-card ${claimed ? "done" : ""}" style="padding:10px 12px;">
+          <div class="habit-row">
+            <div class="habit-meta">
+              <div class="habit-title"><span>${b.title}</span></div>
+              <div class="habit-tags"><span>${b.desc}</span><span class="tag-pill xp">+${b.xp} XP · +${b.coins}c</span></div>
+            </div>
+            <button class="pill-btn sm ${claimed ? "" : (b.ready ? "gold" : "")}" data-claim-bounty="${b.id}" data-bxp="${b.xp}" data-bc="${b.coins}" ${(!b.ready || claimed) ? "disabled" : ""}>
+              ${claimed ? "Claimed" : (b.ready ? "Claim" : "Locked")}
+            </button>
+          </div>
+        </div>`;
+    }).join("");
+
+    // Day Victory button state
+    const alreadyWon = Boolean(state.days[state.currentDay]);
+    const btnDay = document.getElementById("btn-complete-day");
+    btnDay.textContent = alreadyWon ? `Day ${state.currentDay} Logged — Advance to Day ${state.currentDay + 1}` : `Claim Day ${state.currentDay} Victory`;
+  }
+
+  // ===== 8. RENDER IRON PLAN (8-WEEK WEIGHTLIFTING) =====
+  function roundWeight(val, unit) {
+    const step = unit === "kg" ? 2.5 : 5;
+    return Math.max(step, Math.round(val / step) * step);
+  }
+
+  function renderIronPlan() {
+    const u = state.iron.unit;
+    document.getElementById("iron-unit").value = u;
+    document.querySelectorAll(".iron-u-lbl").forEach(el => el.textContent = u);
+    ["bench", "squat", "deadlift", "ohp"].forEach(k => {
+      const inp = document.getElementById("max-" + k);
+      if (document.activeElement !== inp) inp.value = state.iron.maxes[k];
+      const target = roundWeight(state.iron.maxes[k] * 1.05, u);
+      document.getElementById("proj-" + k).textContent = `Wk 8 PR Target: ${target} ${u}`;
+    });
+
+    const totalDone = countIronSessions(state);
+    document.getElementById("iron-prog-text").textContent = `${totalDone} / 32 Sessions Completed`;
+    document.getElementById("iron-prog-bar").style.width = Math.round((totalDone / 32) * 100) + "%";
+
+    const curW = IRON_WEEKS[state.iron.week - 1];
+    document.getElementById("iron-phase-label").textContent = `Week ${curW.w}: ${curW.phase} (${Math.round(curW.pct * 100)}%)`;
+
+    document.getElementById("iron-week-tabs").innerHTML = IRON_WEEKS.map(wk => {
+      const wDone = IRON_SPLIT.every(d => state.iron.completedDays[`w${wk.w}-d${d.day}`]);
+      return `<button class="wk-btn ${state.iron.week === wk.w ? "active" : ""} ${wDone ? "complete" : ""}" data-iron-wk="${wk.w}">
+        W${wk.w}${wDone ? " &#10003;" : ""}
+      </button>`;
+    }).join("");
+
+    document.getElementById("iron-days-grid").innerHTML = IRON_SPLIT.map(d => {
+      const key = `w${curW.w}-d${d.day}`;
+      const max = Number(state.iron.maxes[d.lift]) || 135;
+      const workWt = roundWeight(max * curW.pct, u);
+      const savedSets = state.iron.sets[key] || Array(curW.sets).fill(false);
+      const isDone = Boolean(state.iron.completedDays[key]);
+
+      let setLabels = [];
+      if (curW.w === 8) {
+        setLabels = [
+          `50% ${roundWeight(max*0.50, u)}×5`,
+          `70% ${roundWeight(max*0.70, u)}×3`,
+          `85% ${roundWeight(max*0.85, u)}×1`,
+          `95% ${roundWeight(max*0.95, u)}×1`,
+          `PR ${workWt}×1`
+        ];
+      } else {
+        for (let i = 0; i < curW.sets; i++) setLabels.push(`S${i+1}: ${workWt}×${curW.reps}`);
+      }
+
+      const prBtn = curW.w === 8 ? `
+        <button class="pill-btn sm gold" data-log-pr="${d.lift}" data-pr-val="${workWt}">
+          Log New ${d.lift.toUpperCase()} PR (${workWt} ${u})
+        </button>` : "";
+
+      return `
+        <div class="lift-day-card ${isDone ? "done" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <strong style="font-size:14.5px;">${d.title}</strong>
+              <div style="font-size:12px;color:var(--accent);font-weight:800;margin-top:2px;">
+                ${curW.w === 8 ? `Peak Test → Target ${workWt} ${u}` : `${curW.sets} Sets × ${curW.reps} Reps @ ${workWt} ${u} (${Math.round(curW.pct*100)}%)`}
+              </div>
+            </div>
+            <span class="tag-pill ${isDone ? "core" : "xp"}">${isDone ? "DONE" : "+60 XP"}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);">${curW.note}</div>
+          <div class="set-chips">
+            ${setLabels.map((lbl, idx) => `
+              <button class="set-chip ${savedSets[idx] ? "checked" : ""}" data-set-key="${key}" data-set-idx="${idx}" data-set-total="${curW.sets}">
+                ${savedSets[idx] ? "&#10003; " : ""}${lbl}
+              </button>`).join("")}
+          </div>
+          ${prBtn}
+          <div class="acc-list">
+            <strong style="font-size:11px;color:var(--text);text-transform:uppercase;letter-spacing:.05em;">Accessories</strong>
+            ${d.acc.map(a => `<span>&bull; ${a}</span>`).join("")}
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  // ===== 9. RENDER ARENA =====
+  function renderArena() {
+    const boss = BOSSES[state.bossIndex % BOSSES.length];
+    document.getElementById("boss-full-name").textContent = boss.name;
+    document.getElementById("boss-desc").textContent = boss.desc;
+    document.getElementById("boss-slain-count").textContent = `${state.bossesSlain} Slain`;
+    document.getElementById("boss-full-svg").innerHTML = bossSvgMarkup(boss, 64);
+    document.getElementById("boss-full-hp").textContent = `${state.bossHp} / ${boss.maxHp} HP`;
+    document.getElementById("boss-full-bar").style.width = Math.round((state.bossHp / boss.maxHp) * 100) + "%";
+    document.getElementById("btn-claim-boss").style.display = state.bossHp <= 0 ? "inline-flex" : "none";
+
+    document.getElementById("shop-coins").innerHTML = `&#129689; ${state.coins}`;
+    const items = [
+      { id:"shield", name:"Grace Shield",    cost:100, desc:"Protects your streak on a tough or busy day." },
+      { id:"elixir", name:"2x XP Elixir",    cost:75,  desc:"Doubles all XP earned for the rest of today." },
+      { id:"chest",  name:"Mystery Chest",   cost:60,  desc:"Win 30–140 Coins, a Shield, or +80 Bonus XP." },
+      ...state.customRewards.map(r => ({ id:"cust:"+r.id, name:r.name, cost:r.cost, desc:"Your custom real-life reward." }))
+    ];
+    document.getElementById("shop-grid").innerHTML = items.map(it => `
+      <div class="shop-item">
+        <strong style="font-size:13.5px;">${it.name}</strong>
+        <p style="margin:0;font-size:12px;color:var(--text-muted);flex:1;">${it.desc}</p>
+        <button class="pill-btn sm ${state.coins >= it.cost ? "gold" : ""}" data-buy="${it.id}" data-cost="${it.cost}" ${state.coins < it.cost ? "disabled" : ""}>
+          Buy · ${it.cost} Coins
+        </button>
+      </div>`).join("");
+
+    document.getElementById("ach-grid").innerHTML = ACHIEVEMENTS.map(a => {
+      const unlocked = a.check(state);
+      const claimed = Boolean(state.claimedAch[a.id]);
+      return `
+        <div class="ach-card ${unlocked ? "unlocked" : ""}">
+          <div style="font-size:20px;">${unlocked ? "&#127942;" : "&#128274;"}</div>
+          <div style="flex:1;min-width:0;">
+            <strong style="font-size:13px;">${a.name}</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);">${a.desc}</div>
+            <div style="margin-top:6px;">
+              ${claimed ? `<span class="tag-pill core">Claimed +${a.coins}c</span>`
+                : (unlocked ? `<button class="pill-btn sm gold" data-claim-ach="${a.id}" data-ac="${a.coins}">Claim +${a.coins}c</button>`
+                : `<span class="tag-pill">+${a.coins} Coins</span>`)}
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  // ===== 10. RENDER HERO & PROGRESS =====
+  function renderHero() {
+    // 6-Stat SVG Radar
+    const keys = ["STR", "CON", "INT", "WIS", "CHA", "WIL"];
+    const maxVal = Math.max(50, ...keys.map(k => state.stats[k] || 10));
+    const cx = 115, cy = 115, R = 82;
+    const pt = (i, frac) => {
+      const a = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+      return [cx + Math.cos(a) * R * frac, cy + Math.sin(a) * R * frac];
+    };
+    const rings = [0.33, 0.66, 1].map(f =>
+      `<polygon points="${keys.map((_,i)=>pt(i,f).map(n=>n.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="var(--border)" stroke-width="1"/>`
+    ).join("");
+    const axes = keys.map((_,i) => {
+      const [x,y] = pt(i, 1);
+      return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>`;
+    }).join("");
+    const polyPts = keys.map((k,i) => pt(i, Math.min(1, (state.stats[k]||10)/maxVal)).map(n=>n.toFixed(1)).join(",")).join(" ");
+    const labels = keys.map((k,i) => {
+      const [x,y] = pt(i, 1.22);
+      return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text)">${k}</text>`;
+    }).join("");
+    document.getElementById("radar-wrap").innerHTML = `
+      <svg width="230" height="230" viewBox="0 0 230 230">
+        ${rings}${axes}
+        <polygon points="${polyPts}" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-width="2.2"/>
+        ${labels}
+      </svg>`;
+    document.getElementById("stat-pills").innerHTML = keys.map(k => `<span class="tag-pill stat">${k}: ${state.stats[k]}</span>`).join("");
+
+    // Campaign Grid
+    const won = Object.values(state.days).filter(v => v === "won").length;
+    document.getElementById("grid-title").innerHTML = `&#128197; ${state.targetDays}-Day Campaign Grid`;
+    document.getElementById("grid-summary").textContent = `${won} Won · Day ${state.currentDay}/${state.targetDays}`;
+    let cells = "";
+    for (let d = 1; d <= state.targetDays; d++) {
+      const st = state.days[d] || "";
+      cells += `<div class="day-cell ${st} ${d === state.currentDay ? "today" : ""}">${d}</div>`;
+    }
+    document.getElementById("campaign-grid").innerHTML = cells;
+
+    // Photos
+    const blurCls = document.getElementById("photo-blur-toggle").checked ? "blurred" : "";
+    document.getElementById("photo-first").innerHTML = state.photos.first
+      ? `<img src="${state.photos.first}" class="${blurCls}" alt="Day 1"><span class="photo-lbl">Day 1</span>`
+      : `<span style="font-size:12px;color:var(--text-muted);">Day 1 Photo</span>`;
+    document.getElementById("photo-latest").innerHTML = state.photos.latest
+      ? `<img src="${state.photos.latest}" class="${blurCls}" alt="Latest"><span class="photo-lbl">Latest</span>`
+      : `<span style="font-size:12px;color:var(--text-muted);">Latest Photo</span>`;
+
+    // Journal
+    document.getElementById("journal-history").innerHTML = state.journal.slice(0, 8).map(j => `
+      <div style="padding:8px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;">
+        <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:2px;">
+          <span>${j.mood}</span><span style="color:var(--text-muted);">${j.date}</span>
+        </div>
+        <div style="color:var(--text-muted);">${j.text}</div>
+      </div>`).join("");
+  }
+
+  // ===== 11. RENDER LOADOUT VAULT =====
+  let vaultCat = "All";
+  function renderLoadout() {
+    const cats = ["All", "Body", "Nutrition", "Mind", "Discipline", "Create"];
+    document.getElementById("vault-cat-chips").innerHTML = cats.map(c =>
+      `<button class="chip ${vaultCat === c ? "active" : ""}" data-vcat="${c}">${c}</button>`
+    ).join("");
+    const activeIds = new Set(state.habits.map(h => h.id));
+    const items = VAULT_HABITS.filter(h => vaultCat === "All" || h.cat === vaultCat);
+    document.getElementById("vault-grid").innerHTML = items.map(h => {
+      const on = activeIds.has(h.id);
+      return `
+        <div class="shop-item">
+          <div style="display:flex;justify-content:space-between;gap:6px;">
+            <strong style="font-size:13px;">${h.name}</strong>
+            <span class="tag-pill stat">${h.stat}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);flex:1;">
+            ${h.stack} · +${h.xp} XP ${h.mins ? `· &#9201; ${h.mins}m Timer` : ""}
+          </div>
+          <button class="pill-btn sm ${on ? "" : "primary"}" data-vault-toggle="${h.id}">
+            ${on ? "Remove from Today" : "+ Add to Today"}
+          </button>
+        </div>`;
+    }).join("");
+  }
+
+  function renderAll() {
+    renderQuests();
+    renderIronPlan();
+    renderArena();
+    renderHero();
+    renderLoadout();
+    updateBackupUI();
+  }
+
+  // ===== 12. SAMPLE HERO & EXPORTS =====
+  function loadSampleHero() {
+    state = defaultState();
+    state.seenWelcome = true;
+    state.xp = 1280;
+    state.coins = 215;
+    state.streak = 9;
+    state.shields = 3;
+    state.currentDay = 12;
+    state.bossesSlain = 1;
+    state.bossIndex = 1;
+    state.bossHp = 190;
+    state.totalQuestsDone = 48;
+    state.timersFinished = 7;
+    state.shopBuys = 2;
+    state.stats = { STR: 48, CON: 42, INT: 38, WIS: 30, CHA: 24, WIL: 44 };
+    for (let d = 1; d <= 11; d++) state.days[d] = d === 6 ? "shielded" : "won";
+    state.iron.maxes = { bench: 205, squat: 275, deadlift: 345, ohp: 135 };
+    state.iron.week = 3;
+    for (let w = 1; w <= 2; w++) {
+      for (let d = 1; d <= 4; d++) {
+        state.iron.completedDays[`w${w}-d${d}`] = true;
+        state.iron.sets[`w${w}-d${d}`] = [true, true, true, true];
+      }
+    }
+    state.journal = [
+      { date: todayKey(), mood: "Locked In", text: "Crushed Week 2 squats and hit my protein target early." }
+    ];
+    saveState(false);
+    applyAppearance();
+    renderAll();
+    showToast("Loaded Sample Hero (Lv. 5 + Week 3 Iron Plan)");
+  }
+
+  function downloadBlob(blob, filename) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  // ===== 13. NAVIGATION & EVENTS =====
+  function switchTab(tab) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".mob-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mobTab === tab));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  // PWA Install Prompt Capture
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const btn = document.getElementById("btn-pwa-install");
+    if (btn) btn.style.display = "inline-flex";
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    applyAppearance();
+    renderAll();
+    if (!state.seenWelcome) openModal("modal-welcome");
+
+    // Register Service Worker
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+    const updateNet = () => document.getElementById("offline-badge").classList.toggle("show", !navigator.onLine);
+    updateNet();
+    window.addEventListener("online", updateNet);
+    window.addEventListener("offline", updateNet);
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll(".mob-tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.mobTab)));
+    document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.jump)));
+
+    // Header Controls
+    document.getElementById("btn-sound").addEventListener("click", () => { state.sound = !state.sound; saveState(false); applyAppearance(); });
+    document.getElementById("btn-mode-toggle").addEventListener("click", () => { state.mode = state.mode === "dark" ? "light" : "dark"; saveState(false); applyAppearance(); });
+    const pop = document.getElementById("theme-popover");
+    document.getElementById("btn-theme-menu").addEventListener("click", e => { e.stopPropagation(); pop.classList.toggle("open"); });
+    document.getElementById("theme-options").addEventListener("click", e => {
+      const b = e.target.closest("[data-theme-pick]"); if (!b) return;
+      state.theme = b.dataset.themePick; saveState(false); applyAppearance(); pop.classList.remove("open");
+    });
+    document.addEventListener("click", e => { if (!e.target.closest(".theme-wrap")) pop.classList.remove("open"); });
+
+    // Modals
+    document.getElementById("btn-open-welcome").addEventListener("click", () => openModal("modal-welcome"));
+    document.getElementById("btn-welcome-fresh").addEventListener("click", () => { state.seenWelcome = true; saveState(false); closeModal("modal-welcome"); });
+    document.getElementById("btn-welcome-sample").addEventListener("click", () => { loadSampleHero(); closeModal("modal-welcome"); });
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+    document.querySelectorAll(".modal-backdrop").forEach(bd => bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); }));
+
+    // Protocol Presets
+    document.getElementById("btn-open-presets").addEventListener("click", () => {
+      document.getElementById("presets-list").innerHTML = PRESETS.map(p => `
+        <div class="shop-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${p.name}</strong><span class="tag-pill core">${p.days} Days</span>
+          </div>
+          <p style="margin:0;font-size:12.5px;color:var(--text-muted);">${p.desc}</p>
+          <button class="pill-btn sm primary" data-apply-preset="${p.id}">Apply Protocol</button>
+        </div>`).join("");
+      openModal("modal-presets");
+    });
+    document.getElementById("presets-list").addEventListener("click", e => {
+      const b = e.target.closest("[data-apply-preset]"); if (!b) return;
+      const p = PRESETS.find(x => x.id === b.dataset.applyPreset); if (!p) return;
+      state.targetDays = p.days; state.ruleMode = p.rule;
+      state.habits = p.habitIds.map(id => ({ ...VAULT_HABITS.find(v => v.id === id) }));
+      saveState(true); renderAll(); closeModal("modal-presets");
+      showToast(`Applied ${p.name}!`);
+    });
+
+    // Rule Mode
+    document.getElementById("rule-mode-select").addEventListener("change", e => {
+      state.ruleMode = e.target.value; saveState(true); renderQuests();
+    });
+
+    // Add Custom Habit
+    document.getElementById("btn-add-habit").addEventListener("click", () => openModal("modal-habit"));
+    document.getElementById("btn-save-habit").addEventListener("click", () => {
+      const name = document.getElementById("nh-name").value.trim();
+      if (!name) { showToast("Enter a quest name"); return; }
+      state.habits.push({
+        id: "c" + Date.now(), name,
+        stat: document.getElementById("nh-stat").value,
+        stack: document.getElementById("nh-stack").value,
+        mins: Math.max(0, parseInt(document.getElementById("nh-mins").value, 10) || 0),
+        target: Math.max(1, parseInt(document.getElementById("nh-target").value, 10) || 1),
+        xp: Math.max(10, parseInt(document.getElementById("nh-xp").value, 10) || 25),
+        core: document.getElementById("nh-core").checked
+      });
+      document.getElementById("nh-name").value = "";
+      saveState(true); renderAll(); closeModal("modal-habit");
+      showToast("Quest added!");
+    });
+
+    // Stack Filter
+    document.querySelectorAll("[data-stack-filter]").forEach(b => b.addEventListener("click", () => {
+      activeStackFilter = b.dataset.stackFilter;
+      document.querySelectorAll("[data-stack-filter]").forEach(x => x.classList.toggle("active", x.dataset.stackFilter === activeStackFilter));
+      renderQuests();
+    }));
+
+    // Quick Focus Timer
+    document.querySelectorAll("[data-qmin]").forEach(b => b.addEventListener("click", () => {
+      const mins = parseInt(b.dataset.qmin, 10);
+      qTimer.running = false; qTimer.totalSec = mins * 60; qTimer.remainingSec = mins * 60;
+      document.getElementById("qtimer-clock").textContent = fmtClock(qTimer.remainingSec);
+      document.getElementById("btn-qtimer-toggle").textContent = "Start";
+      document.querySelectorAll("[data-qmin]").forEach(x => x.classList.toggle("active", x === b));
+    }));
+    document.getElementById("btn-qtimer-toggle").addEventListener("click", () => {
+      if (qTimer.running) {
+        qTimer.running = false;
+        document.getElementById("btn-qtimer-toggle").textContent = "Resume";
+      } else {
+        qTimer.running = true;
+        qTimer.endAt = Date.now() + qTimer.remainingSec * 1000;
+        document.getElementById("btn-qtimer-toggle").textContent = "Pause";
+      }
+    });
+    document.getElementById("btn-qtimer-reset").addEventListener("click", () => {
+      qTimer.running = false; qTimer.remainingSec = qTimer.totalSec;
+      document.getElementById("qtimer-clock").textContent = fmtClock(qTimer.remainingSec);
+      document.getElementById("btn-qtimer-toggle").textContent = "Start";
+    });
+
+    // Habit Interactions + Inline Timers
+    document.getElementById("today-habits").addEventListener("click", e => {
+      const tg = e.target.closest("[data-toggle-habit]");
+      if (tg) {
+        const hid = tg.dataset.toggleHabit;
+        const h = state.habits.find(x => x.id === hid); if (!h) return;
+        const wasDone = (state.todayProgress[hid] || 0) >= h.target;
+        if (wasDone) {
+          state.todayProgress[hid] = 0;
+          awardRewards(-h.xp, -Math.round(h.xp * 0.5), h.stat, 0);
+        } else {
+          state.todayProgress[hid] = h.target;
+          state.totalQuestsDone++;
+          awardRewards(h.xp, Math.round(h.xp * 0.5), h.stat, 20, e);
+        }
+        saveState(true); renderAll(); return;
+      }
+      const inc = e.target.closest("[data-step-inc]");
+      if (inc) {
+        const hid = inc.dataset.stepInc;
+        const h = state.habits.find(x => x.id === hid); if (!h) return;
+        const cur = state.todayProgress[hid] || 0;
+        if (cur < h.target) {
+          state.todayProgress[hid] = cur + 1;
+          if (cur + 1 === h.target) { state.totalQuestsDone++; awardRewards(h.xp, Math.round(h.xp * 0.5), h.stat, 20, e); }
+          else playTone([440], 0.06);
+          saveState(true); renderAll();
+        }
+        return;
+      }
+      const dec = e.target.closest("[data-step-dec]");
+      if (dec) {
+        const hid = dec.dataset.stepDec;
+        const h = state.habits.find(x => x.id === hid); if (!h) return;
+        const cur = state.todayProgress[hid] || 0;
+        if (cur > 0) {
+          if (cur === h.target) awardRewards(-h.xp, -Math.round(h.xp * 0.5), h.stat, 0);
+          state.todayProgress[hid] = cur - 1;
+          saveState(true); renderAll();
+        }
+        return;
+      }
+      const del = e.target.closest("[data-del-habit]");
+      if (del) {
+        state.habits = state.habits.filter(x => x.id !== del.dataset.delHabit);
+        saveState(true); renderAll(); return;
+      }
+      const htT = e.target.closest("[data-ht-toggle]");
+      if (htT) {
+        const hid = htT.dataset.htToggle;
+        const t = habitTimers[hid]; if (!t) return;
+        if (t.running) { t.running = false; }
+        else { t.running = true; t.endAt = Date.now() + t.remainingSec * 1000; }
+        renderQuests(); return;
+      }
+      const htP = e.target.closest("[data-ht-plus]");
+      if (htP) {
+        const hid = htP.dataset.htPlus;
+        const t = habitTimers[hid]; if (!t) return;
+        t.remainingSec += 60;
+        if (t.running) t.endAt += 60000;
+        renderQuests(); return;
+      }
+      const htR = e.target.closest("[data-ht-reset]");
+      if (htR) {
+        const hid = htR.dataset.htReset;
+        const h = state.habits.find(x => x.id === hid);
+        if (h && habitTimers[hid]) { habitTimers[hid].running = false; habitTimers[hid].remainingSec = h.mins * 60; }
+        renderQuests(); return;
+      }
+    });
+
+    // Claim Daily Bounties
+    document.getElementById("daily-bounties").addEventListener("click", e => {
+      const b = e.target.closest("[data-claim-bounty]"); if (!b) return;
+      const id = b.dataset.claimBounty;
+      if (state.bountiesClaimed[id]) return;
+      state.bountiesClaimed[id] = true;
+      awardRewards(parseInt(b.dataset.bxp, 10), parseInt(b.dataset.bc, 10), "WIL", 15, e);
+      saveState(true); renderAll();
+    });
+
+    // Claim Day Victory & Grace Shield
+    document.getElementById("btn-complete-day").addEventListener("click", e => {
+      if (state.days[state.currentDay]) {
+        state.currentDay = Math.min(state.targetDays, state.currentDay + 1);
+        state.todayProgress = {}; state.bountiesClaimed = {}; state.elixirActive = false;
+        saveState(true); renderAll();
+        showToast(`Advanced to Day ${state.currentDay}!`);
+        return;
+      }
+      const pct = todayCompletionPct();
+      const coreDone = state.habits.filter(h => h.core).every(h => (state.todayProgress[h.id] || 0) >= h.target);
+      const passed = state.ruleMode === "strict" ? coreDone : (state.ruleMode === "80" ? pct >= 80 : pct >= 60);
+      if (!passed) {
+        showToast(state.ruleMode === "strict" ? "Strict 75 requires 100% Core quests!" : "Hit your daily target or use a Grace Shield.");
+        return;
+      }
+      state.days[state.currentDay] = "won";
+      state.streak++;
+      awardRewards(50, 25, "WIL", 30, e);
+      fireConfetti(60);
+      saveState(true); renderAll();
+      showToast(`Day ${state.currentDay} Victory Locked In!`);
+    });
+
+    document.getElementById("btn-use-shield").addEventListener("click", () => {
+      if (state.shields <= 0) { showToast("No Grace Shields left — buy one in the Arena Shop!"); return; }
+      if (state.days[state.currentDay]) { showToast("Today is already logged!"); return; }
+      state.shields--;
+      state.days[state.currentDay] = "shielded";
+      saveState(true); renderAll();
+      showToast(`Grace Shield applied to Day ${state.currentDay}. Streak protected!`);
+    });
+
+    // ===== IRON PLAN EVENTS =====
+    document.getElementById("iron-unit").addEventListener("change", e => {
+      state.iron.unit = e.target.value; saveState(true); renderIronPlan();
+    });
+    ["bench", "squat", "deadlift", "ohp"].forEach(k => {
+      document.getElementById("max-" + k).addEventListener("input", e => {
+        const val = parseFloat(e.target.value);
+        if (val > 0) { state.iron.maxes[k] = val; saveState(true); renderIronPlan(); }
+      });
+    });
+    document.getElementById("btn-toggle-1rm-calc").addEventListener("click", () => {
+      const box = document.getElementById("calc-1rm-box");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("btn-apply-1rm").addEventListener("click", () => {
+      const lift = document.getElementById("calc-lift").value;
+      const wt = parseFloat(document.getElementById("calc-wt").value);
+      const reps = parseInt(document.getElementById("calc-reps").value, 10);
+      if (!wt || !reps || reps < 1) { showToast("Enter valid weight & reps"); return; }
+      const est = roundWeight(reps === 1 ? wt : wt * (1 + reps / 30), state.iron.unit);
+      state.iron.maxes[lift] = est;
+      document.getElementById("calc-result").textContent = `Est. 1RM: ${est} ${state.iron.unit} (Applied!)`;
+      saveState(true); renderIronPlan();
+      showToast(`Updated ${lift.toUpperCase()} 1RM to ${est} ${state.iron.unit}`);
+    });
+
+    document.getElementById("iron-week-tabs").addEventListener("click", e => {
+      const b = e.target.closest("[data-iron-wk]"); if (!b) return;
+      state.iron.week = parseInt(b.dataset.ironWk, 10);
+      saveState(false); renderIronPlan();
+    });
+
+    function startRest(sec) {
+      restTimer.remainingSec = sec;
+      restTimer.running = true;
+      restTimer.endAt = Date.now() + sec * 1000;
+      document.getElementById("rest-clock").textContent = fmtClock(sec);
+    }
+    document.querySelectorAll("[data-rest]").forEach(b => b.addEventListener("click", () => startRest(parseInt(b.dataset.rest, 10))));
+    document.getElementById("btn-rest-stop").addEventListener("click", () => { restTimer.running = false; restTimer.remainingSec = 90; document.getElementById("rest-clock").textContent = "01:30"; });
+
+    document.getElementById("iron-days-grid").addEventListener("click", e => {
+      const sc = e.target.closest("[data-set-key]");
+      if (sc) {
+        const key = sc.dataset.setKey;
+        const idx = parseInt(sc.dataset.setIdx, 10);
+        const total = parseInt(sc.dataset.setTotal, 10);
+        const arr = state.iron.sets[key] ? [...state.iron.sets[key]] : Array(total).fill(false);
+        arr[idx] = !arr[idx];
+        state.iron.sets[key] = arr;
+
+        const allDone = arr.every(Boolean);
+        const wasDone = Boolean(state.iron.completedDays[key]);
+        if (arr[idx] && document.getElementById("rest-auto").checked && !allDone) startRest(90);
+
+        if (allDone && !wasDone) {
+          state.iron.completedDays[key] = true;
+          awardRewards(60, 30, "STR", 40, e);
+          fireConfetti(45);
+          showToast("Iron Session Complete! +60 XP, +30 Coins & 40 Boss DMG!");
+        } else if (!allDone && wasDone) {
+          delete state.iron.completedDays[key];
+          awardRewards(-60, -30, "STR", 0);
+        } else if (arr[idx]) {
+          playTone([494], 0.07);
+        }
+        saveState(true); renderAll(); return;
+      }
+
+      const pr = e.target.closest("[data-log-pr]");
+      if (pr) {
+        const lift = pr.dataset.logPr;
+        const val = parseFloat(pr.dataset.prVal);
+        const entered = prompt(`Log your new ${lift.toUpperCase()} 1RM (${state.iron.unit}):`, String(val));
+        const num = parseFloat(entered);
+        if (!num || num <= 0) return;
+        state.iron.maxes[lift] = num;
+        state.prsLogged = (state.prsLogged || 0) + 1;
+        awardRewards(100, 60, "STR", 60, e);
+        fireConfetti(80);
+        saveState(true); renderAll();
+        showToast(`NEW PR! ${lift.toUpperCase()} updated to ${num} ${state.iron.unit}!`);
+      }
+    });
+
+    // ===== ARENA EVENTS =====
+    document.getElementById("btn-claim-boss").addEventListener("click", e => {
+      if (state.bossHp > 0) return;
+      state.bossesSlain++;
+      state.bossIndex = (state.bossIndex + 1) % BOSSES.length;
+      state.bossHp = BOSSES[state.bossIndex].maxHp;
+      awardRewards(150, 80, "WIL", 0, e);
+      fireConfetti(90);
+      saveState(true); renderAll();
+      showToast(`Boss Slain! Next up: ${BOSSES[state.bossIndex].name}`);
+    });
+
+    document.getElementById("shop-grid").addEventListener("click", e => {
+      const b = e.target.closest("[data-buy]"); if (!b) return;
+      const id = b.dataset.buy, cost = parseInt(b.dataset.cost, 10);
+      if (state.coins < cost) return;
+      state.coins -= cost;
+      state.shopBuys++;
+      if (id === "shield") { state.shields++; showToast("Bought +1 Grace Shield!"); }
+      else if (id === "elixir") { state.elixirActive = true; showToast("2x XP Elixir Activated for today!"); }
+      else if (id === "chest") {
+        const roll = Math.random();
+        if (roll < 0.35) { state.shields++; showToast("Chest Loot: +1 Grace Shield!"); }
+        else if (roll < 0.7) { state.coins += 110; showToast("Chest Loot: 110 Grit Coins!"); }
+        else { awardRewards(80, 20, "CHA", 0, e); showToast("Chest Loot: +80 Bonus XP & +20 Coins!"); }
+      } else {
+        showToast("Redeemed real-life reward! Enjoy it guilt-free.");
+      }
+      playTone([523, 784], 0.12);
+      saveState(true); renderAll();
+    });
+
+    document.getElementById("btn-add-reward").addEventListener("click", () => {
+      const name = document.getElementById("custom-rew-name").value.trim();
+      const cost = Math.max(10, parseInt(document.getElementById("custom-rew-cost").value, 10) || 100);
+      if (!name) return;
+      state.customRewards.push({ id: "r" + Date.now(), name, cost });
+      document.getElementById("custom-rew-name").value = "";
+      saveState(true); renderArena();
+    });
+
+    document.getElementById("ach-grid").addEventListener("click", e => {
+      const b = e.target.closest("[data-claim-ach]"); if (!b) return;
+      const id = b.dataset.claimAch, c = parseInt(b.dataset.ac, 10);
+      if (state.claimedAch[id]) return;
+      state.claimedAch[id] = true;
+      state.coins += c;
+      playTone([587, 880, 1174], 0.13);
+      fireConfetti(35);
+      saveState(true); renderAll();
+      showToast(`Achievement Claimed! +${c} Coins`);
+    });
+
+    // ===== HERO & PROGRESS EVENTS =====
+    let selectedMood = "Locked In";
+    document.getElementById("mood-chips").addEventListener("click", e => {
+      const b = e.target.closest("[data-mood]"); if (!b) return;
+      selectedMood = b.dataset.mood;
+      document.querySelectorAll("[data-mood]").forEach(x => x.classList.toggle("active", x === b));
+    });
+    document.getElementById("btn-save-journal").addEventListener("click", e => {
+      const txt = document.getElementById("journal-text").value.trim();
+      if (!txt) { showToast("Write a short reflection first"); return; }
+      state.journal.unshift({ date: todayKey(), mood: selectedMood, text: txt });
+      document.getElementById("journal-text").value = "";
+      awardRewards(20, 10, "WIS", 10, e);
+      saveState(true); renderAll();
+      showToast("Reflection saved! +20 XP");
+    });
+
+    document.getElementById("photo-blur-toggle").addEventListener("change", renderHero);
+    document.getElementById("photo-file").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          const scale = Math.min(480 / img.width, 640 / img.height, 1);
+          c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL("image/jpeg", 0.72);
+          if (!state.photos.first) state.photos.first = dataUrl;
+          state.photos.latest = dataUrl;
+          saveState(true); renderHero();
+          showToast("Progress photo saved locally!");
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f); e.target.value = "";
+    });
+    document.getElementById("btn-clear-photos").addEventListener("click", () => {
+      state.photos = { first: null, latest: null }; saveState(true); renderHero();
+    });
+
+    // ===== LOADOUT & DATA EVENTS =====
+    document.getElementById("vault-cat-chips").addEventListener("click", e => {
+      const b = e.target.closest("[data-vcat]"); if (!b) return;
+      vaultCat = b.dataset.vcat; renderLoadout();
+    });
+    document.getElementById("vault-grid").addEventListener("click", e => {
+      const b = e.target.closest("[data-vault-toggle]"); if (!b) return;
+      const id = b.dataset.vaultToggle;
+      if (state.habits.some(h => h.id === id)) {
+        state.habits = state.habits.filter(h => h.id !== id);
+      } else {
+        const item = VAULT_HABITS.find(v => v.id === id);
+        if (item) state.habits.push({ ...item });
+      }
+      saveState(true); renderAll();
+    });
+
+    document.getElementById("btn-pwa-install").addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("btn-pwa-install").style.display = "none";
+    });
+
+    document.getElementById("btn-exp-json").addEventListener("click", () => {
+      state.editsSinceBackup = 0; state.lastBackupAt = Date.now();
+      saveState(false);
+      downloadBlob(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), "gritquest-backup.json");
+      showToast("JSON backup exported!");
+    });
+    document.getElementById("imp-json-file").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          state = { ...defaultState(), ...parsed };
+          state.editsSinceBackup = 0; state.lastBackupAt = Date.now();
+          saveState(false); applyAppearance(); renderAll();
+          showToast("Backup restored!");
+        } catch (err) { showToast("Invalid backup JSON"); }
+      };
+      r.readAsText(f); e.target.value = "";
+    });
+    document.getElementById("btn-exp-csv").addEventListener("click", () => {
+      const rows = ["Day,Status"];
+      for (let d = 1; d <= state.targetDays; d++) rows.push(`${d},${state.days[d] || "pending"}`);
+      downloadBlob(new Blob([rows.join("\n")], { type: "text/csv" }), "gritquest-progress.csv");
+      showToast("CSV exported!");
+    });
+    document.getElementById("btn-exp-html").addEventListener("click", () => {
+      let grid = "";
+      for (let d = 1; d <= state.targetDays; d++) {
+        const st = state.days[d] === "won" ? "background:#10B981;color:#fff;" : "";
+        grid += `<div style="border:1px solid #999;border-radius:6px;padding:12px 0;text-align:center;font-weight:700;${st}">${d}</div>`;
+      }
+      const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>GritQuest Wall Tracker</title></head><body style="font-family:sans-serif;padding:24px;"><h1>GritQuest — ${state.targetDays}-Day Wall Tracker</h1><p>Bench 1RM: ${state.iron.maxes.bench} | Squat 1RM: ${state.iron.maxes.squat} | Deadlift 1RM: ${state.iron.maxes.deadlift} | OHP 1RM: ${state.iron.maxes.ohp} (${state.iron.unit})</p><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:16px;">${grid}</div></body></html>`;
+      downloadBlob(new Blob([doc], { type: "text/html" }), "gritquest-wall-tracker.html");
+      showToast("Printable wall tracker downloaded!");
+    });
+
+    document.getElementById("btn-load-sample").addEventListener("click", loadSampleHero);
+    document.getElementById("btn-reset-all").addEventListener("click", () => {
+      if (!confirm("Reset all GritQuest progress, Iron Plan logs, and coins?")) return;
+      state = defaultState(); state.seenWelcome = true;
+      saveState(false); applyAppearance(); renderAll();
+      showToast("Reset complete");
+    });
+  });
+})();
+</script>
+</body>
+</html>

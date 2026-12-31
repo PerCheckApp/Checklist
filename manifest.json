@@ -1,0 +1,25 @@
+{
+  "name": "Ink & Hue \u2014 Alcohol Marker Studio",
+  "short_name": "Ink & Hue",
+  "description": "Offline, no-subscription alcohol marker studio with 901 Copic & Ohuhu (Honolulu, Oahu, Kaala) swatches, Set Duplicate Advisor, Photo Eyedropper, Coloring Page Tap-to-Fill, and shaped printable swatch charts.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FCF7F9",
+  "theme_color": "#FCF7F9",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
