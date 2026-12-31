@@ -1,7 +1,7 @@
 {
   "name": "Hibi \u2014 Daily Techo & Training Log",
   "short_name": "Hibi Techo",
-  "description": "Offline Japanese stationery & Hobonichi-inspired daily planner, flexible 75-day habit tracker, quick macro meter, and 8-week progressive weightlifting log.",
+  "description": "Offline Japanese stationery & Hobonichi-inspired daily planner with stickers, washi tape headers, weather stamps, any-date calendar flipping, schedule templates, offline PDF export, and 8-week training log.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
