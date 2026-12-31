@@ -1069,10 +1069,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 }
 
 
-/* ===== v1.8: ZERO-STRETCH ILLUSTRATED CORNER OVERLAYS, SLICED VERTICAL SCROLL & CLEAN STICKY NOTE ===== */
+/* ===== v1.8.1: FIXED SHAPE BUTTON, SCALED CORNER ART, CLEAN CLOUD & SCROLL ===== */
 /* 1. Zero-Clipping Clearance for Shape Pill */
 .daily-widget > .w-inner {
-  padding-top: 34px !important;
+  padding-top: 36px !important;
 }
 .daily-widget[data-wshape="paper"] {
   padding: 12px 16px 15px !important;
@@ -1081,8 +1081,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   padding-top: 24px !important;
 }
 .w-shape-btn {
+  position: absolute !important;
   top: 6px !important;
   right: 10px !important;
+  z-index: 12 !important;
 }
 .daily-widget[data-wshape="paper"] .w-shape-btn {
   top: -2px !important;
@@ -1095,7 +1097,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   border-bottom-right-radius: 16px;
 }
 
-/* 3. Fixed-Aspect Mirrored Corner Artwork Overlays (ZERO STRETCHING) */
+/* 3. Fixed-Aspect Mirrored Corner Artwork Overlays (SCALED UP, ZERO STRETCHING) */
 .w-art-tl, .w-art-br {
   position: absolute;
   pointer-events: none;
@@ -1117,15 +1119,15 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   border: 1.8px solid #B53328;
   box-shadow: inset 0 0 0 4px var(--w-bg), inset 0 0 0 5px rgba(181, 51, 40, 0.36);
   border-radius: 4px;
-  padding: 38px 22px 22px !important;
+  padding: 40px 22px 24px !important;
 }
 .daily-widget[data-wshape="dragon"] .w-art-tl {
-  top: -10px; left: -10px; width: 148px; height: 148px;
+  top: -12px; left: -12px; width: 210px; height: 210px;
 }
 .daily-widget[data-wshape="dragon"] .w-art-br {
-  bottom: -10px; right: -10px; width: 148px; height: 148px;
+  bottom: -12px; right: -12px; width: 210px; height: 210px;
 }
-.daily-widget[data-wshape="dragon"] > .w-inner > *:not(.w-art-tl):not(.w-art-br) {
+.daily-widget[data-wshape="dragon"] > .w-inner > *:not(.w-art-tl):not(.w-art-br):not(.w-shape-btn) {
   position: relative; z-index: 5;
 }
 
@@ -1138,19 +1140,19 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   border: 1.6px solid color-mix(in srgb, var(--w-stroke) 85%, #2E2C29);
   box-shadow: inset 0 0 0 4px var(--w-bg), inset 0 0 0 5px color-mix(in srgb, var(--w-stroke) 40%, transparent);
   border-radius: 10px;
-  padding: 38px 22px 22px !important;
+  padding: 40px 22px 24px !important;
 }
 .daily-widget[data-wshape="rose"] .w-art-tl {
-  top: -14px; left: -14px; width: 156px; height: 156px;
+  top: -16px; left: -16px; width: 216px; height: 216px;
 }
 .daily-widget[data-wshape="rose"] .w-art-br {
-  bottom: -14px; right: -14px; width: 156px; height: 156px;
+  bottom: -16px; right: -16px; width: 216px; height: 216px;
 }
-.daily-widget[data-wshape="rose"] > .w-inner > *:not(.w-art-tl):not(.w-art-br) {
+.daily-widget[data-wshape="rose"] > .w-inner > *:not(.w-art-tl):not(.w-art-br):not(.w-shape-btn) {
   position: relative; z-index: 5;
 }
 
-/* 4. SLICED ILLUSTRATED VERTICAL SCROLL WIDGET (Top Cap + Crisp Scroll Body + Bottom Cap) */
+/* 4. SLICED ILLUSTRATED VERTICAL SCROLL WIDGET (Clean Caps + Roomier Body) */
 .daily-widget[data-wshape="scroll"] .w-cap-top,
 .daily-widget[data-wshape="scroll"] .w-cap-bot {
   display: flex !important;
@@ -1168,27 +1170,27 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 .daily-widget[data-wshape="scroll"] .w-cap-top img { margin-bottom: -2px; }
 .daily-widget[data-wshape="scroll"] .w-cap-bot img { margin-top: -2px; }
 .daily-widget[data-wshape="scroll"] > .w-inner {
-  /* Shaft in art-scroll-top/bot is 392/600 = 65.3% width -> 17.35% inset each side */
-  margin: 0 17.2% !important;
+  /* Shaft is 392/560 = 70% width -> 15% inset each side */
+  margin: 0 14.8% !important;
   background: var(--w-bg);
   border-left: 3px double #A83228 !important;
   border-right: 3px double #A83228 !important;
   box-shadow: inset 6px 0 0 rgba(168, 50, 40, 0.08), inset -6px 0 0 rgba(168, 50, 40, 0.08);
-  padding: 32px 14px 14px !important;
+  padding: 34px 14px 16px !important;
 }
 .daily-widget[data-wshape="scroll"] .w-shape-btn {
-  top: 4px !important;
+  top: 6px !important;
   right: 8px !important;
 }
 
-/* 5. FULL 4-SIDED DOUBLE-LINE PUFFY CLOUD FRAME */
+/* 5. FULL 4-SIDED DOUBLE-LINE PUFFY CLOUD FRAME (Generous Padding, Zero Overflow) */
 .daily-widget[data-wshape="cloud"] .w-cap-top,
 .daily-widget[data-wshape="cloud"] .w-cap-bot { display: none !important; }
 .daily-widget[data-wshape="cloud"] > .w-inner {
   margin: 0 !important;
   background: transparent !important;
   border: none !important;
-  padding: 46px 34px 36px !important;
+  padding: 48px 42px 42px !important;
 }
 .w-cloud-bg {
   position: absolute;
@@ -1198,24 +1200,29 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   pointer-events: none;
   z-index: 0;
 }
-.daily-widget[data-wshape="cloud"] > .w-inner > *:not(.w-cloud-bg) {
+.daily-widget[data-wshape="cloud"] > .w-inner > *:not(.w-cloud-bg):not(.w-shape-btn) {
   position: relative;
   z-index: 2;
 }
 .daily-widget[data-wshape="cloud"] .w-shape-btn {
   top: 18px !important;
-  right: 28px !important;
+  right: 38px !important;
 }
 
 @media (max-width: 580px) {
   .daily-widget[data-wshape="dragon"] .w-art-tl,
-  .daily-widget[data-wshape="dragon"] .w-art-br { width: 108px; height: 108px; }
+  .daily-widget[data-wshape="dragon"] .w-art-br { width: 146px; height: 146px; top: -10px; left: -10px; }
+  .daily-widget[data-wshape="dragon"] .w-art-br { top: auto; left: auto; bottom: -10px; right: -10px; }
   .daily-widget[data-wshape="rose"] .w-art-tl,
-  .daily-widget[data-wshape="rose"] .w-art-br { width: 114px; height: 114px; }
+  .daily-widget[data-wshape="rose"] .w-art-br { width: 152px; height: 152px; top: -12px; left: -12px; }
+  .daily-widget[data-wshape="rose"] .w-art-br { top: auto; left: auto; bottom: -12px; right: -12px; }
   .daily-widget[data-wshape="dragon"] > .w-inner,
-  .daily-widget[data-wshape="rose"] > .w-inner { padding: 34px 14px 16px !important; }
-  .daily-widget[data-wshape="scroll"] > .w-inner { margin: 0 16.5% !important; padding: 30px 10px 10px !important; }
-  .daily-widget[data-wshape="cloud"] > .w-inner { padding: 40px 22px 30px !important; }
+  .daily-widget[data-wshape="rose"] > .w-inner { padding: 36px 14px 18px !important; }
+  .daily-widget[data-wshape="scroll"] .w-cap-top img,
+  .daily-widget[data-wshape="scroll"] .w-cap-bot img { width: 108%; max-width: none; margin-left: -4%; }
+  .daily-widget[data-wshape="scroll"] > .w-inner { margin: 0 11.5% !important; padding: 32px 10px 12px !important; }
+  .daily-widget[data-wshape="cloud"] > .w-inner { padding: 42px 28px 34px !important; }
+  .daily-widget[data-wshape="cloud"] .w-shape-btn { top: 14px !important; right: 24px !important; }
 }
 
 /* ===== MODALS & UNDO TOAST ===== */
@@ -1352,7 +1359,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
   <!-- ===== TAB 1: HOBONICHI DAILY PAGE ===== -->
   <section id="tab-daily" class="panel active">
-    <div class="card techo-card daily-widget" data-widget="masthead" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="masthead" title="Change Daily Masthead shape for this day" aria-label="Shape Daily Masthead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
+    <div class="card techo-card">
       <div class="washi-strip" id="daily-washi-strip"></div>
       <div class="techo-header">
         <div class="date-stamp" id="btn-open-cal-stamp" title="Tap to jump to any date">
@@ -1409,7 +1416,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
       <!-- Daily Sticker & Washi Bar -->
       <div class="sticker-bar" id="daily-sticker-bar"></div>
-    </div><div class="w-cap-bot"></div></div>
+    </div>
 
     <div class="grid-2">
       <!-- Left Column: Priorities + Habits + Hourly Schedule -->
@@ -2193,7 +2200,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v1.8</h2>
+      <h2>Welcome to Hibi Techo v1.8.1</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -2343,7 +2350,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
 
   const WIDGET_META = {
-    masthead:   "Daily Masthead",
     priorities: "Daily Priorities",
     habits:     "Daily Habits",
     timeline:   "Hourly Schedule",
@@ -3516,7 +3522,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           if (!cBg) {
             cBg = document.createElement("div");
             cBg.className = "w-cloud-bg";
-            cBg.innerHTML = `<svg viewBox="0 0 400 260" preserveAspectRatio="none" width="100%" height="100%"><path d="M46 44 C46 18, 92 8, 128 24 C156 4, 232 4, 264 24 C304 8, 354 18, 354 44 C386 48, 396 86, 382 118 C398 148, 392 198, 358 214 C354 242, 304 252, 264 236 C232 256, 156 256, 128 236 C92 252, 46 242, 42 214 C8 198, 2 148, 18 118 C4 86, 14 48, 46 44 Z" fill="var(--w-bg)" stroke="var(--w-stroke)" stroke-width="2.4" vector-effect="non-scaling-stroke"/><path d="M54 52 C54 30, 96 20, 130 34 C158 16, 230 16, 260 34 C298 20, 346 30, 346 52 C374 56, 384 90, 372 118 C386 146, 380 190, 350 206 C346 230, 300 240, 262 226 C230 244, 158 244, 130 226 C96 240, 54 230, 50 206 C20 190, 14 146, 28 118 C16 90, 26 56, 54 52 Z" fill="none" stroke="color-mix(in srgb, var(--w-stroke) 60%, transparent)" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>`;
+            cBg.innerHTML = `<svg viewBox="0 0 400 260" preserveAspectRatio="none" width="100%" height="100%"><path d="M28 32 C28 10, 82 4, 126 18 C162 2, 238 2, 274 18 C318 4, 372 10, 372 32 C394 38, 398 78, 390 118 C398 158, 394 212, 372 228 C372 250, 318 256, 274 242 C238 258, 162 258, 126 242 C82 256, 28 250, 28 228 C6 212, 2 158, 10 118 C2 78, 6 38, 28 32 Z" fill="var(--w-bg)" stroke="var(--w-stroke)" stroke-width="2.4" vector-effect="non-scaling-stroke"/><path d="M36 40 C36 20, 86 14, 128 26 C164 12, 236 12, 272 26 C314 14, 364 20, 364 40 C384 46, 388 82, 382 118 C388 154, 384 204, 364 220 C364 240, 314 246, 272 234 C236 248, 164 248, 128 234 C86 246, 36 240, 36 220 C16 204, 12 154, 18 118 C12 82, 16 46, 36 40 Z" fill="none" stroke="color-mix(in srgb, var(--w-stroke) 60%, transparent)" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>`;
             innerEl.prepend(cBg);
           }
         } else if (cBg) {
@@ -3630,7 +3636,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     tLog.washi = "olive";
     tLog.stickers = ["st-iron", "st-coffee", "st-peak"];
     tLog.widgetShapes = {
-      masthead:   { shape: "arch",   tint: "auto" },
       priorities: { shape: "sticky", tint: "cream" },
       habits:     { shape: "cloud",  tint: "sky" },
       timeline:   { shape: "scroll", tint: "parchment" },
