@@ -833,6 +833,241 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 .stamp-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 11px; }
 .stamp-opt svg { width: 16px; height: 16px; display: block; }
 
+
+/* ===== v1.5: LITERALLY SHAPED DAILY WIDGETS & PER-WIDGET PAPER TINTS ===== */
+.daily-widget {
+  position: relative;
+  --w-bg: var(--surface);
+  --w-stroke: var(--border);
+  --w-accent: var(--accent);
+  --w-text: var(--text);
+  --w-muted: var(--text-muted);
+}
+
+/* Per-Widget Paper Tints */
+.daily-widget[data-wtint="sky"]       { --w-bg: #EEF6FD; --w-stroke: #8BB6DF; }
+.daily-widget[data-wtint="cream"]     { --w-bg: #FFF9DC; --w-stroke: #D8BF78; }
+.daily-widget[data-wtint="parchment"] { --w-bg: #F4EBD7; --w-stroke: #B89B6E; }
+.daily-widget[data-wtint="sage"]      { --w-bg: #ECF4EE; --w-stroke: #88AE93; }
+.daily-widget[data-wtint="blush"]     { --w-bg: #FDF0EE; --w-stroke: #D99B92; }
+.daily-widget[data-wtint="obsidian"]  { --w-bg: #1E1C1A; --w-stroke: #C84B31; --w-text: #F2ECE2; --w-muted: #A99F91; color: #F2ECE2; }
+
+[data-mode="dark"] .daily-widget[data-wtint="sky"]       { --w-bg: #172331; --w-stroke: #4D79A6; }
+[data-mode="dark"] .daily-widget[data-wtint="cream"]     { --w-bg: #292417; --w-stroke: #8C7338; }
+[data-mode="dark"] .daily-widget[data-wtint="parchment"] { --w-bg: #28221A; --w-stroke: #8B714A; }
+[data-mode="dark"] .daily-widget[data-wtint="sage"]      { --w-bg: #18251D; --w-stroke: #4B7A5A; }
+[data-mode="dark"] .daily-widget[data-wtint="blush"]     { --w-bg: #2B1C1B; --w-stroke: #9C5B53; }
+[data-mode="dark"] .daily-widget[data-wtint="obsidian"]  { --w-bg: #121110; --w-stroke: #E06D53; }
+
+.daily-widget[data-wtint="obsidian"] .card-kicker,
+.daily-widget[data-wtint="obsidian"] .card-sub,
+.daily-widget[data-wtint="obsidian"] .date-dow,
+.daily-widget[data-wtint="obsidian"] .bar-meta { color: #A99F91; }
+.daily-widget[data-wtint="obsidian"] .input,
+.daily-widget[data-wtint="obsidian"] .select,
+.daily-widget[data-wtint="obsidian"] .textarea,
+.daily-widget[data-wtint="obsidian"] .ruled-memo,
+.daily-widget[data-wtint="obsidian"] .timeline-list,
+.daily-widget[data-wtint="obsidian"] .task-card,
+.daily-widget[data-wtint="obsidian"] .macro-box {
+  background-color: #2A2724; border-color: #463F39; color: #F2ECE2;
+}
+.daily-widget[data-wtint="obsidian"] .btn:not(.primary):not(.sec):not(.warn):not(.danger) {
+  background: #2C2926; border-color: #4B443E; color: #F2ECE2;
+}
+
+/* Base tinted paper widget */
+.daily-widget[data-wshape="paper"] {
+  background: var(--w-bg);
+  border-color: var(--w-stroke);
+}
+
+/* Shared wrapper for ALL literal non-paper shapes */
+.daily-widget:not([data-wshape="paper"]) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 5px 11px rgba(28, 25, 22, 0.10));
+}
+[data-mode="dark"] .daily-widget:not([data-wshape="paper"]) {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
+}
+/* Suppress v1.4 card::before/after flourishes when a literal shape is active */
+.daily-widget:not([data-wshape="paper"])::before,
+.daily-widget:not([data-wshape="paper"])::after {
+  display: none !important;
+}
+
+.w-cap-top, .w-cap-bot {
+  display: none;
+  width: 100%;
+  line-height: 0;
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+}
+.w-cap-top svg, .w-cap-bot svg {
+  width: 100%;
+  display: block;
+}
+.daily-widget:not([data-wshape="paper"]) > .w-cap-top,
+.daily-widget:not([data-wshape="paper"]) > .w-cap-bot {
+  display: block;
+}
+
+.w-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* 1. PUFFY CLOUD WIDGET */
+.daily-widget[data-wshape="cloud"] .w-cap-top svg { height: 34px; margin-bottom: -1px; }
+.daily-widget[data-wshape="cloud"] .w-cap-bot svg { height: 30px; margin-top: -1px; }
+.daily-widget[data-wshape="cloud"] > .w-inner {
+  background: var(--w-bg);
+  border-left: 2px solid var(--w-stroke);
+  border-right: 2px solid var(--w-stroke);
+  padding: 4px 18px 8px;
+  border-radius: 6px;
+}
+
+/* 2. VINTAGE SCROLL WIDGET */
+.daily-widget[data-wshape="scroll"] .w-cap-top svg { height: 32px; margin-bottom: -2px; }
+.daily-widget[data-wshape="scroll"] .w-cap-bot svg { height: 32px; margin-top: -2px; }
+.daily-widget[data-wshape="scroll"] > .w-inner {
+  margin: 0 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--w-stroke) 14%, var(--w-bg)) 0%, var(--w-bg) 16px, var(--w-bg) calc(100% - 16px), color-mix(in srgb, var(--w-stroke) 14%, var(--w-bg)) 100%);
+  border-left: 1.8px solid var(--w-stroke);
+  border-right: 1.8px solid var(--w-stroke);
+  padding: 10px 15px;
+}
+
+/* 3. DRAGON CREST / SHIELD WIDGET */
+.daily-widget[data-wshape="dragon"] .w-cap-top svg { height: 42px; margin-bottom: -1px; }
+.daily-widget[data-wshape="dragon"] .w-cap-bot svg { height: 34px; margin-top: -1px; }
+.daily-widget[data-wshape="dragon"] > .w-inner {
+  margin: 0 5px;
+  background: var(--w-bg);
+  border-left: 2.2px solid var(--w-stroke);
+  border-right: 2.2px solid var(--w-stroke);
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 22%, transparent), inset -3px 0 0 color-mix(in srgb, var(--accent) 22%, transparent);
+  padding: 6px 16px 8px;
+}
+
+/* 4. ROSE / BOTANICAL PLAQUE WIDGET */
+.daily-widget[data-wshape="rose"] .w-cap-top svg { height: 40px; margin-bottom: -1px; }
+.daily-widget[data-wshape="rose"] .w-cap-bot svg { height: 32px; margin-top: -1px; }
+.daily-widget[data-wshape="rose"] > .w-inner {
+  margin: 0 4px;
+  background: var(--w-bg);
+  border-left: 1.8px solid var(--w-stroke);
+  border-right: 1.8px solid var(--w-stroke);
+  box-shadow: inset 4px 0 0 var(--w-bg), inset 5px 0 0 color-mix(in srgb, var(--w-stroke) 45%, transparent),
+              inset -4px 0 0 var(--w-bg), inset -5px 0 0 color-mix(in srgb, var(--w-stroke) 45%, transparent);
+  padding: 6px 18px 8px;
+}
+
+/* 5. TORN STICKY NOTE WIDGET */
+.daily-widget[data-wshape="sticky"] .w-cap-top svg { height: 28px; margin-bottom: -1px; }
+.daily-widget[data-wshape="sticky"] .w-cap-bot { display: none !important; }
+.daily-widget[data-wshape="sticky"] > .w-inner {
+  background: var(--w-bg);
+  border-left: 1.5px solid var(--w-stroke);
+  border-right: 1.5px solid var(--w-stroke);
+  border-bottom: 1.5px solid var(--w-stroke);
+  padding: 6px 16px 18px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+}
+.daily-widget[data-wshape="sticky"] > .w-inner::after {
+  content: "";
+  position: absolute; right: 0; bottom: 0; width: 22px; height: 22px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--w-stroke) 32%, var(--w-bg)) 50%, transparent 50%);
+  border-top: 1px solid var(--w-stroke); border-left: 1px solid var(--w-stroke);
+  pointer-events: none;
+}
+
+/* 6. POSTAGE STAMP WIDGET */
+.daily-widget[data-wshape="stamp"] .w-cap-top svg { height: 14px; margin-bottom: -1px; }
+.daily-widget[data-wshape="stamp"] .w-cap-bot svg { height: 14px; margin-top: -1px; }
+.daily-widget[data-wshape="stamp"] > .w-inner {
+  background: var(--w-bg);
+  border-left: 3px dotted var(--w-stroke);
+  border-right: 3px dotted var(--w-stroke);
+  padding: 10px 16px;
+}
+.daily-widget[data-wshape="stamp"] > .w-inner::before {
+  content: "";
+  position: absolute; inset: 4px 8px;
+  border: 1px dashed color-mix(in srgb, var(--w-stroke) 65%, transparent);
+  pointer-events: none; border-radius: 2px;
+}
+
+/* 7. JAPANESE ARCHWAY / KATOMADO WINDOW WIDGET */
+.daily-widget[data-wshape="arch"] .w-cap-top svg { height: 42px; margin-bottom: -1px; }
+.daily-widget[data-wshape="arch"] .w-cap-bot svg { height: 18px; margin-top: -1px; }
+.daily-widget[data-wshape="arch"] > .w-inner {
+  margin: 0 4px;
+  background: var(--w-bg);
+  border-left: 2px solid var(--w-stroke);
+  border-right: 2px solid var(--w-stroke);
+  padding: 6px 16px 10px;
+}
+
+/* Masthead washi spacing inside shaped widget */
+.daily-widget.techo-card:not([data-wshape="paper"]) .washi-strip {
+  margin: 0 0 10px 0;
+  border-radius: 3px;
+}
+
+/* Floating Per-Widget Shape Button */
+.w-shape-btn {
+  position: absolute; top: 8px; right: 10px; z-index: 8;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 7px; border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+  border: 1px solid var(--border); color: var(--text-muted);
+  font-size: 10.5px; font-weight: 700; font-family: var(--font-mono);
+  opacity: .78; transition: opacity .15s, border-color .15s, color .15s, transform .1s;
+}
+.daily-widget:hover .w-shape-btn, .w-shape-btn:focus { opacity: 1; }
+.w-shape-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); transform: scale(1.03); }
+.w-shape-btn svg { width: 12px; height: 12px; }
+.daily-widget[data-wshape="scroll"] .w-shape-btn { right: 16px; }
+.daily-widget[data-wshape="paper"] .w-shape-btn { top: 10px; right: 12px; }
+
+/* Widget Shape Picker Modal Grids */
+.wshape-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 480px) { .wshape-grid { grid-template-columns: repeat(2, 1fr); } }
+.wshape-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  padding: 10px 6px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+  background: var(--surface-2); font-size: 11px; font-weight: 700; color: var(--text);
+  transition: border-color .12s, background .12s, transform .1s;
+}
+.wshape-tile:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+.wshape-tile.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.wshape-tile svg { width: 46px; height: 32px; display: block; }
+
+.wtint-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.wtint-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px;
+  border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-2);
+  font-size: 11px; font-weight: 700;
+}
+.wtint-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.wtint-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.22); display: inline-block; }
+
+@media (max-width: 580px) {
+  .daily-widget[data-wshape="scroll"] > .w-inner { margin: 0 7px; padding: 8px 12px; }
+  .daily-widget[data-wshape="cloud"] > .w-inner { padding: 4px 13px 8px; }
+  .daily-widget[data-wshape="dragon"] > .w-inner,
+  .daily-widget[data-wshape="rose"] > .w-inner,
+  .daily-widget[data-wshape="arch"] > .w-inner { margin: 0 2px; padding: 6px 13px 8px; }
+}
+
 /* ===== MODALS & UNDO TOAST ===== */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 90; background: rgba(24, 22, 19, .55);
@@ -967,7 +1202,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
   <!-- ===== TAB 1: HOBONICHI DAILY PAGE ===== -->
   <section id="tab-daily" class="panel active">
-    <div class="card techo-card">
+    <div class="card techo-card daily-widget" data-widget="masthead" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="masthead" title="Change Daily Masthead shape for this day" aria-label="Shape Daily Masthead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
       <div class="washi-strip" id="daily-washi-strip"></div>
       <div class="techo-header">
         <div class="date-stamp" id="btn-open-cal-stamp" title="Tap to jump to any date">
@@ -1024,13 +1259,13 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
       <!-- Daily Sticker & Washi Bar -->
       <div class="sticker-bar" id="daily-sticker-bar"></div>
-    </div>
+    </div><div class="w-cap-bot"></div></div>
 
     <div class="grid-2">
       <!-- Left Column: Priorities + Habits + Hourly Schedule -->
       <div>
         <!-- Today's Priorities with Carry-Over -->
-        <div class="card">
+        <div class="card daily-widget" data-widget="priorities" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="priorities" title="Change Daily Priorities shape for this day" aria-label="Shape Daily Priorities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div>
               <div class="card-kicker">DAILY PLANNER</div>
@@ -1049,10 +1284,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <button class="btn sm primary" id="btn-add-todo">Add</button>
           </div>
           <div class="todo-list" id="daily-todos"></div>
-        </div>
+        </div><div class="w-cap-bot"></div></div>
 
         <!-- Daily Habits -->
-        <div class="card">
+        <div class="card daily-widget" data-widget="habits" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="habits" title="Change Daily Habits shape for this day" aria-label="Shape Daily Habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
             <div>
               <div class="card-kicker">RECURRING ROUTINE</div>
@@ -1072,10 +1307,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             </label>
           </div>
           <div class="task-list" id="today-tasks"></div>
-        </div>
+        </div><div class="w-cap-bot"></div></div>
 
         <!-- Hourly Time-Block Strip + Reusable Templates -->
-        <div class="card">
+        <div class="card daily-widget" data-widget="timeline" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="timeline" title="Change Hourly Schedule shape for this day" aria-label="Shape Hourly Schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div>
               <div class="card-kicker">HOBONICHI TIMELINE</div>
@@ -1096,12 +1331,12 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <button class="btn xs" id="btn-tl-del" title="Delete selected custom template" style="color:var(--danger);">&times;</button>
           </div>
           <div class="timeline-list" id="hourly-timeline"></div>
-        </div>
+        </div><div class="w-cap-bot"></div></div>
       </div>
 
       <!-- Right Column: Macros, Desk Timer, Stamp Day, Highlight & Ruled Memo -->
       <div>
-        <div class="card">
+        <div class="card daily-widget" data-widget="macros" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="macros" title="Change Protein & Calories shape for this day" aria-label="Shape Protein & Calories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div>
               <div class="card-kicker">NUTRITION LOG <span id="macro-date-lbl">(Today)</span></div>
@@ -1140,9 +1375,9 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
               </div>
             </div>
           </div>
-        </div>
+        </div><div class="w-cap-bot"></div></div>
 
-        <div class="card">
+        <div class="card daily-widget" data-widget="timer" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="timer" title="Change Focus & Workout Timer shape for this day" aria-label="Shape Focus & Workout Timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <div>
               <div class="card-kicker">DESK TIMER</div>
@@ -1161,9 +1396,9 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <button class="chip" data-qmin="45">45m</button>
             <button class="chip" data-qmin="60">60m</button>
           </div>
-        </div>
+        </div><div class="w-cap-bot"></div></div>
 
-        <div class="card">
+        <div class="card daily-widget" data-widget="stamp" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="stamp" title="Change Stamp Cycle shape for this day" aria-label="Shape Stamp Cycle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
           <div class="card-kicker">END OF DAY</div>
           <h2 class="card-title">Stamp Cycle Complete</h2>
           <p class="card-sub">Lock in today on your stamp grid or apply a Grace Day.</p>
@@ -1171,10 +1406,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <button class="btn primary" id="btn-complete-day" style="flex:1;">Stamp Day 1 Complete</button>
             <button class="btn warn" id="btn-use-grace">Grace Day</button>
           </div>
-        </div>
+        </div><div class="w-cap-bot"></div></div>
 
         <!-- 1-Line Daily Highlight + Ruled Memo -->
-        <div class="card">
+        <div class="card daily-widget" data-widget="memo" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="memo" title="Change Reflection & Memo shape for this day" aria-label="Shape Reflection & Memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
           <div class="card-kicker">DAILY HIGHLIGHT &amp; MEMO</div>
           <h2 class="card-title">Reflection</h2>
           <div class="intention-row" style="margin-top:8px;margin-bottom:10px;">
@@ -1189,7 +1424,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           </div>
           <textarea id="journal-text" class="ruled-memo" rows="4" placeholder="Write a few lines about this day..."></textarea>
           <button class="btn sm primary" id="btn-save-journal" style="margin-top:9px;">Save Memo to Archive</button>
-        </div>
+        </div><div class="w-cap-bot"></div></div>
       </div>
     </div>
   </section>
@@ -1771,11 +2006,44 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   </div>
 </div>
 
+
+<!-- Per-Widget Literal Shape Customizer Modal (v1.5) -->
+<div class="modal-backdrop" id="modal-wshape">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-head">
+      <h2 id="wshape-modal-title">Widget Shape</h2>
+      <button class="btn sm" data-close="modal-wshape">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);" id="wshape-modal-sub">
+        Customize this widget's literal silhouette &amp; paper tint for <strong id="wshape-date-lbl">today</strong>.
+      </p>
+      <div>
+        <div class="card-kicker" style="margin-bottom:7px;">LITERAL WIDGET SHAPE</div>
+        <div class="wshape-grid" id="wshape-picker-grid"></div>
+      </div>
+      <div>
+        <div class="card-kicker" style="margin-bottom:7px;">PAPER TINT</div>
+        <div class="wtint-row" id="wtint-picker-row"></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--border);">
+        <button type="button" class="btn xs sec" id="btn-wshape-apply-all">Apply to All Today</button>
+        <button type="button" class="btn xs" id="btn-wshape-save-def">Save as Default</button>
+        <button type="button" class="btn xs" id="btn-wshape-shuffle">&#9861; Shuffle Today</button>
+        <button type="button" class="btn xs" id="btn-wshape-reset-day" style="margin-left:auto;">Reset Today</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn primary" data-close="modal-wshape">Done</button>
+    </div>
+  </div>
+</div>
+
 <!-- Welcome Modal -->
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v1.4</h2>
+      <h2>Welcome to Hibi Techo v1.5</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -1786,7 +2054,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       </div>
       <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);">
         <strong>Make It Yours</strong>
-        <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-muted);">Tap the <strong>Seal</strong> or <strong>Ink menu</strong> in the header to customize your notebook title, hanko seal, paper pattern (Grid/Dots/Ruled/Blank), typography, and stamp marks.</p>
+        <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-muted);">Tap <strong>Shape</strong> on the top-right of <em>any</em> Daily Page widget to turn it into a <strong>Puffy Cloud, Vintage Scroll, Dragon Crest, Rose Plaque, Torn Sticky Note, Postage Stamp, or Archway</strong>—customized individually every single day.</p>
       </div>
     </div>
     <div class="modal-foot" style="justify-content:space-between;">
@@ -1923,6 +2191,78 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     { id: "st-hanko",    label: "Done Seal",svg: `<svg fill="none" viewBox="0 0 24 24" stroke="#C84B31" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.5 2.5 5-5.5"/></svg>` }
   ];
 
+
+  const WIDGET_META = {
+    masthead:   "Daily Masthead",
+    priorities: "Daily Priorities",
+    habits:     "Daily Habits",
+    timeline:   "Hourly Schedule",
+    macros:     "Protein & Calories",
+    timer:      "Focus & Workout Timer",
+    stamp:      "Stamp Cycle",
+    memo:       "Reflection & Memo"
+  };
+
+  const WIDGET_SHAPES = [
+    {
+      id: "paper", label: "Classic Paper",
+      preview: `<svg viewBox="0 0 64 42"><rect x="6" y="5" width="52" height="32" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="2"/></svg>`,
+      top: "", bot: ""
+    },
+    {
+      id: "cloud", label: "Puffy Cloud",
+      preview: `<svg viewBox="0 0 64 42"><path d="M16 34h33a9 9 0 0 0 1-17.9A12 12 0 0 0 27 10a10 10 0 0 0-12 9A8 8 0 0 0 16 34Z" fill="var(--surface)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      top: `<svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M1 34 C1 16, 22 10, 42 16 C56 4, 92 2, 114 14 C138 1, 184 1, 206 13 C232 2, 276 2, 298 14 C320 4, 352 6, 366 16 C384 11, 399 17, 399 34 Z" fill="var(--w-bg)"/><path d="M1 34 C1 16, 22 10, 42 16 C56 4, 92 2, 114 14 C138 1, 184 1, 206 13 C232 2, 276 2, 298 14 C320 4, 352 6, 366 16 C384 11, 399 17, 399 34" fill="none" stroke="var(--w-stroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>`,
+      bot: `<svg viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M1 0 C1 16, 26 22, 48 16 C68 28, 106 28, 128 17 C154 29, 202 29, 228 17 C254 28, 296 28, 318 16 C342 25, 376 22, 399 0 Z" fill="var(--w-bg)"/><path d="M1 0 C1 16, 26 22, 48 16 C68 28, 106 28, 128 17 C154 29, 202 29, 228 17 C254 28, 296 28, 318 16 C342 25, 376 22, 399 0" fill="none" stroke="var(--w-stroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>`
+    },
+    {
+      id: "scroll", label: "Vintage Scroll",
+      preview: `<svg viewBox="0 0 64 42"><rect x="11" y="10" width="42" height="22" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="6" width="54" height="6" rx="3" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="30" width="54" height="6" rx="3" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.8"/></svg>`,
+      top: `<svg viewBox="0 0 400 32" preserveAspectRatio="none"><rect x="12" y="18" width="376" height="14" fill="var(--w-bg)"/><line x1="12" y1="18" x2="12" y2="32" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><line x1="388" y1="18" x2="388" y2="32" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><rect x="2" y="5" width="396" height="14" rx="7" fill="color-mix(in srgb, var(--w-stroke) 22%, var(--w-bg))" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><rect x="2" y="8" width="12" height="8" rx="3" fill="var(--accent)" opacity="0.82"/><rect x="386" y="8" width="12" height="8" rx="3" fill="var(--accent)" opacity="0.82"/></svg>`,
+      bot: `<svg viewBox="0 0 400 32" preserveAspectRatio="none"><rect x="12" y="0" width="376" height="14" fill="var(--w-bg)"/><line x1="12" y1="0" x2="12" y2="14" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><line x1="388" y1="0" x2="388" y2="14" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><rect x="2" y="13" width="396" height="14" rx="7" fill="color-mix(in srgb, var(--w-stroke) 22%, var(--w-bg))" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><rect x="2" y="16" width="12" height="8" rx="3" fill="var(--accent)" opacity="0.82"/><rect x="386" y="16" width="12" height="8" rx="3" fill="var(--accent)" opacity="0.82"/></svg>`
+    },
+    {
+      id: "dragon", label: "Dragon Crest",
+      preview: `<svg viewBox="0 0 64 42"><path d="M12 10 L20 4 L32 9 L44 4 L52 10 L52 28 L32 38 L12 28 Z" fill="var(--surface)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      top: `<svg viewBox="0 0 400 42" preserveAspectRatio="none"><path d="M5 42 L5 24 L30 6 L64 20 L146 14 L200 3 L254 14 L336 20 L370 6 L395 24 L395 42 Z" fill="var(--w-bg)"/><path d="M5 42 L5 24 L30 6 L64 20 L146 14 L200 3 L254 14 L336 20 L370 6 L395 24 L395 42" fill="none" stroke="var(--w-stroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><polygon points="200,9 212,17 200,25 188,17" fill="var(--accent)"/></svg>`,
+      bot: `<svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M5 0 L5 10 L110 22 L200 32 L290 22 L395 10 L395 0 Z" fill="var(--w-bg)"/><path d="M5 0 L5 10 L110 22 L200 32 L290 22 L395 10 L395 0" fill="none" stroke="var(--w-stroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M182 18 L200 26 L218 18" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`
+    },
+    {
+      id: "rose", label: "Rose Plaque",
+      preview: `<svg viewBox="0 0 64 42"><path d="M10 12 Q32 2 54 12 L54 30 Q32 40 10 30 Z" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="9" r="3" fill="var(--accent)"/></svg>`,
+      top: `<svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M4 40 Q4 20 34 20 Q110 20 156 8 Q200 0 244 8 Q290 20 366 20 Q396 20 396 40 Z" fill="var(--w-bg)"/><path d="M4 40 Q4 20 34 20 Q110 20 156 8 Q200 0 244 8 Q290 20 366 20 Q396 20 396 40" fill="none" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M168 18 Q182 10 192 16 M232 18 Q218 10 208 16" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/><circle cx="200" cy="14" r="6" fill="var(--accent)"/><circle cx="200" cy="14" r="2.5" fill="var(--w-bg)"/></svg>`,
+      bot: `<svg viewBox="0 0 400 32" preserveAspectRatio="none"><path d="M4 0 Q4 16 34 16 Q116 16 164 26 Q200 32 236 26 Q284 16 366 16 Q396 16 396 0 Z" fill="var(--w-bg)"/><path d="M4 0 Q4 16 34 16 Q116 16 164 26 Q200 32 236 26 Q284 16 366 16 Q396 16 396 0" fill="none" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="200" cy="20" r="3.5" fill="var(--accent)"/></svg>`
+    },
+    {
+      id: "sticky", label: "Sticky Note",
+      preview: `<svg viewBox="0 0 64 42"><path d="M10 8 L54 8 L54 29 L45 37 L10 37 Z" fill="#FFF7D6" stroke="currentColor" stroke-width="1.8"/><rect x="23" y="4" width="18" height="6" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.2"/></svg>`,
+      top: `<svg viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M1 28 L1 12 L16 16 L32 11 L50 16 L68 11 L86 15 L104 11 L122 16 L142 11 L160 15 L180 11 L200 16 L220 11 L240 15 L260 11 L280 16 L300 11 L320 15 L340 11 L360 16 L380 11 L399 15 L399 28 Z" fill="var(--w-bg)"/><path d="M1 28 L1 12 L16 16 L32 11 L50 16 L68 11 L86 15 L104 11 L122 16 L142 11 L160 15 L180 11 L200 16 L220 11 L240 15 L260 11 L280 16 L300 11 L320 15 L340 11 L360 16 L380 11 L399 15 L399 28" fill="none" stroke="var(--w-stroke)" stroke-width="1.6" vector-effect="non-scaling-stroke"/><rect x="155" y="2" width="90" height="16" rx="2" fill="color-mix(in srgb, var(--accent) 26%, transparent)" stroke="color-mix(in srgb, var(--accent) 55%, transparent)" stroke-width="1.2" transform="rotate(-1.8 200 10)"/></svg>`,
+      bot: ""
+    },
+    {
+      id: "stamp", label: "Postage Stamp",
+      preview: `<svg viewBox="0 0 64 42"><rect x="8" y="6" width="48" height="30" fill="var(--surface)" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><rect x="12" y="10" width="40" height="22" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 2"/></svg>`,
+      top: `<svg viewBox="0 0 400 14" preserveAspectRatio="none"><path d="M0 14 L0 6 Q10 0 20 6 Q30 0 40 6 Q50 0 60 6 Q70 0 80 6 Q90 0 100 6 Q110 0 120 6 Q130 0 140 6 Q150 0 160 6 Q170 0 180 6 Q190 0 200 6 Q210 0 220 6 Q230 0 240 6 Q250 0 260 6 Q270 0 280 6 Q290 0 300 6 Q310 0 320 6 Q330 0 340 6 Q350 0 360 6 Q370 0 380 6 Q390 0 400 6 L400 14 Z" fill="var(--w-bg)"/><path d="M0 6 Q10 0 20 6 Q30 0 40 6 Q50 0 60 6 Q70 0 80 6 Q90 0 100 6 Q110 0 120 6 Q130 0 140 6 Q150 0 160 6 Q170 0 180 6 Q190 0 200 6 Q210 0 220 6 Q230 0 240 6 Q250 0 260 6 Q270 0 280 6 Q290 0 300 6 Q310 0 320 6 Q330 0 340 6 Q350 0 360 6 Q370 0 380 6 Q390 0 400 6" fill="none" stroke="var(--w-stroke)" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`,
+      bot: `<svg viewBox="0 0 400 14" preserveAspectRatio="none"><path d="M0 0 L0 8 Q10 14 20 8 Q30 14 40 8 Q50 14 60 8 Q70 14 80 8 Q90 14 100 8 Q110 14 120 8 Q130 14 140 8 Q150 14 160 8 Q170 14 180 8 Q190 14 200 8 Q210 14 220 8 Q230 14 240 8 Q250 14 260 8 Q270 14 280 8 Q290 14 300 8 Q310 14 320 8 Q330 14 340 8 Q350 14 360 8 Q370 14 380 8 Q390 14 400 8 L400 0 Z" fill="var(--w-bg)"/><path d="M0 8 Q10 14 20 8 Q30 14 40 8 Q50 14 60 8 Q70 14 80 8 Q90 14 100 8 Q110 14 120 8 Q130 14 140 8 Q150 14 160 8 Q170 14 180 8 Q190 14 200 8 Q210 14 220 8 Q230 14 240 8 Q250 14 260 8 Q270 14 280 8 Q290 14 300 8 Q310 14 320 8 Q330 14 340 8 Q350 14 360 8 Q370 14 380 8 Q390 14 400 8" fill="none" stroke="var(--w-stroke)" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`
+    },
+    {
+      id: "arch", label: "Arch Window",
+      preview: `<svg viewBox="0 0 64 42"><path d="M12 36 L12 18 Q12 5 32 5 Q52 5 52 18 L52 36 Z" fill="var(--surface)" stroke="currentColor" stroke-width="2"/></svg>`,
+      top: `<svg viewBox="0 0 400 42" preserveAspectRatio="none"><path d="M4 42 L4 34 C4 12, 110 3, 200 3 C290 3, 396 12, 396 34 L396 42 Z" fill="var(--w-bg)"/><path d="M4 42 L4 34 C4 12, 110 3, 200 3 C290 3, 396 12, 396 34 L396 42" fill="none" stroke="var(--w-stroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M22 40 C22 18, 120 11, 200 11 C280 11, 378 18, 378 40" fill="none" stroke="color-mix(in srgb, var(--w-stroke) 45%, transparent)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>`,
+      bot: `<svg viewBox="0 0 400 18" preserveAspectRatio="none"><path d="M4 0 L396 0 L396 9 L400 9 L400 17 L0 17 L0 9 L4 9 Z" fill="var(--w-bg)"/><path d="M4 0 L4 9 L0 9 L0 17 L400 17 L400 9 L396 9 L396 0" fill="none" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`
+    }
+  ];
+
+  const WIDGET_TINTS = [
+    { id: "auto",      label: "Default",   color: "#FFFDF9" },
+    { id: "sky",       label: "Sky",       color: "#DCECFB" },
+    { id: "cream",     label: "Butter",    color: "#FFF5C0" },
+    { id: "parchment", label: "Parchment", color: "#EFE2C4" },
+    { id: "sage",      label: "Sage",      color: "#DCECDF" },
+    { id: "blush",     label: "Blush",     color: "#FADFD9" },
+    { id: "obsidian",  label: "Obsidian",  color: "#1E1C1A" }
+  ];
+
   const DEFAULT_TEMPLATES = [
     { id: "tpl-work", name: "Workday", builtin: true, schedule: { 6:"Wake up & hydrate", 7:"Morning walk / light stretch", 8:"Work shift / Deep focus", 12:"High-protein lunch", 17:"Strength training", 19:"Dinner & cleanup", 21:"Read 10 pages & wind down" } },
     { id: "tpl-off",  name: "Off Day", builtin: true, schedule: { 8:"Slow morning & coffee", 10:"Strength session / hobby", 13:"Meal prep & groceries", 16:"Outdoor walk", 20:"Relax / Read" } },
@@ -2037,6 +2377,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       weeklyReview: { win: "", next: "" },
       customTemplates: [], // { id, name, schedule:{} }
       customStickers: [],  // { id, label, img }
+      defaultWidgetShapes: {}, // widgetId -> { shape, tint }
       dailyLogs: {},       // dateKey -> { intention, highlight, todos, progress, macros, schedule }
       tasks: VAULT_TASKS.slice(0, 5).map(t => ({ ...t, days: [...t.days] })),
       days: {},
@@ -2067,6 +2408,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         clockFormat: p.clockFormat === "24" ? "24" : "12",
         customTemplates: Array.isArray(p.customTemplates) ? p.customTemplates : [],
         customStickers: Array.isArray(p.customStickers) ? p.customStickers : [],
+        defaultWidgetShapes: (p.defaultWidgetShapes && typeof p.defaultWidgetShapes === 'object') ? p.defaultWidgetShapes : {},
         macroTargets: { ...b.macroTargets, ...(p.macroTargets || {}) },
         weeklyReview: { ...b.weeklyReview, ...(p.weeklyReview || {}) },
         photos: { ...b.photos, ...(p.photos || {}) },
@@ -2097,6 +2439,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     if (!Array.isArray(log.stickers)) log.stickers = [];
     if (typeof log.washi !== "string") log.washi = "none";
     if (typeof log.weather !== "string") log.weather = "";
+    if (!log.widgetShapes || typeof log.widgetShapes !== "object") log.widgetShapes = {};
     return log;
   }
 
@@ -2411,6 +2754,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     }).join("");
     document.getElementById("daily-sticker-bar").innerHTML = `
       <button class="btn xs" id="btn-open-decor">+ Stamp / Washi</button>
+      <button class="btn xs sec" id="btn-quick-shuffle">&#9861; Shuffle Shapes</button>
       ${pinnedHtml || `<span style="font-size:11.5px;color:var(--text-muted);font-style:italic;">Tap to add stamps or washi tape to this page</span>`}
     `;
 
@@ -2530,6 +2874,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       }).join("");
     }
 
+    applyDailyWidgetShapes();
     const committed = Boolean(state.days[state.currentDay]);
     document.getElementById("btn-complete-day").textContent = committed
       ? `Advance to Day ${state.currentDay + 1}`
@@ -2991,6 +3336,51 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   }
 
 
+
+  function getWidgetStyleForDay(wid, log) {
+    const dayOv = (log.widgetShapes && log.widgetShapes[wid]) || null;
+    const defOv = (state.defaultWidgetShapes && state.defaultWidgetShapes[wid]) || null;
+    return {
+      shape: (dayOv && dayOv.shape) || (defOv && defOv.shape) || "paper",
+      tint:  (dayOv && dayOv.tint)  || (defOv && defOv.tint)  || "auto"
+    };
+  }
+
+  function applyDailyWidgetShapes() {
+    const log = getDayLog(activeDateKey);
+    document.querySelectorAll('#tab-daily .daily-widget').forEach(el => {
+      const wid = el.dataset.widget;
+      const cfg = getWidgetStyleForDay(wid, log);
+      const spec = WIDGET_SHAPES.find(s => s.id === cfg.shape) || WIDGET_SHAPES[0];
+      el.setAttribute("data-wshape", spec.id);
+      el.setAttribute("data-wtint", cfg.tint || "auto");
+      const topEl = el.querySelector(":scope > .w-cap-top");
+      const botEl = el.querySelector(":scope > .w-cap-bot");
+      if (topEl) topEl.innerHTML = spec.top || "";
+      if (botEl) botEl.innerHTML = spec.bot || "";
+      const btn = el.querySelector(`[data-open-wshape="${wid}"] span`);
+      if (btn) btn.textContent = spec.id === "paper" ? "Shape" : spec.label.split(" ")[0];
+    });
+  }
+
+  let activeEditWidgetId = "priorities";
+  function renderWidgetShapeModal() {
+    const log = getDayLog(activeDateKey);
+    const cfg = getWidgetStyleForDay(activeEditWidgetId, log);
+    document.getElementById("wshape-modal-title").textContent = `Shape: ${WIDGET_META[activeEditWidgetId] || "Widget"}`;
+    document.getElementById("wshape-date-lbl").textContent = activeDateKey === todayKey() ? "today" : activeDateKey;
+
+    document.getElementById("wshape-picker-grid").innerHTML = WIDGET_SHAPES.map(ws => `
+      <button type="button" class="wshape-tile ${cfg.shape === ws.id ? "active" : ""}" data-pick-wshape="${ws.id}">
+        ${ws.preview}<span>${ws.label}</span>
+      </button>`).join("");
+
+    document.getElementById("wtint-picker-row").innerHTML = WIDGET_TINTS.map(wt => `
+      <button type="button" class="wtint-btn ${cfg.tint === wt.id ? "active" : ""}" data-pick-wtint="${wt.id}">
+        <span class="wtint-dot" style="background:${wt.color};"></span><span>${wt.label}</span>
+      </button>`).join("");
+  }
+
   function renderDecorModal() {
     const log = getDayLog(activeDateKey);
     document.getElementById("weather-picker-grid").innerHTML = WEATHER_STAMPS.map(w => `
@@ -3062,6 +3452,16 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     tLog.weather = "clear";
     tLog.washi = "olive";
     tLog.stickers = ["st-iron", "st-coffee", "st-peak"];
+    tLog.widgetShapes = {
+      masthead:   { shape: "arch",   tint: "auto" },
+      priorities: { shape: "sticky", tint: "cream" },
+      habits:     { shape: "cloud",  tint: "sky" },
+      timeline:   { shape: "scroll", tint: "parchment" },
+      macros:     { shape: "stamp",  tint: "sage" },
+      timer:      { shape: "paper",  tint: "auto" },
+      stamp:      { shape: "rose",   tint: "blush" },
+      memo:       { shape: "dragon", tint: "obsidian" }
+    };
     tLog.todos = [
       { id: "td1", text: "Prep high-protein chicken & rice for 3 days", done: true },
       { id: "td2", text: "Evening 30-min outdoor walk", done: false },
@@ -3231,6 +3631,91 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       r.readAsDataURL(f); e.target.value = "";
     });
 
+
+    // v1.5 Per-Widget Literal Shape Customizer Events
+    function shuffleTodayShapes() {
+      const log = getDayLog(activeDateKey);
+      const prev = JSON.parse(JSON.stringify(log.widgetShapes || {}));
+      const pool = [
+        { shape: "cloud",  tint: "sky" },
+        { shape: "scroll", tint: "parchment" },
+        { shape: "dragon", tint: "obsidian" },
+        { shape: "rose",   tint: "blush" },
+        { shape: "sticky", tint: "cream" },
+        { shape: "stamp",  tint: "sage" },
+        { shape: "arch",   tint: "auto" }
+      ];
+      Object.keys(WIDGET_META).forEach((wid, idx) => {
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        log.widgetShapes[wid] = { shape: pick.shape, tint: pick.tint };
+      });
+      saveState(true); applyDailyWidgetShapes();
+      chime([523, 659], 0.08);
+      showToast("Shuffled today's widget shapes", "Undo", () => {
+        getDayLog(activeDateKey).widgetShapes = prev; saveState(false); applyDailyWidgetShapes();
+      });
+    }
+
+    document.getElementById("tab-daily").addEventListener("click", e => {
+      const shBtn = e.target.closest("[data-open-wshape]");
+      if (shBtn) {
+        activeEditWidgetId = shBtn.dataset.openWshape;
+        renderWidgetShapeModal();
+        openModal("modal-wshape");
+        return;
+      }
+      if (e.target.closest("#btn-quick-shuffle")) {
+        shuffleTodayShapes();
+      }
+    });
+
+    document.getElementById("wshape-picker-grid").addEventListener("click", e => {
+      const b = e.target.closest("[data-pick-wshape]"); if (!b) return;
+      const log = getDayLog(activeDateKey);
+      const cur = getWidgetStyleForDay(activeEditWidgetId, log);
+      log.widgetShapes[activeEditWidgetId] = { shape: b.dataset.pickWshape, tint: cur.tint };
+      chime([560], 0.06); saveState(true); applyDailyWidgetShapes(); renderWidgetShapeModal();
+    });
+
+    document.getElementById("wtint-picker-row").addEventListener("click", e => {
+      const b = e.target.closest("[data-pick-wtint]"); if (!b) return;
+      const log = getDayLog(activeDateKey);
+      const cur = getWidgetStyleForDay(activeEditWidgetId, log);
+      log.widgetShapes[activeEditWidgetId] = { shape: cur.shape, tint: b.dataset.pickWtint };
+      chime([490], 0.05); saveState(true); applyDailyWidgetShapes(); renderWidgetShapeModal();
+    });
+
+    document.getElementById("btn-wshape-apply-all").addEventListener("click", () => {
+      const log = getDayLog(activeDateKey);
+      const cur = getWidgetStyleForDay(activeEditWidgetId, log);
+      Object.keys(WIDGET_META).forEach(wid => { log.widgetShapes[wid] = { ...cur }; });
+      saveState(true); applyDailyWidgetShapes();
+      showToast(`Applied ${cur.shape} to all widgets for ${activeDateKey}`);
+    });
+
+    document.getElementById("btn-wshape-save-def").addEventListener("click", () => {
+      const log = getDayLog(activeDateKey);
+      if (!state.defaultWidgetShapes) state.defaultWidgetShapes = {};
+      Object.keys(WIDGET_META).forEach(wid => {
+        state.defaultWidgetShapes[wid] = getWidgetStyleForDay(wid, log);
+      });
+      saveState(true); showToast("Saved today's widget shapes as your default layout");
+    });
+
+    document.getElementById("btn-wshape-shuffle").addEventListener("click", () => {
+      shuffleTodayShapes(); renderWidgetShapeModal();
+    });
+
+    document.getElementById("btn-wshape-reset-day").addEventListener("click", () => {
+      const log = getDayLog(activeDateKey);
+      const prev = JSON.parse(JSON.stringify(log.widgetShapes || {}));
+      Object.keys(WIDGET_META).forEach(wid => { log.widgetShapes[wid] = { shape: "paper", tint: "auto" }; });
+      saveState(true); applyDailyWidgetShapes(); renderWidgetShapeModal();
+      showToast("Reset today's widgets to Classic Paper", "Undo", () => {
+        getDayLog(activeDateKey).widgetShapes = prev; saveState(false); applyDailyWidgetShapes();
+      });
+    });
+
     // Personalize Notebook Modal
     ["brand-seal", "btn-open-personalize", "btn-index-personalize"].forEach(id => {
       document.getElementById(id).addEventListener("click", () => { pop.classList.remove("open"); openPersonalizeModal(); });
@@ -3254,7 +3739,13 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
     // Modals
     document.getElementById("btn-open-welcome").addEventListener("click", () => openModal("modal-welcome"));
-    document.getElementById("btn-welcome-fresh").addEventListener("click", () => { state.seenWelcome = true; saveState(false); closeModal("modal-welcome"); });
+    document.getElementById("btn-welcome-fresh").addEventListener("click", () => {
+      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
+      state = { ...defaultState(), ...keep, seenWelcome: true };
+      activeDateKey = todayKey();
+      saveState(false); applyAppearance(); renderAll(); closeModal("modal-welcome");
+      showToast("Started with a blank page");
+    });
     document.getElementById("btn-welcome-sample").addEventListener("click", () => { loadSamplePlanner(); closeModal("modal-welcome"); });
     document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
     document.querySelectorAll(".modal-backdrop").forEach(bd => bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); }));
