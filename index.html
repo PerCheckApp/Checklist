@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="cyber" data-mode="dark" data-theme="tron">
+<html lang="en" data-skin="orbital" data-mode="dark" data-theme="spacex">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PROTOCOL-75 — Sci-Fi Discipline &amp; Iron Terminal</title>
 
 <!-- PWA & Mobile App Meta Tags -->
-<meta name="theme-color" id="meta-theme-color" content="#05060A" />
+<meta name="theme-color" id="meta-theme-color" content="#070B12" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="PROTOCOL-75" />
@@ -145,6 +145,128 @@
 [data-skin="retro"] .pill-btn:active { transform: translateY(1px); box-shadow: none; }
 [data-skin="retro"] .bar-fill { background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 12px); }
 [data-skin="retro"] .bar-fill.cals { background: repeating-linear-gradient(90deg, var(--secondary) 0 10px, transparent 10px 12px); }
+
+
+/* ============================================================================
+   SKIN 3: ORBITAL COCKPIT / CLEAN AEROSPACE (SPACEX / STARFIELD)
+   ============================================================================ */
+[data-skin="orbital"] {
+  --bg: #070B12;
+  --surface: #0D1420;
+  --surface-2: #131D2E;
+  --surface-3: #1C2A42;
+  --text: #F0F6FC;
+  --text-muted: #8499B8;
+  --border: #223452;
+  --accent: #38BDF8;
+  --accent-hover: #0EA5E9;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-text: #041826;
+  --secondary: #E2E8F0;
+  --secondary-soft: rgba(226, 232, 240, 0.12);
+  --warn: #F59E0B;
+  --warn-soft: rgba(245, 158, 11, 0.15);
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --glow: 0 0 12px rgba(56, 189, 248, 0.18);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Orbital Colorways (Dark) */
+[data-skin="orbital"][data-theme="starfield"] { --accent:#F59E0B; --accent-hover:#D97706; --accent-soft:rgba(245,158,11,.15); --accent-text:#1F1302; --secondary:#38BDF8; }
+[data-skin="orbital"][data-theme="lunar"]     { --accent:#E2E8F0; --accent-hover:#CBD5E1; --accent-soft:rgba(226,232,240,.14); --accent-text:#0B111C; --secondary:#38BDF8; }
+[data-skin="orbital"][data-theme="mars"]      { --accent:#FB923C; --accent-hover:#F97316; --accent-soft:rgba(251,146,60,.15); --accent-text:#240E02; --secondary:#F87171; }
+
+/* Orbital Light Mode (Flight Deck Day) */
+[data-skin="orbital"][data-mode="light"] {
+  --bg: #F1F5F9; --surface: #FFFFFF; --surface-2: #E6EDF5; --surface-3: #D8E2EE;
+  --text: #0F172A; --text-muted: #556987; --border: #CBD5E1;
+  --accent: #0284C7; --accent-hover: #0369A1; --accent-soft: #E0F2FE; --accent-text: #FFFFFF;
+  --secondary: #334155; --secondary-soft: #E2E8F0;
+  --warn: #D97706; --warn-soft: #FEF3C7;
+  --ok: #059669; --ok-soft: #D1FAE5;
+  --danger: #DC2626; --danger-soft: #FEE2E2;
+  --glow: none;
+}
+[data-skin="orbital"][data-mode="light"][data-theme="starfield"] { --accent:#D97706; --accent-hover:#B45309; --accent-soft:#FEF3C7; }
+[data-skin="orbital"][data-mode="light"][data-theme="lunar"]     { --accent:#1E293B; --accent-hover:#0F172A; --accent-soft:#E2E8F0; }
+[data-skin="orbital"][data-mode="light"][data-theme="mars"]      { --accent:#EA580C; --accent-hover:#C2410C; --accent-soft:#FFEDD5; }
+
+[data-skin="orbital"] body {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%),
+    radial-gradient(color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+[data-skin="orbital"] .card {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* ============================================================================
+   SKIN 4: SOLARPUNK / CLEAN BIO-LAB (DUNE / MIRROR'S EDGE)
+   ============================================================================ */
+[data-skin="biolab"] {
+  --bg: #F6F7F5;
+  --surface: #FFFFFF;
+  --surface-2: #EEF0EC;
+  --surface-3: #E1E5DD;
+  --text: #111613;
+  --text-muted: #5C6860;
+  --border: #D2D9CE;
+  --accent: #0D9488;
+  --accent-hover: #0F766E;
+  --accent-soft: #CCFBF1;
+  --accent-text: #FFFFFF;
+  --secondary: #EA580C;
+  --secondary-soft: #FFEDD5;
+  --warn: #D97706;
+  --warn-soft: #FEF3C7;
+  --ok: #059669;
+  --ok-soft: #D1FAE5;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+  --glow: none;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Bio-Lab Colorways (Light-first) */
+[data-skin="biolab"][data-theme="mirrors"] { --accent:#E11D48; --accent-hover:#BE123C; --accent-soft:#FFE4E6; --secondary:#0284C7; --secondary-soft:#E0F2FE; }
+[data-skin="biolab"][data-theme="dune"]    { --accent:#C26A27; --accent-hover:#9E531C; --accent-soft:#FDE8D7; --secondary:#0D9488; --secondary-soft:#CCFBF1; }
+[data-skin="biolab"][data-theme="cobalt"]  { --accent:#2563EB; --accent-hover:#1D4ED8; --accent-soft:#DBEAFE; --secondary:#0D9488; --secondary-soft:#CCFBF1; }
+
+/* Bio-Lab Dark Mode (Night Lab) */
+[data-skin="biolab"][data-mode="dark"] {
+  --bg: #0E1311; --surface: #151C19; --surface-2: #1D2622; --surface-3: #27332E;
+  --text: #EDF2EF; --text-muted: #8FA398; --border: #2B3933;
+  --accent: #2DD4BF; --accent-hover: #14B8A6; --accent-soft: rgba(45, 212, 191, 0.14); --accent-text: #041F1C;
+  --secondary: #FB923C; --secondary-soft: rgba(251, 146, 60, 0.15);
+  --warn: #FBBF24; --warn-soft: rgba(251, 191, 36, 0.15);
+  --ok: #34D399; --ok-soft: rgba(52, 211, 153, 0.14);
+  --danger: #F87171; --danger-soft: rgba(248, 113, 113, 0.15);
+}
+[data-skin="biolab"][data-mode="dark"][data-theme="mirrors"] { --accent:#FB7185; --accent-hover:#F43F5E; --accent-soft:rgba(251,113,133,.15); --accent-text:#26050B; }
+[data-skin="biolab"][data-mode="dark"][data-theme="dune"]    { --accent:#F59E0B; --accent-hover:#D97706; --accent-soft:rgba(245,158,11,.15); --accent-text:#241402; }
+[data-skin="biolab"][data-mode="dark"][data-theme="cobalt"]  { --accent:#60A5FA; --accent-hover:#3B82F6; --accent-soft:rgba(96,165,250,.15); --accent-text:#06172E; }
+
+[data-skin="biolab"] body {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+[data-skin="biolab"] .card {
+  box-shadow: 0 4px 18px rgba(15, 23, 18, 0.06);
+}
 
 /* ============================================================================
    BASE & LAYOUT
@@ -564,7 +686,9 @@ button { cursor: pointer; border: none; background: none; }
           <div class="theme-popover" id="theme-popover">
             <h4>Interface Style</h4>
             <div class="skin-switch">
-              <button class="skin-btn active" data-skin-pick="cyber">CYBERPUNK</button>
+              <button class="skin-btn active" data-skin-pick="orbital">ORBITAL</button>
+              <button class="skin-btn" data-skin-pick="biolab">BIO-LAB</button>
+              <button class="skin-btn" data-skin-pick="cyber">CYBERPUNK</button>
               <button class="skin-btn" data-skin-pick="retro">CASSETTE</button>
             </div>
             <h4>Display Colorway</h4>
@@ -1081,8 +1205,10 @@ button { cursor: pointer; border: none; background: none; }
     <div class="modal-body" style="font-size:13px;">
       <p style="margin:0;">Offline sci-fi discipline &amp; 8-week weightlifting terminal. Pick your interface style below (you can switch anytime in the header):</p>
       <div class="skin-switch" style="margin-bottom:2px;">
-        <button class="skin-btn active" data-skin-pick="cyber" style="padding:10px 8px;">CYBERPUNK<br><span style="font-size:9.5px;font-weight:600;opacity:.8;">Tron / Blade Runner</span></button>
-        <button class="skin-btn" data-skin-pick="retro" style="padding:10px 8px;">CASSETTE SCI-FI<br><span style="font-size:9.5px;font-weight:600;opacity:.8;">Alien / Fallout / TE</span></button>
+        <button class="skin-btn active" data-skin-pick="orbital" style="padding:9px 6px;">ORBITAL COCKPIT<br><span style="font-size:9.5px;font-weight:600;opacity:.8;">SpaceX / Starfield</span></button>
+        <button class="skin-btn" data-skin-pick="biolab" style="padding:9px 6px;">SOLARPUNK LAB<br><span style="font-size:9.5px;font-weight:600;opacity:.8;">Mirror's Edge / Dune</span></button>
+        <button class="skin-btn" data-skin-pick="cyber" style="padding:9px 6px;">CYBERPUNK<br><span style="font-size:9.5px;font-weight:600;opacity:.8;">Tron / Blade Runner</span></button>
+        <button class="skin-btn" data-skin-pick="retro" style="padding:9px 6px;">CASSETTE SCI-FI<br><span style="font-size:9.5px;font-weight:600;opacity:.8;">Alien / Fallout / TE</span></button>
       </div>
       <div style="padding:10px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);">
         <strong>8-Week Iron Plan + Plate Calculator</strong>
@@ -1134,6 +1260,32 @@ button { cursor: pointer; border: none; background: none; }
   const ALL_DOWS = [0, 1, 2, 3, 4, 5, 6];
 
   const SKIN_CONFIG = {
+    orbital: {
+      sub: "Orbital Cockpit // Aerospace Discipline",
+      kicker: "ORBITAL TELEMETRY // NOMINAL",
+      defaultTheme: "spacex",
+      defaultMode: "dark",
+      emblem: `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>`,
+      themes: [
+        { id: "spacex",    name: "Aerospace Cyan",    color: "#38BDF8" },
+        { id: "starfield", name: "Starfield Gold",    color: "#F59E0B" },
+        { id: "lunar",     name: "Lunar Titanium",    color: "#E2E8F0" },
+        { id: "mars",      name: "Mars Telemetry",    color: "#FB923C" }
+      ]
+    },
+    biolab: {
+      sub: "Solarpunk Bio-Lab // Clean Metrics",
+      kicker: "BIO-LAB // CYCLE CALIBRATED",
+      defaultTheme: "teal",
+      defaultMode: "light",
+      emblem: `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 12h14"/><circle cx="12" cy="12" r="7"/></svg>`,
+      themes: [
+        { id: "teal",    name: "Surgical Teal",       color: "#0D9488" },
+        { id: "mirrors", name: "Mirror's Edge Red",   color: "#E11D48" },
+        { id: "dune",    name: "Arrakis Sand",        color: "#C26A27" },
+        { id: "cobalt",  name: "Bio Cobalt",          color: "#2563EB" }
+      ]
+    },
     cyber: {
       sub: "Neon Terminal // Discipline & Iron",
       kicker: "NEON TERMINAL // SYS.LINK ACTIVE",
@@ -1215,7 +1367,7 @@ button { cursor: pointer; border: none; background: none; }
 
   function defaultState() {
     return {
-      skin: "cyber", mode: "dark", theme: "tron", sound: true, seenWelcome: false,
+      skin: "orbital", mode: "dark", theme: "spacex", sound: true, seenWelcome: false,
       ruleMode: "flex", targetDays: 75, currentDay: 1, streak: 0, bestStreak: 0, graceLeft: 3,
       restDays: [0],
       macroTargets: { protein: 180, cals: 2000 },
@@ -1242,7 +1394,7 @@ button { cursor: pointer; border: none; background: none; }
       const p = JSON.parse(raw), b = defaultState();
       return {
         ...b, ...p,
-        skin: p.skin === "retro" ? "retro" : "cyber",
+        skin: SKIN_CONFIG[p.skin] ? p.skin : "orbital",
         macroTargets: { ...b.macroTargets, ...(p.macroTargets || {}) },
         photos: { ...b.photos, ...(p.photos || {}) },
         dailyLogs: p.dailyLogs || {},
@@ -1391,7 +1543,7 @@ button { cursor: pointer; border: none; background: none; }
 
   // ===== APPEARANCE (SKIN + COLORWAY + MODE) =====
   function applyAppearance() {
-    const skinCfg = SKIN_CONFIG[state.skin] || SKIN_CONFIG.cyber;
+    const skinCfg = SKIN_CONFIG[state.skin] || SKIN_CONFIG.orbital;
     if (!skinCfg.themes.some(t => t.id === state.theme)) {
       state.theme = skinCfg.defaultTheme;
     }
@@ -1900,13 +2052,15 @@ button { cursor: pointer; border: none; background: none; }
       const sk = e.target.closest("[data-skin-pick]");
       if (sk) {
         const nextSkin = sk.dataset.skinPick;
-        if (state.skin !== nextSkin) {
+        if (state.skin !== nextSkin && SKIN_CONFIG[nextSkin]) {
           state.skin = nextSkin;
           state.theme = SKIN_CONFIG[nextSkin].defaultTheme;
+          state.mode = SKIN_CONFIG[nextSkin].defaultMode || "dark";
           saveState(false);
           applyAppearance();
           beep([520, 740], 0.08);
-          showToast(`STYLE // ${nextSkin === "cyber" ? "CYBERPUNK TERMINAL" : "CASSETTE SCI-FI"}`);
+          const labels = { orbital: "ORBITAL COCKPIT", biolab: "SOLARPUNK BIO-LAB", cyber: "CYBERPUNK TERMINAL", retro: "CASSETTE SCI-FI" };
+          showToast(`STYLE // ${labels[nextSkin]}`);
         }
         return;
       }

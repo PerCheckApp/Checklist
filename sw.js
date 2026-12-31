@@ -1,4 +1,4 @@
-const CACHE_NAME = 'protocol75-v1-0';
+const CACHE_NAME = 'protocol75-v2-1';
 const CORE_ASSETS = [
   './',
   './index.html',
