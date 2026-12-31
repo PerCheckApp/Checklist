@@ -1101,8 +1101,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   border-bottom-right-radius: 16px;
 }
 
-/* 3. Fixed-Aspect Mirrored Corner Artwork Overlays (ZERO STRETCHING) */
-.w-art-tl, .w-art-br {
+/* 3. All-4-Corner Mirrored Artwork Overlays (Wraps Around + Zero Text Overlap) */
+.w-art-tl, .w-art-tr, .w-art-bl, .w-art-br {
   position: absolute;
   pointer-events: none;
   z-index: 4;
@@ -1110,50 +1110,68 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   -webkit-user-drag: none;
   object-fit: contain;
 }
-.w-art-br {
-  transform: rotate(180deg);
-}
+.w-art-tr { transform: scaleX(-1); }
+.w-art-bl { transform: scaleY(-1); }
+.w-art-br { transform: rotate(180deg); }
 
-/* DRAGON & LANTERN ILLUSTRATED WIDGET */
+/* DRAGON & LANTERN 4-CORNER WRAP WIDGET */
 .daily-widget[data-wshape="dragon"] .w-cap-top,
 .daily-widget[data-wshape="dragon"] .w-cap-bot { display: none !important; }
 .daily-widget[data-wshape="dragon"] > .w-inner {
-  margin: 4px !important;
+  margin: 12px 6px !important;
   background: var(--w-bg);
-  border: 1.8px solid #B53328;
-  box-shadow: inset 0 0 0 4px var(--w-bg), inset 0 0 0 5px rgba(181, 51, 40, 0.36);
+  border: 2px solid #B53328;
+  box-shadow: inset 0 0 0 5px var(--w-bg), inset 0 0 0 6.5px rgba(181, 51, 40, 0.42);
   border-radius: 4px;
-  padding: 40px 22px 24px !important;
+  padding: 50px 30px 34px !important;
 }
-.daily-widget[data-wshape="dragon"] .w-art-tl {
-  top: -12px; left: -12px; width: 200px; height: 200px;
-}
+.daily-widget[data-wshape="dragon"] .w-art-tl,
+.daily-widget[data-wshape="dragon"] .w-art-tr,
+.daily-widget[data-wshape="dragon"] .w-art-bl,
 .daily-widget[data-wshape="dragon"] .w-art-br {
-  bottom: -12px; right: -12px; width: 200px; height: 200px;
+  width: 158px; height: 158px;
 }
-.daily-widget[data-wshape="dragon"] > .w-inner > *:not(.w-art-tl):not(.w-art-br):not(.w-shape-btn) {
+.daily-widget[data-wshape="dragon"] .w-art-tl { top: -18px; left: -18px; }
+.daily-widget[data-wshape="dragon"] .w-art-tr { top: -18px; right: -18px; }
+.daily-widget[data-wshape="dragon"] .w-art-bl { bottom: -18px; left: -18px; }
+.daily-widget[data-wshape="dragon"] .w-art-br { bottom: -18px; right: -18px; }
+.daily-widget[data-wshape="dragon"] > .w-inner > *:not(.w-art-tl):not(.w-art-tr):not(.w-art-bl):not(.w-art-br):not(.w-shape-btn) {
   position: relative; z-index: 5;
 }
+.daily-widget[data-wshape="dragon"] .w-shape-btn {
+  top: 10px !important;
+  right: 50% !important;
+  transform: translateX(50%) !important;
+}
 
-/* DARK ROSE & THORNY VINE ILLUSTRATED WIDGET */
+/* DARK ROSE & THORNY VINE 4-CORNER WRAP WIDGET */
 .daily-widget[data-wshape="rose"] .w-cap-top,
 .daily-widget[data-wshape="rose"] .w-cap-bot { display: none !important; }
 .daily-widget[data-wshape="rose"] > .w-inner {
-  margin: 4px !important;
+  margin: 12px 6px !important;
   background: var(--w-bg);
-  border: 1.6px solid color-mix(in srgb, var(--w-stroke) 85%, #2E2C29);
-  box-shadow: inset 0 0 0 4px var(--w-bg), inset 0 0 0 5px color-mix(in srgb, var(--w-stroke) 40%, transparent);
+  border: 1.8px solid color-mix(in srgb, var(--w-stroke) 85%, #2E2C29);
+  box-shadow: inset 0 0 0 5px var(--w-bg), inset 0 0 0 6.5px color-mix(in srgb, var(--w-stroke) 45%, transparent);
   border-radius: 10px;
-  padding: 40px 22px 24px !important;
+  padding: 50px 30px 34px !important;
 }
-.daily-widget[data-wshape="rose"] .w-art-tl {
-  top: -16px; left: -16px; width: 206px; height: 206px;
-}
+.daily-widget[data-wshape="rose"] .w-art-tl,
+.daily-widget[data-wshape="rose"] .w-art-tr,
+.daily-widget[data-wshape="rose"] .w-art-bl,
 .daily-widget[data-wshape="rose"] .w-art-br {
-  bottom: -16px; right: -16px; width: 206px; height: 206px;
+  width: 164px; height: 164px;
 }
-.daily-widget[data-wshape="rose"] > .w-inner > *:not(.w-art-tl):not(.w-art-br):not(.w-shape-btn) {
+.daily-widget[data-wshape="rose"] .w-art-tl { top: -22px; left: -22px; }
+.daily-widget[data-wshape="rose"] .w-art-tr { top: -22px; right: -22px; }
+.daily-widget[data-wshape="rose"] .w-art-bl { bottom: -22px; left: -22px; }
+.daily-widget[data-wshape="rose"] .w-art-br { bottom: -22px; right: -22px; }
+.daily-widget[data-wshape="rose"] > .w-inner > *:not(.w-art-tl):not(.w-art-tr):not(.w-art-bl):not(.w-art-br):not(.w-shape-btn) {
   position: relative; z-index: 5;
+}
+.daily-widget[data-wshape="rose"] .w-shape-btn {
+  top: 10px !important;
+  right: 50% !important;
+  transform: translateX(50%) !important;
 }
 
 /* 4. SEAMLESS 3-PIECE VERTICAL SCROLL WIDGET (Pixel-Locked Top + Repeating Brocade Mid + Bot) */
@@ -1221,13 +1239,23 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
 @media (max-width: 580px) {
   .daily-widget[data-wshape="dragon"] .w-art-tl,
-  .daily-widget[data-wshape="dragon"] .w-art-br { width: 142px; height: 142px; top: -10px; left: -10px; }
-  .daily-widget[data-wshape="dragon"] .w-art-br { top: auto; left: auto; bottom: -10px; right: -10px; }
+  .daily-widget[data-wshape="dragon"] .w-art-tr,
+  .daily-widget[data-wshape="dragon"] .w-art-bl,
+  .daily-widget[data-wshape="dragon"] .w-art-br { width: 118px; height: 118px; }
+  .daily-widget[data-wshape="dragon"] .w-art-tl { top: -14px; left: -14px; }
+  .daily-widget[data-wshape="dragon"] .w-art-tr { top: -14px; right: -14px; }
+  .daily-widget[data-wshape="dragon"] .w-art-bl { bottom: -14px; left: -14px; }
+  .daily-widget[data-wshape="dragon"] .w-art-br { bottom: -14px; right: -14px; }
   .daily-widget[data-wshape="rose"] .w-art-tl,
-  .daily-widget[data-wshape="rose"] .w-art-br { width: 148px; height: 148px; top: -12px; left: -12px; }
-  .daily-widget[data-wshape="rose"] .w-art-br { top: auto; left: auto; bottom: -12px; right: -12px; }
+  .daily-widget[data-wshape="rose"] .w-art-tr,
+  .daily-widget[data-wshape="rose"] .w-art-bl,
+  .daily-widget[data-wshape="rose"] .w-art-br { width: 124px; height: 124px; }
+  .daily-widget[data-wshape="rose"] .w-art-tl { top: -16px; left: -16px; }
+  .daily-widget[data-wshape="rose"] .w-art-tr { top: -16px; right: -16px; }
+  .daily-widget[data-wshape="rose"] .w-art-bl { bottom: -16px; left: -16px; }
+  .daily-widget[data-wshape="rose"] .w-art-br { bottom: -16px; right: -16px; }
   .daily-widget[data-wshape="dragon"] > .w-inner,
-  .daily-widget[data-wshape="rose"] > .w-inner { padding: 36px 14px 18px !important; }
+  .daily-widget[data-wshape="rose"] > .w-inner { padding: 48px 24px 28px !important; }
   /* Let the scroll bleed cleanly near screen edges on mobile for roomier text */
   .daily-widget[data-wshape="scroll"] {
     margin-left: -10px;
@@ -2218,7 +2246,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v1.8.2</h2>
+      <h2>Welcome to Hibi Techo v1.8.3</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -3537,16 +3565,15 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           cBg.remove();
         }
 
-        // Mirrored fixed-aspect illustrated corner overlays for Dragon & Rose
-        innerEl.querySelectorAll(":scope > .w-art-tl, :scope > .w-art-br").forEach(n => n.remove());
+        // All-4-corner mirrored illustrated overlays for Dragon & Rose (wraps all 4 sides cleanly)
+        innerEl.querySelectorAll(":scope > .w-art-tl, :scope > .w-art-tr, :scope > .w-art-bl, :scope > .w-art-br").forEach(n => n.remove());
         const artMap = { dragon: "./art-dragon-corner.png", rose: "./art-rose-corner.png" };
         if (artMap[spec.id]) {
-          const tl = document.createElement("img");
-          tl.className = "w-art-tl"; tl.src = artMap[spec.id]; tl.alt = "";
-          const br = document.createElement("img");
-          br.className = "w-art-br"; br.src = artMap[spec.id]; br.alt = "";
-          innerEl.prepend(br);
-          innerEl.prepend(tl);
+          ["w-art-br", "w-art-bl", "w-art-tr", "w-art-tl"].forEach(cls => {
+            const img = document.createElement("img");
+            img.className = cls; img.src = artMap[spec.id]; img.alt = "";
+            innerEl.prepend(img);
+          });
         }
       }
       const btn = el.querySelector(`[data-open-wshape="${wid}"] span`);
