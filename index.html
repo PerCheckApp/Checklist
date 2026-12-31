@@ -1199,10 +1199,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           <div class="theme-popover" id="theme-popover" style="width:278px;max-height:80vh;overflow-y:auto;">
             <h4>1-Tap Mood Packs</h4>
             <div class="mood-pack-grid" id="mood-pack-options"></div>
-            <h4>Card Frame Style</h4>
-            <div class="stamp-grid" id="frame-options"></div>
-            <h4>Stamp &amp; Grid Shape</h4>
-            <div class="stamp-grid-3" id="stamp-options"></div>
+
             <h4>Stationery Ink</h4>
             <div class="theme-grid" id="theme-options"></div>
             <h4>Paper Pattern</h4>
@@ -1764,31 +1761,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           </select>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div>
-          <label style="font-size:12px;font-weight:700;">Card Frame Silhouette</label>
-          <select id="pers-frame" class="select" style="width:100%;margin-top:4px;">
-            <option value="classic">Classic Hairline</option>
-            <option value="cloud">Cloud Scallop</option>
-            <option value="rose">Botanical Rose</option>
-            <option value="dragon">Dragon Crest</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:700;">Stamp &amp; Grid Shape</label>
-          <select id="pers-stamp" class="select" style="width:100%;margin-top:4px;">
-            <option value="circle">Vermilion Seal (✓)</option>
-            <option value="hanko">Japanese Hanko (済)</option>
-            <option value="check">Minimal Ink (✓)</option>
-            <option value="box">Filled Square (■)</option>
-            <option value="cloud">Cloud Outline</option>
-            <option value="rose">Rose Blossom</option>
-            <option value="dragon">Dragon Crest</option>
-            <option value="moon">Crescent Moon</option>
-            <option value="blade">Katana / Blade</option>
-          </select>
-        </div>
-      </div>
+
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <div>
           <label style="font-size:12px;font-weight:700;">Schedule Clock</label>
@@ -2074,7 +2047,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v1.9</h2>
+      <h2>Welcome to Hibi Techo v1.9.1</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -2395,9 +2368,9 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       const p = JSON.parse(raw), b = defaultState();
       return {
         ...b, ...p,
-        stamp: STAMPS.some(s => s.id === p.stamp) ? p.stamp : "circle",
+        stamp: "circle",
         paper: PAPERS.some(x => x.id === p.paper) ? p.paper : "grid",
-        frame: FRAMES.some(x => x.id === p.frame) ? p.frame : "classic",
+        frame: "classic",
         font: ["serif","sans","mono"].includes(p.font) ? p.font : "serif",
         clockFormat: p.clockFormat === "24" ? "24" : "12",
         customTemplates: Array.isArray(p.customTemplates) ? p.customTemplates : [],
@@ -2617,16 +2590,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         ${mp.icon}<span>${mp.name}</span>
       </button>`).join("");
 
-    document.getElementById("frame-options").innerHTML = FRAMES.map(fr => `
-      <button class="stamp-opt ${(state.frame || "classic") === fr.id ? "active" : ""}" data-frame-pick="${fr.id}">
-        <b>${fr.glyph}</b><span>${fr.label}</span>
-      </button>`).join("");
 
-    document.getElementById("stamp-options").innerHTML = STAMPS.map(s => `
-      <button class="stamp-opt ${state.stamp === s.id ? "active" : ""}" data-stamp-pick="${s.id}">
-        ${s.isShape ? SHAPE_SVGS[s.id](state.stamp === s.id) : `<b>${s.glyph}</b>`}
-        <span>${s.label}</span>
-      </button>`).join("");
 
     document.getElementById("paper-options").innerHTML = PAPERS.map(p => `
       <button class="stamp-opt ${state.paper === p.id ? "active" : ""}" data-paper-pick="${p.id}">
@@ -3411,8 +3375,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.getElementById("pers-seal").value = state.sealChar || "日";
     document.getElementById("pers-sub").value = state.notebookSub || "";
     document.getElementById("pers-paper").value = state.paper || "grid";
-    document.getElementById("pers-frame").value = state.frame || "classic";
-    document.getElementById("pers-stamp").value = state.stamp || "circle";
     document.getElementById("pers-font").value = state.font || "serif";
     document.getElementById("pers-clock").value = state.clockFormat || "12";
     document.getElementById("pers-days").value = String(state.targetDays || 75);
@@ -3542,24 +3504,15 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       const b = e.target.closest("[data-theme-pick]"); if (!b) return;
       state.theme = b.dataset.themePick; saveState(false); applyAppearance();
     });
-    document.getElementById("stamp-options").addEventListener("click", e => {
-      const b = e.target.closest("[data-stamp-pick]"); if (!b) return;
-      state.stamp = b.dataset.stampPick; saveState(false); applyAppearance(); renderAll();
-    });
     document.getElementById("paper-options").addEventListener("click", e => {
       const b = e.target.closest("[data-paper-pick]"); if (!b) return;
       state.paper = b.dataset.paperPick; saveState(false); applyAppearance();
     });
-    document.getElementById("frame-options").addEventListener("click", e => {
-      const b = e.target.closest("[data-frame-pick]"); if (!b) return;
-      state.frame = b.dataset.framePick; saveState(false); applyAppearance();
-      showToast(`Frame style: ${b.textContent.trim()}`);
-    });
     document.getElementById("mood-pack-options").addEventListener("click", e => {
       const b = e.target.closest("[data-mood-pack]"); if (!b) return;
       const mp = MOOD_PACKS.find(x => x.id === b.dataset.moodPack); if (!mp) return;
-      state.mode = mp.mode; state.theme = mp.theme; state.stamp = mp.stamp;
-      state.frame = mp.frame; state.paper = mp.paper;
+      state.mode = mp.mode; state.theme = mp.theme; state.stamp = "circle";
+      state.frame = "classic"; state.paper = mp.paper;
       getDayLog(activeDateKey).washi = mp.washi;
       saveState(false); applyAppearance(); renderAll(); pop.classList.remove("open");
       chime([523, 659], 0.09);
@@ -3725,8 +3678,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       state.sealChar = document.getElementById("pers-seal").value.trim() || "日";
       state.notebookSub = document.getElementById("pers-sub").value.trim() || "Daily Planner · Habits · 8-Week Training";
       state.paper = document.getElementById("pers-paper").value;
-      state.frame = document.getElementById("pers-frame").value;
-      state.stamp = document.getElementById("pers-stamp").value;
       state.font = document.getElementById("pers-font").value;
       state.clockFormat = document.getElementById("pers-clock").value;
       state.targetDays = parseInt(document.getElementById("pers-days").value, 10) || 75;
