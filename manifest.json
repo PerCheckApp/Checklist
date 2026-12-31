@@ -1,13 +1,13 @@
 {
-  "name": "Ink & Hue \u2014 Alcohol Marker Studio",
-  "short_name": "Ink & Hue",
-  "description": "Offline, no-subscription alcohol marker studio with 901 Copic & Ohuhu (Honolulu, Oahu, Kaala) swatches, Set Duplicate Advisor, Photo Eyedropper, Coloring Page Tap-to-Fill, and shaped printable swatch charts.",
+  "name": "PROTOCOL-75 \u2014 Sci-Fi Discipline & Iron Terminal",
+  "short_name": "PROTOCOL-75",
+  "description": "Offline sci-fi discipline & 8-week progressive weightlifting PWA with switchable Cyberpunk and Retro-Futurist Cassette skins, inline timers, quick macros, and barbell plate calculator.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FCF7F9",
-  "theme_color": "#FCF7F9",
+  "background_color": "#05060A",
+  "theme_color": "#05060A",
   "icons": [
     {
       "src": "./icon-192.png",

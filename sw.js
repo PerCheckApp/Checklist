@@ -1,4 +1,4 @@
-const CACHE_NAME = 'inkandhue-v1-9';
+const CACHE_NAME = 'protocol75-v1-0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -25,7 +25,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-
   const isHtml = event.request.mode === 'navigate' ||
     (event.request.headers.get('accept') || '').includes('text/html');
 
@@ -55,7 +54,6 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => cached);
-
       return cached || networkFetch;
     })
   );
