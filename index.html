@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="light" data-theme="hanko" data-stamp="circle" data-paper="grid" data-font="serif">
+<html lang="en" data-mode="light" data-theme="hanko" data-stamp="circle" data-paper="grid" data-font="serif" data-frame="classic">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -684,6 +684,155 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   .washi-strip { margin: -13px -14px 11px -14px; }
 }
 
+
+/* ===== v1.4: CARD FRAME SILHOUETTES, SHAPED SVG STAMPS, MOTIF WASHI & MOOD PACKS ===== */
+/* 1. Card Frame Styles (mobile-safe, zero content clipping) */
+[data-frame="cloud"] .card {
+  border-radius: 18px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 7%, transparent);
+}
+[data-frame="cloud"] .card:not(.techo-card) {
+  background-image: radial-gradient(circle at 12px 0px, color-mix(in srgb, var(--accent) 11%, transparent) 6px, transparent 6.5px);
+  background-size: 24px 8px;
+  background-repeat: repeat-x;
+}
+
+[data-frame="rose"] .card {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--border));
+  box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent), var(--shadow-sm);
+}
+[data-frame="rose"] .card::before,
+[data-frame="rose"] .card::after {
+  content: "❦";
+  position: absolute;
+  font-size: 13px;
+  line-height: 1;
+  color: color-mix(in srgb, var(--accent) 55%, transparent);
+  pointer-events: none;
+}
+[data-frame="rose"] .card::before { top: 6px; right: 9px; }
+[data-frame="rose"] .card::after { bottom: 6px; left: 9px; transform: rotate(180deg); }
+
+[data-frame="dragon"] .card {
+  position: relative;
+  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  box-shadow: 0 3px 12px rgba(0,0,0,.09);
+}
+[data-frame="dragon"] .card::before {
+  content: "";
+  position: absolute; top: -1px; left: -1px; width: 15px; height: 15px;
+  border-top: 2.5px solid var(--accent); border-left: 2.5px solid var(--accent);
+  pointer-events: none;
+}
+[data-frame="dragon"] .card::after {
+  content: "";
+  position: absolute; bottom: -1px; right: -1px; width: 15px; height: 15px;
+  border-bottom: 2.5px solid var(--accent); border-right: 2.5px solid var(--accent);
+  pointer-events: none;
+}
+
+/* 2. Shaped SVG Stamps (Cloud, Rose, Dragon, Crescent, Blade) */
+.stamp-check.is-shape {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  width: 30px; height: 30px;
+  color: var(--text-muted);
+}
+.stamp-check.is-shape svg {
+  width: 26px; height: 26px; display: block;
+  transition: transform .16s cubic-bezier(.2,.9,.3,1.2), color .15s;
+}
+.task-card.done .stamp-check.is-shape {
+  color: var(--accent);
+}
+.task-card.done .stamp-check.is-shape svg {
+  transform: scale(1.08);
+}
+
+.todo-check.is-shape {
+  border: none !important;
+  background: transparent !important;
+  width: 22px; height: 22px;
+  color: var(--text-muted);
+}
+.todo-check.is-shape svg { width: 19px; height: 19px; display: block; }
+.todo-row.done .todo-check.is-shape { color: var(--accent); }
+
+.wk-dot.is-shape {
+  border: none !important;
+  background: transparent !important;
+  width: 24px; height: 24px;
+  color: var(--border);
+}
+.wk-dot.is-shape svg { width: 20px; height: 20px; display: block; }
+.wk-dot.is-shape.hit { color: var(--accent); }
+
+/* Shaped 75-Day Stamp Grid Tiles */
+.day-cell.is-shape {
+  position: relative;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 6px;
+}
+.day-cell.is-shape .cell-shape-bg {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--border); pointer-events: none;
+}
+.day-cell.is-shape .cell-shape-bg svg { width: 94%; height: 94%; display: block; }
+.day-cell.is-shape .cell-num { position: relative; z-index: 2; font-size: 10.5px; }
+.day-cell.is-shape.won .cell-shape-bg { color: var(--accent); }
+.day-cell.is-shape.won .cell-num { color: var(--accent-text); font-weight: 800; }
+.day-cell.is-shape.grace .cell-shape-bg { color: var(--warn); }
+.day-cell.is-shape.grace .cell-num { color: #FFFFFF; font-weight: 800; }
+.day-cell.is-shape.today { outline: 1.5px dashed var(--accent); outline-offset: 1px; }
+
+/* 3. Motif Washi Tape Strips (Cloud Scallop, Rose Vine, Dragon Scale) */
+.washi-strip.w-cloud {
+  height: 16px;
+  background-color: #6B8EB8;
+  background-image:
+    radial-gradient(circle at 10px 16px, var(--surface) 7px, transparent 7.5px),
+    linear-gradient(90deg, rgba(255,255,255,.22) 0 12px, transparent 12px 24px);
+  background-size: 20px 16px, 24px 16px;
+  border-bottom: none;
+}
+.washi-strip.w-vine {
+  height: 15px;
+  background-color: #3F6A4E;
+  background-image:
+    radial-gradient(circle at 6px 7px, #E8998D 2.2px, transparent 2.5px),
+    radial-gradient(circle at 18px 8px, #A3C9A8 2.4px, transparent 2.7px),
+    repeating-linear-gradient(45deg, transparent 0 8px, rgba(255,255,255,.12) 8px 10px);
+  background-size: 24px 15px, 24px 15px, 16px 15px;
+}
+.washi-strip.w-scale {
+  height: 16px;
+  background-color: #24211E;
+  background-image:
+    radial-gradient(circle at 10px 16px, transparent 6px, rgba(200,75,49,.85) 6.5px, rgba(200,75,49,.85) 8.5px, transparent 9px),
+    radial-gradient(circle at 0px 8px, transparent 6px, rgba(226,163,71,.7) 6.5px, rgba(226,163,71,.7) 8.5px, transparent 9px),
+    radial-gradient(circle at 20px 8px, transparent 6px, rgba(226,163,71,.7) 6.5px, rgba(226,163,71,.7) 8.5px, transparent 9px);
+  background-size: 20px 16px;
+}
+
+/* 4. Mood Pack & Frame Picker Grids */
+.mood-pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 11px; }
+.mood-pack-btn {
+  display: flex; align-items: center; gap: 7px; padding: 7px 8px;
+  border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 11.5px; font-weight: 700; text-align: left;
+  transition: border-color .14s, background .14s;
+}
+.mood-pack-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.mood-pack-btn svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--accent); }
+.stamp-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 11px; }
+.stamp-opt svg { width: 16px; height: 16px; display: block; }
+
 /* ===== MODALS & UNDO TOAST ===== */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 90; background: rgba(24, 22, 19, .55);
@@ -781,11 +930,15 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
             <span class="theme-accent-dot"></span>
           </button>
-          <div class="theme-popover" id="theme-popover">
+          <div class="theme-popover" id="theme-popover" style="width:278px;max-height:80vh;overflow-y:auto;">
+            <h4>1-Tap Mood Packs</h4>
+            <div class="mood-pack-grid" id="mood-pack-options"></div>
+            <h4>Card Frame Style</h4>
+            <div class="stamp-grid" id="frame-options"></div>
+            <h4>Stamp &amp; Grid Shape</h4>
+            <div class="stamp-grid-3" id="stamp-options"></div>
             <h4>Stationery Ink</h4>
             <div class="theme-grid" id="theme-options"></div>
-            <h4>Stamp Mark</h4>
-            <div class="stamp-grid" id="stamp-options"></div>
             <h4>Paper Pattern</h4>
             <div class="stamp-grid" id="paper-options" style="margin-bottom:10px;"></div>
             <button class="btn sm primary" id="btn-open-personalize" style="width:100%;">Personalize Notebook...</button>
@@ -1347,6 +1500,31 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <div>
+          <label style="font-size:12px;font-weight:700;">Card Frame Silhouette</label>
+          <select id="pers-frame" class="select" style="width:100%;margin-top:4px;">
+            <option value="classic">Classic Hairline</option>
+            <option value="cloud">Cloud Scallop</option>
+            <option value="rose">Botanical Rose</option>
+            <option value="dragon">Dragon Crest</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Stamp &amp; Grid Shape</label>
+          <select id="pers-stamp" class="select" style="width:100%;margin-top:4px;">
+            <option value="circle">Vermilion Seal (✓)</option>
+            <option value="hanko">Japanese Hanko (済)</option>
+            <option value="check">Minimal Ink (✓)</option>
+            <option value="box">Filled Square (■)</option>
+            <option value="cloud">Cloud Outline</option>
+            <option value="rose">Rose Blossom</option>
+            <option value="dragon">Dragon Crest</option>
+            <option value="moon">Crescent Moon</option>
+            <option value="blade">Katana / Blade</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
           <label style="font-size:12px;font-weight:700;">Schedule Clock</label>
           <select id="pers-clock" class="select" style="width:100%;margin-top:4px;">
             <option value="12">12-Hour (6 AM)</option>
@@ -1597,7 +1775,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v1.3</h2>
+      <h2>Welcome to Hibi Techo v1.4</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -1662,11 +1840,38 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     { id: "kraft",  name: "Muji Kraft",      color: "#8C5A2B" }
   ];
 
+  const SHAPE_SVGS = {
+    cloud:  (filled) => `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.8 18.5h10.7a4.2 4.2 0 0 0 .8-8.3A5.6 5.6 0 0 0 7.6 8.3 3.8 3.8 0 0 0 6.8 18.5Z"/></svg>`,
+    rose:   (filled) => `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4.5c2.2 0 3.6 1.4 3.6 3.1 1.8.2 3.4 1.6 3.4 3.7 0 2.6-2 4.5-4.4 5.2-.7.2-1.6.5-2.6.5s-1.9-.3-2.6-.5C7 15.8 5 13.9 5 11.3c0-2.1 1.6-3.5 3.4-3.7C8.4 5.9 9.8 4.5 12 4.5Z"/><path d="M12 17v4M12 19.5c-1.8-.3-3-1.2-3.6-2.4M12 19.5c1.8-.3 3-1.2 3.6-2.4" fill="none" stroke-linecap="round"/><path d="M9.8 9.8c.6-1.2 1.4-1.8 2.2-1.8 1.2 0 2.1.9 2.1 2.1 0 1.4-1.1 2.3-2.5 2.3-1.2 0-2-.7-2.2-1.7" fill="none" stroke="${filled ? "var(--accent-text)" : "currentColor"}" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+    dragon: (filled) => `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5 19.5 6.8v6.2c0 4.2-3.2 7.2-7.5 8.5-4.3-1.3-7.5-4.3-7.5-8.5V6.8L12 2.5Z"/><path d="M9.2 14.5c.4-2.5 1.8-4.2 3.8-5.3l-1.5-.8 3.3-1.6-.6 3.5-1.1-.8c-1.2.9-2 2.1-2.2 3.7" fill="none" stroke="${filled ? "var(--accent-text)" : "currentColor"}" stroke-width="1.5"/></svg>`,
+    moon:   (filled) => `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.2 13.8A8.3 8.3 0 1 1 10.2 3.8a6.6 6.6 0 0 0 10 10Z"/></svg>`,
+    blade:  (filled) => `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5 15.8 7.5 14.5 16.5H9.5L8.2 7.5 12 2.5Z"/><path d="M7 16.5h10M12 16.5v5" fill="none"/></svg>`
+  };
+
   const STAMPS = [
-    { id: "circle", glyph: "✓", label: "Seal" },
-    { id: "hanko",  glyph: "済", label: "Hanko" },
-    { id: "check",  glyph: "✓", label: "Ink" },
-    { id: "box",    glyph: "■", label: "Box" }
+    { id: "circle", glyph: "✓", label: "Seal",     isShape: false },
+    { id: "hanko",  glyph: "済", label: "Hanko",    isShape: false },
+    { id: "check",  glyph: "✓", label: "Ink",      isShape: false },
+    { id: "box",    glyph: "■", label: "Box",      isShape: false },
+    { id: "cloud",  glyph: "☁", label: "Cloud",    isShape: true },
+    { id: "rose",   glyph: "❦", label: "Rose",     isShape: true },
+    { id: "dragon", glyph: "❖", label: "Dragon",   isShape: true },
+    { id: "moon",   glyph: "☾", label: "Crescent", isShape: true },
+    { id: "blade",  glyph: "✦", label: "Blade",    isShape: true }
+  ];
+
+  const FRAMES = [
+    { id: "classic", glyph: "▭", label: "Classic" },
+    { id: "cloud",   glyph: "☁", label: "Cloud" },
+    { id: "rose",    glyph: "❦", label: "Rose" },
+    { id: "dragon",  glyph: "❖", label: "Dragon" }
+  ];
+
+  const MOOD_PACKS = [
+    { id: "muji",   name: "Classic Muji",    mode: "light", theme: "hanko",  stamp: "circle", frame: "classic", paper: "grid", washi: "kraft", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5 11 15l4.5-5.5"/></svg>` },
+    { id: "sky",    name: "Sky / Cloud",     mode: "light", theme: "indigo", stamp: "cloud",  frame: "cloud",   paper: "dots", washi: "cloud", icon: SHAPE_SVGS.cloud(false) },
+    { id: "rose",   name: "Botanical Rose",  mode: "light", theme: "matcha", stamp: "rose",   frame: "rose",    paper: "grid", washi: "vine",  icon: SHAPE_SVGS.rose(false) },
+    { id: "dragon", name: "Mythic Dragon",   mode: "dark",  theme: "hanko",  stamp: "dragon", frame: "dragon",  paper: "grid", washi: "scale", icon: SHAPE_SVGS.dragon(false) }
   ];
 
   const PAPERS = [
@@ -1693,7 +1898,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     { id: "blueprint", label: "Blueprint", cls: "w-blueprint" },
     { id: "olive",     label: "Field",     cls: "w-olive" },
     { id: "indigo",    label: "Indigo",    cls: "w-indigo" },
-    { id: "vermilion", label: "Vermilion", cls: "w-vermilion" }
+    { id: "vermilion", label: "Vermilion", cls: "w-vermilion" },
+    { id: "cloud",     label: "Cloud Wave",cls: "w-cloud" },
+    { id: "vine",      label: "Rose Vine", cls: "w-vine" },
+    { id: "scale",     label: "Dragon Scale", cls: "w-scale" }
   ];
 
   const BUILTIN_STICKERS = [
@@ -1820,7 +2028,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   // ===== STATE =====
   function defaultState() {
     return {
-      mode: "light", theme: "hanko", stamp: "circle", paper: "grid", font: "serif", clockFormat: "12",
+      mode: "light", theme: "hanko", stamp: "circle", frame: "classic", paper: "grid", font: "serif", clockFormat: "12",
       notebookTitle: "Hibi Techo", notebookSub: "Daily Planner · Habits · 8-Week Training", sealChar: "日",
       sound: true, seenWelcome: false,
       ruleMode: "flex", targetDays: 75, currentDay: 1, streak: 0, bestStreak: 0, graceLeft: 3,
@@ -1854,6 +2062,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         ...b, ...p,
         stamp: STAMPS.some(s => s.id === p.stamp) ? p.stamp : "circle",
         paper: PAPERS.some(x => x.id === p.paper) ? p.paper : "grid",
+        frame: FRAMES.some(x => x.id === p.frame) ? p.frame : "classic",
         font: ["serif","sans","mono"].includes(p.font) ? p.font : "serif",
         clockFormat: p.clockFormat === "24" ? "24" : "12",
         customTemplates: Array.isArray(p.customTemplates) ? p.customTemplates : [],
@@ -1897,9 +2106,16 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     updateBackupUI();
   }
 
+  function isShapeStamp() {
+    return Boolean(SHAPE_SVGS[state.stamp]);
+  }
   function currentStampGlyph() {
     const s = STAMPS.find(x => x.id === state.stamp);
     return s ? s.glyph : "✓";
+  }
+  function renderStampContent(filled) {
+    if (SHAPE_SVGS[state.stamp]) return SHAPE_SVGS[state.stamp](filled);
+    return currentStampGlyph();
   }
 
   // ===== AUDIO & UNDO TOAST =====
@@ -2035,6 +2251,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.documentElement.setAttribute("data-stamp", state.stamp);
     document.documentElement.setAttribute("data-paper", state.paper);
     document.documentElement.setAttribute("data-font", state.font);
+    document.documentElement.setAttribute("data-frame", state.frame || "classic");
 
     document.getElementById("brand-title").textContent = state.notebookTitle || "Hibi Techo";
     document.getElementById("brand-sub").textContent = state.notebookSub || "Daily Planner · Habits · 8-Week Training";
@@ -2058,9 +2275,20 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         <span>${t.name}</span><span class="theme-dot" style="background:${t.color};"></span>
       </button>`).join("");
 
+    document.getElementById("mood-pack-options").innerHTML = MOOD_PACKS.map(mp => `
+      <button class="mood-pack-btn" data-mood-pack="${mp.id}">
+        ${mp.icon}<span>${mp.name}</span>
+      </button>`).join("");
+
+    document.getElementById("frame-options").innerHTML = FRAMES.map(fr => `
+      <button class="stamp-opt ${(state.frame || "classic") === fr.id ? "active" : ""}" data-frame-pick="${fr.id}">
+        <b>${fr.glyph}</b><span>${fr.label}</span>
+      </button>`).join("");
+
     document.getElementById("stamp-options").innerHTML = STAMPS.map(s => `
       <button class="stamp-opt ${state.stamp === s.id ? "active" : ""}" data-stamp-pick="${s.id}">
-        <b>${s.glyph}</b><span>${s.label}</span>
+        ${s.isShape ? SHAPE_SVGS[s.id](state.stamp === s.id) : `<b>${s.glyph}</b>`}
+        <span>${s.label}</span>
       </button>`).join("");
 
     document.getElementById("paper-options").innerHTML = PAPERS.map(p => `
@@ -2196,7 +2424,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     } else {
       todoBox.innerHTML = todos.map(td => `
         <div class="todo-row ${td.done ? "done" : ""}">
-          <button class="todo-check" data-todo-toggle="${td.id}" aria-label="Toggle task">${glyph}</button>
+          <button class="todo-check ${isShapeStamp() ? "is-shape" : ""}" data-todo-toggle="${td.id}" aria-label="Toggle task">${renderStampContent(td.done)}</button>
           <span class="todo-text">${td.text}</span>
           <button class="btn xs" style="color:var(--text-muted);border:none;background:none;" data-todo-del="${td.id}" title="Delete">&times;</button>
         </div>`).join("");
@@ -2257,7 +2485,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           <div class="task-card ${done ? "done" : ""} ${!sched.active ? "paused" : ""}">
             <div class="task-row">
               <div class="task-main">
-                <button class="stamp-check" data-toggle-task="${t.id}" aria-label="Toggle ${t.name}">${glyph}</button>
+                <button class="stamp-check ${isShapeStamp() ? "is-shape" : ""}" data-toggle-task="${t.id}" aria-label="Toggle ${t.name}">${renderStampContent(done)}</button>
                 <div class="task-meta">
                   <div class="task-title">
                     <span>${t.name}</span>
@@ -2540,7 +2768,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         const log = state.dailyLogs[d.key];
         const hit = log && log.progress && (log.progress[t.id] || 0) >= t.target;
         const sched = isTaskActiveForDay(t, d.dow);
-        tbl += `<td><span class="wk-dot ${hit ? "hit" : (!sched.active ? "off" : "")}">${hit ? glyph : ""}</span></td>`;
+        tbl += `<td><span class="wk-dot ${isShapeStamp() ? "is-shape" : ""} ${hit ? "hit" : (!sched.active ? "off" : "")}">${isShapeStamp() ? renderStampContent(hit) : (hit ? glyph : "")}</span></td>`;
       });
       tbl += `</tr>`;
     });
@@ -2557,7 +2785,12 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     let cells = "";
     for (let d = 1; d <= state.targetDays; d++) {
       const st = state.days[d] || "";
-      cells += `<button class="day-cell ${st} ${d === state.currentDay ? "today" : ""}" data-grid-day="${d}" title="Toggle Day ${d}">${st === "won" ? glyph : d}</button>`;
+      if (isShapeStamp()) {
+        const filled = st === "won" || st === "grace";
+        cells += `<button class="day-cell is-shape ${st} ${d === state.currentDay ? "today" : ""}" data-grid-day="${d}" title="Toggle Day ${d}"><span class="cell-shape-bg">${SHAPE_SVGS[state.stamp](filled)}</span><span class="cell-num">${d}</span></button>`;
+      } else {
+        cells += `<button class="day-cell ${st} ${d === state.currentDay ? "today" : ""}" data-grid-day="${d}" title="Toggle Day ${d}">${st === "won" ? glyph : d}</button>`;
+      }
     }
     document.getElementById("campaign-grid").innerHTML = cells;
 
@@ -2791,6 +3024,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.getElementById("pers-seal").value = state.sealChar || "日";
     document.getElementById("pers-sub").value = state.notebookSub || "";
     document.getElementById("pers-paper").value = state.paper || "grid";
+    document.getElementById("pers-frame").value = state.frame || "classic";
+    document.getElementById("pers-stamp").value = state.stamp || "circle";
     document.getElementById("pers-font").value = state.font || "serif";
     document.getElementById("pers-clock").value = state.clockFormat || "12";
     document.getElementById("pers-days").value = String(state.targetDays || 75);
@@ -2799,7 +3034,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
   // ===== SAMPLE PLANNER & EXPORTS =====
   function loadSamplePlanner() {
-    const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
+    const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
     state = { ...defaultState(), ...keep, seenWelcome: true };
     state.currentDay = 14; state.streak = 11; state.bestStreak = 11; state.graceLeft = 2; state.proteinHits = 10;
     for (let d = 1; d <= 13; d++) state.days[d] = d === 7 ? "grace" : "won";
@@ -2919,6 +3154,21 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       const b = e.target.closest("[data-paper-pick]"); if (!b) return;
       state.paper = b.dataset.paperPick; saveState(false); applyAppearance();
     });
+    document.getElementById("frame-options").addEventListener("click", e => {
+      const b = e.target.closest("[data-frame-pick]"); if (!b) return;
+      state.frame = b.dataset.framePick; saveState(false); applyAppearance();
+      showToast(`Frame style: ${b.textContent.trim()}`);
+    });
+    document.getElementById("mood-pack-options").addEventListener("click", e => {
+      const b = e.target.closest("[data-mood-pack]"); if (!b) return;
+      const mp = MOOD_PACKS.find(x => x.id === b.dataset.moodPack); if (!mp) return;
+      state.mode = mp.mode; state.theme = mp.theme; state.stamp = mp.stamp;
+      state.frame = mp.frame; state.paper = mp.paper;
+      getDayLog(activeDateKey).washi = mp.washi;
+      saveState(false); applyAppearance(); renderAll(); pop.classList.remove("open");
+      chime([523, 659], 0.09);
+      showToast(`Applied ${mp.name} pack`);
+    });
     document.addEventListener("click", e => { if (!e.target.closest(".theme-wrap")) pop.classList.remove("open"); });
 
 
@@ -2993,6 +3243,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       state.sealChar = document.getElementById("pers-seal").value.trim() || "日";
       state.notebookSub = document.getElementById("pers-sub").value.trim() || "Daily Planner · Habits · 8-Week Training";
       state.paper = document.getElementById("pers-paper").value;
+      state.frame = document.getElementById("pers-frame").value;
+      state.stamp = document.getElementById("pers-stamp").value;
       state.font = document.getElementById("pers-font").value;
       state.clockFormat = document.getElementById("pers-clock").value;
       state.targetDays = parseInt(document.getElementById("pers-days").value, 10) || 75;
@@ -3494,7 +3746,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.getElementById("btn-load-sample").addEventListener("click", loadSamplePlanner);
     document.getElementById("btn-reset-all").addEventListener("click", () => {
       if (!confirm("Reset all Hibi Techo pages, training logs, and macros?")) return;
-      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
+      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
       state = { ...defaultState(), ...keep, seenWelcome: true };
       activeDateKey = todayKey();
       saveState(false); applyAppearance(); renderAll(); showToast("Planner reset to blank");
