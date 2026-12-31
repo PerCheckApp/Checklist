@@ -1068,6 +1068,203 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   .daily-widget[data-wshape="arch"] > .w-inner { margin: 0 2px; padding: 6px 13px 8px; }
 }
 
+
+/* ===== v1.6: REAL 4-SIDED ILLUSTRATED FRAMES (DRAGON, ROSE, DOUBLE-CLOUD) & ZERO-CLIPPING ===== */
+/* Fix Shape button overlap/clipping on ALL widgets */
+.daily-widget > .w-inner {
+  padding-top: 34px !important;
+}
+.daily-widget[data-wshape="paper"] {
+  padding: 12px 16px 15px !important;
+}
+.daily-widget[data-wshape="paper"] > .w-inner {
+  padding-top: 24px !important;
+}
+.w-shape-btn {
+  top: 4px !important;
+  right: 8px !important;
+}
+.daily-widget[data-wshape="paper"] .w-shape-btn {
+  top: -2px !important;
+  right: 0px !important;
+}
+
+/* Remove aggressive clip-path on sticky note so bottom-right buttons never clip */
+.daily-widget[data-wshape="sticky"] > .w-inner {
+  clip-path: none !important;
+  border-bottom-right-radius: 18px;
+}
+
+/* 1. ILLUSTRATED DRAGON & LANTERN 4-SIDED FRAME */
+.daily-widget[data-wshape="dragon"] .w-cap-top,
+.daily-widget[data-wshape="dragon"] .w-cap-bot { display: none !important; }
+.daily-widget[data-wshape="dragon"] > .w-inner {
+  margin: 0 !important;
+  background-color: var(--w-bg);
+  background-clip: padding-box;
+  border-style: solid;
+  border-width: 34px;
+  border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%20360%22%20width%3D%22360%22%20height%3D%22360%22%3E%20%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23C83226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%20%20%20%3C%21--%20Outer%20%26%20Inner%20Rails%20--%3E%20%20%20%20%20%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%22348%22%20height%3D%22348%22%20stroke-width%3D%222.6%22/%3E%20%20%20%20%20%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22332%22%20height%3D%22332%22%20stroke-width%3D%221.4%22/%3E%20%20%20%20%20%3C%21--%20Top-Left%20Geometric%20Fretwork%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M6%2054%20H32%20V32%20H54%20V6%20M14%2044%20H24%20V24%20H44%20V14%20M32%2032%20H44%20V44%20H32%20Z%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M54%2014%20H76%20V26%20H64%20V14%20M14%2054%20V76%20H26%20V64%20H14%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3C%21--%20Top-Right%20Geometric%20Fretwork%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M354%2054%20H328%20V32%20H306%20V6%20M346%2044%20H336%20V24%20H316%20V14%20M328%2032%20H316%20V44%20H328%20Z%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M306%2014%20H284%20V26%20H296%20V14%20M346%2054%20V76%20H334%20V64%20H346%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3C%21--%20Bottom-Left%20Geometric%20Fretwork%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M6%20306%20H32%20V328%20H54%20V354%20M14%20316%20H24%20V336%20H44%20V346%20M32%20328%20H44%20V316%20H32%20Z%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M54%20346%20H76%20V334%20H64%20V346%20M14%20306%20V284%20H26%20V296%20H14%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3C%21--%20Bottom-Right%20Geometric%20Fretwork%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M354%20306%20H328%20V328%20H306%20V354%20M346%20316%20H336%20V336%20H316%20V346%20M328%20328%20H316%20V316%20H328%20Z%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M306%20346%20H284%20V334%20H296%20V346%20M346%20306%20V284%20H334%20V296%20H346%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%20%3C%21--%20Top%20%26%20Bottom%20Center%20Ornamental%20Crests%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M136%2014%20L152%2024%20H208%20L224%2014%20M164%2014%20L180%2028%20L196%2014%22%20stroke-width%3D%222%22/%3E%20%20%20%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%2214%22%20r%3D%224%22%20fill%3D%22%23C83226%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M136%20346%20L152%20336%20H208%20L224%20346%20M164%20346%20L180%20332%20L196%20346%22%20stroke-width%3D%222%22/%3E%20%20%20%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22346%22%20r%3D%224%22%20fill%3D%22%23C83226%22/%3E%20%20%20%20%20%20%3C%21--%20Left%20Side%3A%20Original%20Coiled%20Ink%20Dragon%20Silhouette%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M26%20118%20C48%20112%2C%2058%20130%2C%2040%20144%20C20%20158%2C%2022%20182%2C%2042%20192%20C58%20200%2C%2054%20224%2C%2034%20234%20C22%20240%2C%2020%20256%2C%2030%20266%22%20stroke-width%3D%226%22%20opacity%3D%220.22%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M26%20118%20C48%20112%2C%2058%20130%2C%2040%20144%20C20%20158%2C%2022%20182%2C%2042%20192%20C58%20200%2C%2054%20224%2C%2034%20234%20C22%20240%2C%2020%20256%2C%2030%20266%22%20stroke-width%3D%222.6%22/%3E%20%20%20%20%20%3C%21--%20Dragon%20Head%2C%20Horns%20%26%20Whiskers%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M24%20114%20L38%20102%20L48%20108%20L40%20118%20L52%20122%20L38%20128%20Z%22%20fill%3D%22%23C83226%22%20stroke-width%3D%221.5%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M36%20102%20L30%2092%20M42%20104%20L46%2093%20M48%20112%20Q58%20108%2062%20114%20M46%20122%20Q56%20126%2060%20120%22%20stroke-width%3D%221.4%22/%3E%20%20%20%20%20%3C%21--%20Dragon%20Dorsal%20Spines%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M46%20132%20L54%20130%20M32%20152%20L24%20150%20M30%20174%20L22%20176%20M48%20198%20L56%20196%20M46%20218%20L54%20220%20M28%20242%20L20%20244%22%20stroke-width%3D%221.5%22/%3E%20%20%20%20%20%20%3C%21--%20Right%20Side%3A%20Original%20Hanging%20Paper%20Lantern%20%26%20Tassel%20--%3E%20%20%20%20%20%3Cline%20x1%3D%22334%22%20y1%3D%2276%22%20x2%3D%22334%22%20y2%3D%22112%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Crect%20x%3D%22325%22%20y%3D%22112%22%20width%3D%2218%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23C83226%22/%3E%20%20%20%20%20%3Cellipse%20cx%3D%22334%22%20cy%3D%22140%22%20rx%3D%2220%22%20ry%3D%2222%22%20fill%3D%22%23C83226%22%20fill-opacity%3D%220.14%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cellipse%20cx%3D%22334%22%20cy%3D%22140%22%20rx%3D%2210%22%20ry%3D%2222%22%20stroke-width%3D%221.2%22/%3E%20%20%20%20%20%3Cline%20x1%3D%22315%22%20y1%3D%22133%22%20x2%3D%22353%22%20y2%3D%22133%22%20stroke-width%3D%221%22/%3E%20%20%20%20%20%3Cline%20x1%3D%22315%22%20y1%3D%22147%22%20x2%3D%22353%22%20y2%3D%22147%22%20stroke-width%3D%221%22/%3E%20%20%20%20%20%3Crect%20x%3D%22325%22%20y%3D%22162%22%20width%3D%2218%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23C83226%22/%3E%20%20%20%20%20%3Cline%20x1%3D%22334%22%20y1%3D%22168%22%20x2%3D%22334%22%20y2%3D%22206%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M330%20206%20L334%20220%20L338%20206%20Z%22%20fill%3D%22%23C83226%22/%3E%20%20%20%20%20%20%3C%21--%20Small%20Left%20Lower%20Lantern%20--%3E%20%20%20%20%20%3Cline%20x1%3D%2228%22%20y1%3D%22266%22%20x2%3D%2228%22%20y2%3D%22278%22%20stroke-width%3D%221.4%22/%3E%20%20%20%20%20%3Cellipse%20cx%3D%2228%22%20cy%3D%22290%22%20rx%3D%2211%22%20ry%3D%2212%22%20fill%3D%22%23C83226%22%20fill-opacity%3D%220.14%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Cline%20x1%3D%2228%22%20y1%3D%22302%22%20x2%3D%2228%22%20y2%3D%22314%22%20stroke-width%3D%221.5%22/%3E%20%20%20%3C/g%3E%20%3C/svg%3E");
+  border-image-slice: 112;
+  border-image-width: 38px;
+  border-image-outset: 4px;
+  border-image-repeat: stretch;
+  box-shadow: none !important;
+  padding: 34px 14px 14px !important;
+  border-radius: 4px;
+}
+
+/* 2. ILLUSTRATED DARK ROSE & THORNY VINE 4-SIDED FRAME */
+.daily-widget[data-wshape="rose"] .w-cap-top,
+.daily-widget[data-wshape="rose"] .w-cap-bot { display: none !important; }
+.daily-widget[data-wshape="rose"] > .w-inner {
+  margin: 0 !important;
+  background-color: var(--w-bg);
+  background-clip: padding-box;
+  border-style: solid;
+  border-width: 34px;
+  border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%20360%22%20width%3D%22360%22%20height%3D%22360%22%3E%20%20%20%3Cdefs%3E%20%20%20%20%20%3Cg%20id%3D%22rose-lg%22%3E%20%20%20%20%20%20%20%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2222%22%20fill%3D%22%232E2C29%22%20fill-opacity%3D%220.14%22%20stroke%3D%22%232E2C29%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M-16%20-6%20C-18%20-18%2C%200%20-22%2C%2010%20-14%20C22%20-12%2C%2022%208%2C%2012%2016%20C4%2022%2C%20-14%2020%2C%20-18%208%20C-22%202%2C%20-20%20-4%2C%20-16%20-6%20Z%22%20fill%3D%22%232E2C29%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%232E2C29%22%20stroke-width%3D%221.6%22/%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M-10%20-4%20C-10%20-12%2C%202%20-14%2C%208%20-8%20C14%20-2%2C%2012%2010%2C%202%2012%20C-6%2014%2C%20-12%208%2C%20-10%20-4%20Z%22%20fill%3D%22%239E2A2B%22%20fill-opacity%3D%220.28%22%20stroke%3D%22%232E2C29%22%20stroke-width%3D%221.5%22/%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M-4%20-2%20C-4%20-6%2C%202%20-7%2C%205%20-3%20C7%201%2C%204%206%2C%20-1%205%20C-5%204%2C%20-5%200%2C%20-2%20-2%20C0%20-3%2C%202%20-2%2C%202%200%22%20fill%3D%22none%22%20stroke%3D%22%239E2A2B%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22/%3E%20%20%20%20%20%3C/g%3E%20%20%20%20%20%3Cg%20id%3D%22rose-sm%22%3E%20%20%20%20%20%20%20%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2213%22%20fill%3D%22%232E2C29%22%20fill-opacity%3D%220.14%22%20stroke%3D%22%232E2C29%22%20stroke-width%3D%221.6%22/%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M-7%20-2%20C-7%20-8%2C%202%20-9%2C%206%20-4%20C9%201%2C%206%208%2C%20-1%208%20C-6%208%2C%20-9%203%2C%20-7%20-2%20Z%22%20fill%3D%22%239E2A2B%22%20fill-opacity%3D%220.32%22%20stroke%3D%22%232E2C29%22%20stroke-width%3D%221.3%22/%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M-2%20-1%20C-2%20-3%2C%202%20-3%2C%203%200%20C3%202%2C%200%203%2C%20-2%201%22%20fill%3D%22none%22%20stroke%3D%22%239E2A2B%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22/%3E%20%20%20%20%20%3C/g%3E%20%20%20%20%20%3Cg%20id%3D%22leaf%22%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%200%20C8%20-8%2C%2018%20-6%2C%2022%200%20C18%206%2C%208%208%2C%200%200%20Z%22%20fill%3D%22%233F5A45%22%20fill-opacity%3D%220.28%22%20stroke%3D%22%232E2C29%22%20stroke-width%3D%221.3%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%222%22%20y1%3D%220%22%20x2%3D%2218%22%20y2%3D%220%22%20stroke%3D%22%232E2C29%22%20stroke-width%3D%220.9%22/%3E%20%20%20%20%20%3C/g%3E%20%20%20%3C/defs%3E%20%20%20%20%3C%21--%20Intertwined%20Thorny%20Vines%20%284%20sides%29%20--%3E%20%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%232E2C29%22%20stroke-linecap%3D%22round%22%3E%20%20%20%20%20%3C%21--%20Top%20Vine%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M36%2026%20Q90%2012%2C%20145%2024%20T255%2020%20T324%2028%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M44%2020%20Q110%2034%2C%20180%2018%20T316%2022%22%20stroke-width%3D%221.2%22%20opacity%3D%220.75%22/%3E%20%20%20%20%20%3C%21--%20Bottom%20Vine%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M36%20334%20Q95%20348%2C%20160%20334%20T265%20340%20T324%20332%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M48%20340%20Q120%20326%2C%20190%20342%20T312%20336%22%20stroke-width%3D%221.2%22%20opacity%3D%220.75%22/%3E%20%20%20%20%20%3C%21--%20Left%20Vine%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M26%2036%20Q12%20100%2C%2024%20170%20T20%20270%20T28%20324%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M20%2048%20Q34%20120%2C%2018%20190%20T24%20312%22%20stroke-width%3D%221.2%22%20opacity%3D%220.75%22/%3E%20%20%20%20%20%3C%21--%20Right%20Vine%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M334%2036%20Q348%20100%2C%20336%20170%20T340%20270%20T332%20324%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M340%2048%20Q326%20120%2C%20342%20190%20T336%20312%22%20stroke-width%3D%221.2%22%20opacity%3D%220.75%22/%3E%20%20%20%20%20%3C%21--%20Thorns%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M110%2018%20L114%2011%20M195%2022%20L199%2015%20M235%20338%20L231%20345%20M135%20336%20L131%20343%20M22%20125%20L14%20121%20M22%20215%20L14%20219%20M338%20140%20L346%20136%20M338%20230%20L346%20234%22%20stroke-width%3D%221.5%22/%3E%20%20%20%3C/g%3E%20%20%20%20%3C%21--%20Leaves%20--%3E%20%20%20%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate%28292%2C38%29%20rotate%28-145%29%22/%3E%20%20%20%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate%28328%2C74%29%20rotate%2875%29%22/%3E%20%20%20%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate%2868%2C322%29%20rotate%2835%29%22/%3E%20%20%20%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate%2832%2C286%29%20rotate%28-105%29%22/%3E%20%20%20%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate%2854%2C32%29%20rotate%28-25%29%22/%3E%20%20%20%3Cuse%20href%3D%22%23leaf%22%20transform%3D%22translate%28306%2C328%29%20rotate%28155%29%22/%3E%20%20%20%20%3C%21--%20Rose%20Clusters%3A%20Heavy%20Top-Right%20%26%20Bottom-Left%2C%20Buds%20Top-Left%20%26%20Bottom-Right%20--%3E%20%20%20%3Cuse%20href%3D%22%23rose-lg%22%20transform%3D%22translate%28318%2C46%29%22/%3E%20%20%20%3Cuse%20href%3D%22%23rose-sm%22%20transform%3D%22translate%28284%2C30%29%22/%3E%20%20%20%3Cuse%20href%3D%22%23rose-sm%22%20transform%3D%22translate%28332%2C84%29%22/%3E%20%20%20%20%3Cuse%20href%3D%22%23rose-lg%22%20transform%3D%22translate%2842%2C314%29%22/%3E%20%20%20%3Cuse%20href%3D%22%23rose-sm%22%20transform%3D%22translate%2876%2C330%29%22/%3E%20%20%20%3Cuse%20href%3D%22%23rose-sm%22%20transform%3D%22translate%2828%2C276%29%22/%3E%20%20%20%20%3Cuse%20href%3D%22%23rose-sm%22%20transform%3D%22translate%2836%2C36%29%22/%3E%20%20%20%3Cuse%20href%3D%22%23rose-sm%22%20transform%3D%22translate%28324%2C324%29%22/%3E%20%3C/svg%3E");
+  border-image-slice: 112;
+  border-image-width: 40px;
+  border-image-outset: 6px;
+  border-image-repeat: stretch;
+  box-shadow: none !important;
+  padding: 34px 14px 14px !important;
+  border-radius: 12px;
+}
+
+/* 3. FULL 4-SIDED DOUBLE-LINE PUFFY CLOUD FRAME */
+.daily-widget[data-wshape="cloud"] .w-cap-top,
+.daily-widget[data-wshape="cloud"] .w-cap-bot { display: none !important; }
+.daily-widget[data-wshape="cloud"] > .w-inner {
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 46px 34px 36px !important;
+}
+.w-cloud-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.daily-widget[data-wshape="cloud"] > .w-inner > *:not(.w-cloud-bg) {
+  position: relative;
+  z-index: 2;
+}
+.daily-widget[data-wshape="cloud"] .w-shape-btn {
+  top: 18px !important;
+  right: 28px !important;
+}
+
+@media (max-width: 580px) {
+  .daily-widget[data-wshape="dragon"] > .w-inner,
+  .daily-widget[data-wshape="rose"] > .w-inner {
+    border-width: 24px;
+    border-image-width: 28px;
+    border-image-outset: 3px;
+    padding: 32px 8px 10px !important;
+  }
+  .daily-widget[data-wshape="cloud"] > .w-inner {
+    padding: 40px 22px 30px !important;
+  }
+}
+
+
+/* ===== v1.7: FULL 4-SIDED ILLUSTRATED FRAMES FOR SCROLL, STICKY, STAMP & ARCH ===== */
+.daily-widget[data-wshape="scroll"] .w-cap-top,
+.daily-widget[data-wshape="scroll"] .w-cap-bot,
+.daily-widget[data-wshape="sticky"] .w-cap-top,
+.daily-widget[data-wshape="sticky"] .w-cap-bot,
+.daily-widget[data-wshape="stamp"] .w-cap-top,
+.daily-widget[data-wshape="stamp"] .w-cap-bot,
+.daily-widget[data-wshape="arch"] .w-cap-top,
+.daily-widget[data-wshape="arch"] .w-cap-bot {
+  display: none !important;
+}
+.daily-widget[data-wshape="sticky"] > .w-inner::after,
+.daily-widget[data-wshape="stamp"] > .w-inner::before {
+  display: none !important;
+}
+
+/* 4. ILLUSTRATED VINTAGE SCROLL 4-SIDED FRAME */
+.daily-widget[data-wshape="scroll"] > .w-inner {
+  margin: 0 !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--w-stroke) 12%, var(--w-bg)) 0%, var(--w-bg) 22px, var(--w-bg) calc(100% - 22px), color-mix(in srgb, var(--w-stroke) 12%, var(--w-bg)) 100%);
+  background-clip: padding-box;
+  border-style: solid;
+  border-width: 34px 28px;
+  border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%20360%22%20width%3D%22360%22%20height%3D%22360%22%3E%20%20%20%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%20%20%20%3C%21--%20Left%20%26%20Right%20Parchment%20Brocade%20Edges%20--%3E%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2234%22%20width%3D%22320%22%20height%3D%22292%22%20stroke%3D%22%238A663E%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Crect%20x%3D%2228%22%20y%3D%2240%22%20width%3D%22304%22%20height%3D%22280%22%20stroke%3D%22%23B58E5A%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%226%203%22/%3E%20%20%20%20%20%3C%21--%20Subtle%20Deckle%20/%20Paper%20Wear%20Marks%20on%20Sides%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M20%20120%20L25%20124%20L20%20129%20M20%20226%20L24%20231%20L20%20236%20M340%20135%20L335%20140%20L340%20144%20M340%20218%20L336%20222%20L340%20227%22%20stroke%3D%22%238A663E%22%20stroke-width%3D%221.4%22/%3E%20%20%20%20%20%20%3C%21--%20Top%20Wooden%20Scroll%20Roller%20--%3E%20%20%20%20%20%3Crect%20x%3D%2218%22%20y%3D%2210%22%20width%3D%22324%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%23B9905B%22%20fill-opacity%3D%220.28%22%20stroke%3D%22%236E4C28%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cline%20x1%3D%2222%22%20y1%3D%2216%22%20x2%3D%22338%22%20y2%3D%2216%22%20stroke%3D%22%238A663E%22%20stroke-width%3D%221%22%20opacity%3D%220.65%22/%3E%20%20%20%20%20%3Cline%20x1%3D%2222%22%20y1%3D%2226%22%20x2%3D%22338%22%20y2%3D%2226%22%20stroke%3D%22%235A3D1E%22%20stroke-width%3D%221.4%22%20opacity%3D%220.5%22/%3E%20%20%20%20%20%3C%21--%20Top%20Left%20%26%20Right%20Carved%20Brass%20End-Knobs%20--%3E%20%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%2213%22%20width%3D%2214%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.78%22%20stroke%3D%22%235A3D1E%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Crect%20x%3D%2214%22%20y%3D%228%22%20width%3D%228%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%23D4A65A%22%20fill-opacity%3D%220.65%22%20stroke%3D%22%235A3D1E%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Crect%20x%3D%22342%22%20y%3D%2213%22%20width%3D%2214%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.78%22%20stroke%3D%22%235A3D1E%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Crect%20x%3D%22338%22%20y%3D%228%22%20width%3D%228%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%23D4A65A%22%20fill-opacity%3D%220.65%22%20stroke%3D%22%235A3D1E%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3C%21--%20Top%20Center%20Ornamental%20Scroll%20Clasp%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M158%2010%20L170%2021%20L180%2014%20L190%2021%20L202%2010%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%2221%22%20r%3D%223.5%22%20fill%3D%22%23C84B31%22/%3E%20%20%20%20%20%20%3C%21--%20Hanging%20Braided%20Silk%20Cords%20%26%20Tassels%20%28Top%20Corners%29%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M11%2029%20Q7%2052%2C%2011%2076%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Ccircle%20cx%3D%2211%22%20cy%3D%2278%22%20r%3D%223%22%20fill%3D%22%23C84B31%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M8%2081%20L11%2096%20L14%2081%20Z%22%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.82%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M349%2029%20Q353%2052%2C%20349%2076%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Ccircle%20cx%3D%22349%22%20cy%3D%2278%22%20r%3D%223%22%20fill%3D%22%23C84B31%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M346%2081%20L349%2096%20L352%2081%20Z%22%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.82%22/%3E%20%20%20%20%20%20%3C%21--%20Bottom%20Wooden%20Scroll%20Roller%20--%3E%20%20%20%20%20%3Crect%20x%3D%2218%22%20y%3D%22328%22%20width%3D%22324%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%23B9905B%22%20fill-opacity%3D%220.28%22%20stroke%3D%22%236E4C28%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cline%20x1%3D%2222%22%20y1%3D%22334%22%20x2%3D%22338%22%20y2%3D%22334%22%20stroke%3D%22%235A3D1E%22%20stroke-width%3D%221.4%22%20opacity%3D%220.5%22/%3E%20%20%20%20%20%3Cline%20x1%3D%2222%22%20y1%3D%22344%22%20x2%3D%22338%22%20y2%3D%22344%22%20stroke%3D%22%238A663E%22%20stroke-width%3D%221%22%20opacity%3D%220.65%22/%3E%20%20%20%20%20%3C%21--%20Bottom%20Left%20%26%20Right%20Carved%20Brass%20End-Knobs%20--%3E%20%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%22331%22%20width%3D%2214%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.78%22%20stroke%3D%22%235A3D1E%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Crect%20x%3D%2214%22%20y%3D%22326%22%20width%3D%228%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%23D4A65A%22%20fill-opacity%3D%220.65%22%20stroke%3D%22%235A3D1E%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Crect%20x%3D%22342%22%20y%3D%22331%22%20width%3D%2214%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.78%22%20stroke%3D%22%235A3D1E%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Crect%20x%3D%22338%22%20y%3D%22326%22%20width%3D%228%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%23D4A65A%22%20fill-opacity%3D%220.65%22%20stroke%3D%22%235A3D1E%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3C%21--%20Bottom%20Center%20Ornamental%20Scroll%20Clasp%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M158%20350%20L170%20339%20L180%20346%20L190%20339%20L202%20350%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%22339%22%20r%3D%223.5%22%20fill%3D%22%23C84B31%22/%3E%20%20%20%20%20%20%3C%21--%20Corner%20Brocade%20Medallions%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M28%2056%20Q44%2056%2044%2040%20M332%2056%20Q316%2056%20316%2040%20M28%20304%20Q44%20304%2044%20320%20M332%20304%20Q316%20304%20316%20320%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.6%22/%3E%20%20%20%3C/g%3E%20%3C/svg%3E");
+  border-image-slice: 108;
+  border-image-width: 38px 32px;
+  border-image-outset: 4px;
+  border-image-repeat: stretch;
+  padding: 34px 14px 14px !important;
+  border-radius: 4px;
+}
+
+/* 5. ILLUSTRATED TORN STICKY NOTE 4-SIDED FRAME */
+.daily-widget[data-wshape="sticky"] > .w-inner {
+  margin: 0 !important;
+  background-color: var(--w-bg);
+  background-clip: padding-box;
+  border-style: solid;
+  border-width: 32px 26px 32px 26px;
+  border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%20360%22%20width%3D%22360%22%20height%3D%22360%22%3E%20%20%20%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%20%20%20%3C%21--%20Main%20Torn-Top%20Paper%20Outline%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M18%2028%20L32%2023%20L48%2029%20L64%2022%20L82%2028%20L98%2023%20L116%2029%20L134%2022%20L152%2028%20L170%2023%20L188%2029%20L206%2022%20L224%2028%20L242%2023%20L260%2029%20L278%2022%20L296%2028%20L314%2023%20L330%2029%20L342%2025%20L342%20302%20L302%20342%20L18%20342%20Z%22%20%20%20%20%20%20%20%20%20%20%20stroke%3D%22%23B59956%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3C%21--%20Subtle%20Inner%20Stationery%20Margin%20Rule%20--%3E%20%20%20%20%20%3Cline%20x1%3D%2230%22%20y1%3D%2236%22%20x2%3D%2230%22%20y2%3D%22332%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.2%22%20opacity%3D%220.35%22/%3E%20%20%20%20%20%3Cline%20x1%3D%2224%22%20y1%3D%22334%22%20x2%3D%22296%22%20y2%3D%22334%22%20stroke%3D%22%23B59956%22%20stroke-width%3D%221%22%20stroke-dasharray%3D%224%204%22%20opacity%3D%220.5%22/%3E%20%20%20%20%20%20%3C%21--%20Top-Left%20Angled%20Translucent%20Washi%20Tape%20--%3E%20%20%20%20%20%3Cg%20transform%3D%22rotate%28-24%2044%2034%29%22%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M6%2022%20L82%2022%20L78%2028%20L82%2034%20L78%2040%20L82%2046%20L6%2046%20L10%2040%20L6%2034%20L10%2028%20Z%22%20%20%20%20%20%20%20%20%20%20%20%20%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.26%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.4%22%20stroke-opacity%3D%220.65%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%2216%22%20y1%3D%2226%22%20x2%3D%2272%22%20y2%3D%2226%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22%20opacity%3D%220.4%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%2216%22%20y1%3D%2242%22%20x2%3D%2272%22%20y2%3D%2242%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22%20opacity%3D%220.4%22/%3E%20%20%20%20%20%3C/g%3E%20%20%20%20%20%20%3C%21--%20Top-Right%20Angled%20Translucent%20Washi%20Tape%20--%3E%20%20%20%20%20%3Cg%20transform%3D%22rotate%2824%20316%2034%29%22%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M278%2022%20L354%2022%20L350%2028%20L354%2034%20L350%2040%20L354%2046%20L278%2046%20L282%2040%20L278%2034%20L282%2028%20Z%22%20%20%20%20%20%20%20%20%20%20%20%20%20fill%3D%22%233D5A45%22%20fill-opacity%3D%220.24%22%20stroke%3D%22%233D5A45%22%20stroke-width%3D%221.4%22%20stroke-opacity%3D%220.65%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%22288%22%20y1%3D%2226%22%20x2%3D%22344%22%20y2%3D%2226%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22%20opacity%3D%220.4%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%22288%22%20y1%3D%2242%22%20x2%3D%22344%22%20y2%3D%2242%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22%20opacity%3D%220.4%22/%3E%20%20%20%20%20%3C/g%3E%20%20%20%20%20%20%3C%21--%20Top-Center%20Pin%20/%20Tape%20Tab%20--%3E%20%20%20%20%20%3Crect%20x%3D%22148%22%20y%3D%228%22%20width%3D%2264%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22%23D8BF78%22%20fill-opacity%3D%220.34%22%20stroke%3D%22%23A68B45%22%20stroke-width%3D%221.4%22/%3E%20%20%20%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%2219%22%20r%3D%223%22%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.75%22/%3E%20%20%20%20%20%20%3C%21--%20Realistic%20Curled%20Bottom-Right%20Page%20Corner%20%2B%20Cast%20Shadow%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M302%20342%20L308%20308%20L342%20302%20Z%22%20fill%3D%22%23B59956%22%20fill-opacity%3D%220.32%22%20stroke%3D%22%238C7338%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M302%20342%20C314%20328%2C%20328%20314%2C%20342%20302%22%20stroke%3D%22%238C7338%22%20stroke-width%3D%221.4%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M294%20342%20L304%20314%20L342%20296%22%20stroke%3D%22%235A4820%22%20stroke-width%3D%221%22%20opacity%3D%220.35%22/%3E%20%20%20%20%20%20%3C%21--%20Bottom-Left%20Tiny%20Paperclip%20/%20Dog-ear%20Accent%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M10%20302%20V328%20C10%20335%2C%2022%20335%2C%2022%20328%20V296%20C22%20291%2C%2014%20291%2C%2014%20296%20V324%22%20stroke%3D%22%236E6A63%22%20stroke-width%3D%221.8%22/%3E%20%20%20%3C/g%3E%20%3C/svg%3E");
+  border-image-slice: 108;
+  border-image-width: 36px 30px;
+  border-image-outset: 5px;
+  border-image-repeat: stretch;
+  padding: 34px 14px 14px !important;
+  border-radius: 4px;
+}
+
+/* 6. ILLUSTRATED POSTAGE STAMP 4-SIDED FRAME (Seamless Perforations + Postmark) */
+.daily-widget[data-wshape="stamp"] > .w-inner {
+  margin: 0 !important;
+  background-color: var(--w-bg);
+  background-clip: padding-box;
+  border-style: solid;
+  border-width: 30px;
+  border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%20360%22%20width%3D%22360%22%20height%3D%22360%22%3E%20%20%20%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%20%20%20%3C%21--%204-Sided%20Semicircular%20Perforation%20Outline%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M10%2016%20Q19%204%2028%2016%20Q37%204%2046%2016%20Q55%204%2064%2016%20Q73%204%2082%2016%20Q91%204%20100%2016%20Q109%204%20118%2016%20Q127%204%20136%2016%20Q145%204%20154%2016%20Q163%204%20172%2016%20Q181%204%20190%2016%20Q199%204%20208%2016%20Q217%204%20226%2016%20Q235%204%20244%2016%20Q253%204%20262%2016%20Q271%204%20280%2016%20Q289%204%20298%2016%20Q307%204%20316%2016%20Q325%204%20334%2016%20Q343%204%20352%2016%22%20stroke%3D%22%237B7468%22%20stroke-width%3D%222.1%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M10%20344%20Q19%20356%2028%20344%20Q37%20356%2046%20344%20Q55%20356%2064%20344%20Q73%20356%2082%20344%20Q91%20356%20100%20344%20Q109%20356%20118%20344%20Q127%20356%20136%20344%20Q145%20356%20154%20344%20Q163%20356%20172%20344%20Q181%20356%20190%20344%20Q199%20356%20208%20344%20Q217%20356%20226%20344%20Q235%20356%20244%20344%20Q253%20356%20262%20344%20Q271%20356%20280%20344%20Q289%20356%20298%20344%20Q307%20356%20316%20344%20Q325%20356%20334%20344%20Q343%20356%20352%20344%22%20stroke%3D%22%237B7468%22%20stroke-width%3D%222.1%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M16%2010%20Q4%2019%2016%2028%20Q4%2037%2016%2046%20Q4%2055%2016%2064%20Q4%2073%2016%2082%20Q4%2091%2016%20100%20Q4%20109%2016%20118%20Q4%20127%2016%20136%20Q4%20145%2016%20154%20Q4%20163%2016%20172%20Q4%20181%2016%20190%20Q4%20199%2016%20208%20Q4%20217%2016%20226%20Q4%20235%2016%20244%20Q4%20253%2016%20262%20Q4%20271%2016%20280%20Q4%20289%2016%20298%20Q4%20307%2016%20316%20Q4%20325%2016%20334%20Q4%20343%2016%20352%22%20stroke%3D%22%237B7468%22%20stroke-width%3D%222.1%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M344%2010%20Q356%2019%20344%2028%20Q356%2037%20344%2046%20Q356%2055%20344%2064%20Q356%2073%20344%2082%20Q356%2091%20344%20100%20Q356%20109%20344%20118%20Q356%20127%20344%20136%20Q356%20145%20344%20154%20Q356%20163%20344%20172%20Q356%20181%20344%20190%20Q356%20199%20344%20208%20Q356%20217%20344%20226%20Q356%20235%20344%20244%20Q356%20253%20344%20262%20Q356%20271%20344%20280%20Q356%20289%20344%20298%20Q356%20307%20344%20316%20Q356%20325%20344%20334%20Q356%20343%20344%20352%22%20stroke%3D%22%237B7468%22%20stroke-width%3D%222.1%22/%3E%20%20%20%20%20%20%3C%21--%20Double%20Philatelic%20Inner%20Frame%20--%3E%20%20%20%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22312%22%20height%3D%22312%22%20stroke%3D%22%233D5A45%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%22300%22%20height%3D%22300%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.1%22%20stroke-dasharray%3D%225%203%22/%3E%20%20%20%20%20%20%3C%21--%20Corner%20Collector%20Stars%20%26%20Filigree%20Brackets%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M24%2044%20L44%2024%20M316%2024%20L336%2044%20M24%20316%20L44%20336%20M316%20336%20L336%20316%22%20stroke%3D%22%233D5A45%22%20stroke-width%3D%221.4%22/%3E%20%20%20%20%20%3Cpolygon%20points%3D%2236%2C36%2038%2C31%2040%2C36%2045%2C38%2040%2C40%2038%2C45%2036%2C40%2031%2C38%22%20fill%3D%22%23C84B31%22/%3E%20%20%20%20%20%3Cpolygon%20points%3D%22322%2C322%20324%2C317%20326%2C322%20331%2C324%20326%2C326%20324%2C331%20322%2C326%20317%2C324%22%20fill%3D%22%23C84B31%22/%3E%20%20%20%20%20%20%3C%21--%20Vintage%20Circular%20Postmark%20%26%20Wavy%20Cancellation%20Ink%20%28Top-Right%20Corner%29%20--%3E%20%20%20%20%20%3Cg%20opacity%3D%220.58%22%20stroke%3D%22%232B4C7E%22%3E%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22304%22%20cy%3D%2248%22%20r%3D%2218%22%20stroke-width%3D%221.5%22/%3E%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22304%22%20cy%3D%2248%22%20r%3D%2213%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%223%202%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%22291%22%20y1%3D%2245%22%20x2%3D%22317%22%20y2%3D%2245%22%20stroke-width%3D%221%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%22291%22%20y1%3D%2251%22%20x2%3D%22317%22%20y2%3D%2251%22%20stroke-width%3D%221%22/%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M262%2036%20Q270%2031%20278%2036%20T290%2036%22%20stroke-width%3D%221.3%22/%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M262%2043%20Q270%2038%20278%2043%20T286%2043%22%20stroke-width%3D%221.3%22/%3E%20%20%20%20%20%20%20%3Cpath%20d%3D%22M262%2050%20Q270%2045%20278%2050%20T286%2050%22%20stroke-width%3D%221.3%22/%3E%20%20%20%20%20%3C/g%3E%20%20%20%20%20%20%3C%21--%20Airmail%20Corner%20Stripes%20%28Bottom-Left%20Corner%29%20--%3E%20%20%20%20%20%3Cg%20opacity%3D%220.65%22%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%2234%22%20y1%3D%22316%22%20x2%3D%2248%22%20y2%3D%22330%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%222.5%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%2242%22%20y1%3D%22316%22%20x2%3D%2256%22%20y2%3D%22330%22%20stroke%3D%22%232B4C7E%22%20stroke-width%3D%222.5%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%2250%22%20y1%3D%22316%22%20x2%3D%2264%22%20y2%3D%22330%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%222.5%22/%3E%20%20%20%20%20%3C/g%3E%20%20%20%3C/g%3E%20%3C/svg%3E");
+  border-image-slice: 108;
+  border-image-width: 34px;
+  border-image-outset: 4px;
+  border-image-repeat: round;
+  padding: 34px 14px 14px !important;
+  border-radius: 2px;
+}
+
+/* 7. ILLUSTRATED JAPANESE KATOMADO ARCH WINDOW 4-SIDED FRAME */
+.daily-widget[data-wshape="arch"] > .w-inner {
+  margin: 0 !important;
+  background-color: var(--w-bg);
+  background-clip: padding-box;
+  border-style: solid;
+  border-width: 34px 28px;
+  border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%20360%22%20width%3D%22360%22%20height%3D%22360%22%3E%20%20%20%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%20%20%20%3C%21--%20Outer%20Carved%20Timber%20Frame%20--%3E%20%20%20%20%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22344%22%20height%3D%22344%22%20rx%3D%224%22%20stroke%3D%22%235A4634%22%20stroke-width%3D%222.6%22/%3E%20%20%20%20%20%3C%21--%20Inner%20Katomado%20Ogee%20Bell-Arch%20Contour%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M24%20332%20L24%2094%20C24%2044%2C%2062%2024%2C%20108%2024%20L252%2024%20C298%2024%2C%20336%2044%2C%20336%2094%20L336%20332%20Z%22%20%20%20%20%20%20%20%20%20%20%20stroke%3D%22%235A4634%22%20stroke-width%3D%222.2%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M32%20324%20L32%2096%20C32%2052%2C%2066%2032%2C%20108%2032%20L252%2032%20C294%2032%2C%20328%2052%2C%20328%2096%20L328%20324%20Z%22%20%20%20%20%20%20%20%20%20%20%20stroke%3D%22%238C6D4F%22%20stroke-width%3D%221.2%22/%3E%20%20%20%20%20%20%3C%21--%20Top-Left%20%26%20Top-Right%20Carved%20Temple%20Spandrel%20Scrolls%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M12%2068%20C16%2032%2C%2036%2016%2C%2072%2012%20M18%2052%20C24%2030%2C%2036%2022%2C%2056%2018%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.6%22/%3E%20%20%20%20%20%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%224%22%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.7%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M348%2068%20C344%2032%2C%20324%2016%2C%20288%2012%20M342%2052%20C336%2030%2C%20324%2022%2C%20304%2018%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.6%22/%3E%20%20%20%20%20%3Ccircle%20cx%3D%22336%22%20cy%3D%2224%22%20r%3D%224%22%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.7%22/%3E%20%20%20%20%20%20%3C%21--%20Top%20Center%20Temple%20Keystone%20Crown%20--%3E%20%20%20%20%20%3Cpath%20d%3D%22M148%2024%20C162%2012%2C%20198%2012%2C%20212%2024%20M166%2024%20L180%2012%20L194%2024%22%20stroke%3D%22%235A4634%22%20stroke-width%3D%221.8%22/%3E%20%20%20%20%20%3Ccircle%20cx%3D%22180%22%20cy%3D%2219%22%20r%3D%223%22%20fill%3D%22%23C84B31%22/%3E%20%20%20%20%20%20%3C%21--%20Left%20%26%20Right%20Shoji%20Wood-Lattice%20Mullion%20Pillars%20--%3E%20%20%20%20%20%3Cg%20stroke%3D%22%237A6248%22%20stroke-width%3D%221.1%22%20opacity%3D%220.82%22%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%2216%22%20y1%3D%2296%22%20x2%3D%2216%22%20y2%3D%22328%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%228%22%20y1%3D%22128%22%20x2%3D%2224%22%20y2%3D%22128%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%228%22%20y1%3D%22164%22%20x2%3D%2224%22%20y2%3D%22164%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%228%22%20y1%3D%22200%22%20x2%3D%2224%22%20y2%3D%22200%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%228%22%20y1%3D%22236%22%20x2%3D%2224%22%20y2%3D%22236%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%228%22%20y1%3D%22272%22%20x2%3D%2224%22%20y2%3D%22272%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%228%22%20y1%3D%22308%22%20x2%3D%2224%22%20y2%3D%22308%22/%3E%20%20%20%20%20%20%20%20%3Cline%20x1%3D%22344%22%20y1%3D%2296%22%20x2%3D%22344%22%20y2%3D%22328%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%22336%22%20y1%3D%22128%22%20x2%3D%22352%22%20y2%3D%22128%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%22336%22%20y1%3D%22164%22%20x2%3D%22352%22%20y2%3D%22164%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%22336%22%20y1%3D%22200%22%20x2%3D%22352%22%20y2%3D%22200%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%22336%22%20y1%3D%22236%22%20x2%3D%22352%22%20y2%3D%22236%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%22336%22%20y1%3D%22272%22%20x2%3D%22352%22%20y2%3D%22272%22/%3E%20%20%20%20%20%20%20%3Cline%20x1%3D%22336%22%20y1%3D%22308%22%20x2%3D%22352%22%20y2%3D%22308%22/%3E%20%20%20%20%20%3C/g%3E%20%20%20%20%20%20%3C%21--%20Stepped%20Carved%20Sill%20Plinth%20%2B%20Kumiko%20Latticework%20along%20Bottom%20--%3E%20%20%20%20%20%3Crect%20x%3D%228%22%20y%3D%22332%22%20width%3D%22344%22%20height%3D%2220%22%20fill%3D%22%238C6D4F%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%235A4634%22%20stroke-width%3D%222%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M24%20332%20L36%20352%20M48%20332%20L60%20352%20M72%20332%20L84%20352%20M124%20332%20L136%20352%20M160%20332%20L172%20352%20M196%20332%20L208%20352%20M232%20332%20L244%20352%20M276%20332%20L288%20352%20M300%20332%20L312%20352%20M324%20332%20L336%20352%22%20%20%20%20%20%20%20%20%20%20%20stroke%3D%22%237A6248%22%20stroke-width%3D%221.2%22%20opacity%3D%220.7%22/%3E%20%20%20%20%20%3Crect%20x%3D%22166%22%20y%3D%22336%22%20width%3D%2228%22%20height%3D%2212%22%20rx%3D%222%22%20fill%3D%22%23C84B31%22%20fill-opacity%3D%220.22%22%20stroke%3D%22%23C84B31%22%20stroke-width%3D%221.3%22/%3E%20%20%20%3C/g%3E%20%3C/svg%3E");
+  border-image-slice: 108;
+  border-image-width: 38px 32px;
+  border-image-outset: 4px;
+  border-image-repeat: stretch;
+  padding: 34px 14px 14px !important;
+  border-radius: 6px;
+}
+
+@media (max-width: 580px) {
+  .daily-widget[data-wshape="scroll"] > .w-inner,
+  .daily-widget[data-wshape="sticky"] > .w-inner,
+  .daily-widget[data-wshape="stamp"] > .w-inner,
+  .daily-widget[data-wshape="arch"] > .w-inner {
+    border-width: 24px 20px;
+    border-image-width: 28px 24px;
+    border-image-outset: 3px;
+    padding: 32px 8px 10px !important;
+  }
+}
+
 /* ===== MODALS & UNDO TOAST ===== */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 90; background: rgba(24, 22, 19, .55);
@@ -2043,7 +2240,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v1.5</h2>
+      <h2>Welcome to Hibi Techo v1.7</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -2222,13 +2419,13 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       bot: `<svg viewBox="0 0 400 32" preserveAspectRatio="none"><rect x="12" y="0" width="376" height="14" fill="var(--w-bg)"/><line x1="12" y1="0" x2="12" y2="14" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><line x1="388" y1="0" x2="388" y2="14" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><rect x="2" y="13" width="396" height="14" rx="7" fill="color-mix(in srgb, var(--w-stroke) 22%, var(--w-bg))" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><rect x="2" y="16" width="12" height="8" rx="3" fill="var(--accent)" opacity="0.82"/><rect x="386" y="16" width="12" height="8" rx="3" fill="var(--accent)" opacity="0.82"/></svg>`
     },
     {
-      id: "dragon", label: "Dragon Crest",
+      id: "dragon", label: "Dragon Frame",
       preview: `<svg viewBox="0 0 64 42"><path d="M12 10 L20 4 L32 9 L44 4 L52 10 L52 28 L32 38 L12 28 Z" fill="var(--surface)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
       top: `<svg viewBox="0 0 400 42" preserveAspectRatio="none"><path d="M5 42 L5 24 L30 6 L64 20 L146 14 L200 3 L254 14 L336 20 L370 6 L395 24 L395 42 Z" fill="var(--w-bg)"/><path d="M5 42 L5 24 L30 6 L64 20 L146 14 L200 3 L254 14 L336 20 L370 6 L395 24 L395 42" fill="none" stroke="var(--w-stroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><polygon points="200,9 212,17 200,25 188,17" fill="var(--accent)"/></svg>`,
       bot: `<svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M5 0 L5 10 L110 22 L200 32 L290 22 L395 10 L395 0 Z" fill="var(--w-bg)"/><path d="M5 0 L5 10 L110 22 L200 32 L290 22 L395 10 L395 0" fill="none" stroke="var(--w-stroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M182 18 L200 26 L218 18" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`
     },
     {
-      id: "rose", label: "Rose Plaque",
+      id: "rose", label: "Rose Vine",
       preview: `<svg viewBox="0 0 64 42"><path d="M10 12 Q32 2 54 12 L54 30 Q32 40 10 30 Z" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="9" r="3" fill="var(--accent)"/></svg>`,
       top: `<svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M4 40 Q4 20 34 20 Q110 20 156 8 Q200 0 244 8 Q290 20 366 20 Q396 20 396 40 Z" fill="var(--w-bg)"/><path d="M4 40 Q4 20 34 20 Q110 20 156 8 Q200 0 244 8 Q290 20 366 20 Q396 20 396 40" fill="none" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M168 18 Q182 10 192 16 M232 18 Q218 10 208 16" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/><circle cx="200" cy="14" r="6" fill="var(--accent)"/><circle cx="200" cy="14" r="2.5" fill="var(--w-bg)"/></svg>`,
       bot: `<svg viewBox="0 0 400 32" preserveAspectRatio="none"><path d="M4 0 Q4 16 34 16 Q116 16 164 26 Q200 32 236 26 Q284 16 366 16 Q396 16 396 0 Z" fill="var(--w-bg)"/><path d="M4 0 Q4 16 34 16 Q116 16 164 26 Q200 32 236 26 Q284 16 366 16 Q396 16 396 0" fill="none" stroke="var(--w-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="200" cy="20" r="3.5" fill="var(--accent)"/></svg>`
@@ -3358,6 +3555,20 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       const botEl = el.querySelector(":scope > .w-cap-bot");
       if (topEl) topEl.innerHTML = spec.top || "";
       if (botEl) botEl.innerHTML = spec.bot || "";
+      const innerEl = el.querySelector(":scope > .w-inner");
+      if (innerEl) {
+        let cBg = innerEl.querySelector(":scope > .w-cloud-bg");
+        if (spec.id === "cloud") {
+          if (!cBg) {
+            cBg = document.createElement("div");
+            cBg.className = "w-cloud-bg";
+            cBg.innerHTML = `<svg viewBox="0 0 400 260" preserveAspectRatio="none" width="100%" height="100%"><path d="M46 44 C46 18, 92 8, 128 24 C156 4, 232 4, 264 24 C304 8, 354 18, 354 44 C386 48, 396 86, 382 118 C398 148, 392 198, 358 214 C354 242, 304 252, 264 236 C232 256, 156 256, 128 236 C92 252, 46 242, 42 214 C8 198, 2 148, 18 118 C4 86, 14 48, 46 44 Z" fill="var(--w-bg)" stroke="var(--w-stroke)" stroke-width="2.4" vector-effect="non-scaling-stroke"/><path d="M54 52 C54 30, 96 20, 130 34 C158 16, 230 16, 260 34 C298 20, 346 30, 346 52 C374 56, 384 90, 372 118 C386 146, 380 190, 350 206 C346 230, 300 240, 262 226 C230 244, 158 244, 130 226 C96 240, 54 230, 50 206 C20 190, 14 146, 28 118 C16 90, 26 56, 54 52 Z" fill="none" stroke="color-mix(in srgb, var(--w-stroke) 60%, transparent)" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>`;
+            innerEl.prepend(cBg);
+          }
+        } else if (cBg) {
+          cBg.remove();
+        }
+      }
       const btn = el.querySelector(`[data-open-wshape="${wid}"] span`);
       if (btn) btn.textContent = spec.id === "paper" ? "Shape" : spec.label.split(" ")[0];
     });

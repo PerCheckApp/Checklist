@@ -1,7 +1,7 @@
 {
   "name": "Hibi \u2014 Daily Techo & Training Log",
   "short_name": "Hibi Techo",
-  "description": "Offline Japanese stationery & Hobonichi-inspired daily planner with individually shaped daily widgets (Puffy Cloud, Vintage Scroll, Dragon Crest, Sticky Note, Postage Stamp, Archway, Rose Plaque), custom paper tints, stickers, washi tapes, offline PDF export, and 8-week training log.",
+  "description": "Offline Japanese stationery & Hobonichi-inspired daily planner with 100% original 4-sided illustrated SVG frames: Dragon & Lantern, Rose & Vine, Double-Line Cloud, Vintage Scroll, Torn Sticky Note, Postage Stamp, and Katomado Arch Window.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
