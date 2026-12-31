@@ -1,13 +1,13 @@
 {
-  "name": "PROTOCOL-75 \u2014 Sci-Fi Discipline & Iron Terminal",
-  "short_name": "PROTOCOL-75",
-  "description": "Offline sci-fi discipline & 8-week progressive weightlifting PWA with switchable Cyberpunk and Retro-Futurist Cassette skins, inline timers, quick macros, and barbell plate calculator.",
+  "name": "Hibi \u2014 Daily Techo & Training Log",
+  "short_name": "Hibi Techo",
+  "description": "Offline Japanese stationery & Hobonichi-inspired daily planner, flexible 75-day habit tracker, quick macro meter, and 8-week progressive weightlifting log.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#05060A",
-  "theme_color": "#05060A",
+  "background_color": "#FAF8F3",
+  "theme_color": "#FAF8F3",
   "icons": [
     {
       "src": "./icon-192.png",

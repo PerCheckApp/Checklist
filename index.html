@@ -1,280 +1,105 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="orbital" data-mode="dark" data-theme="spacex">
+<html lang="en" data-mode="light" data-theme="hanko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>PROTOCOL-75 — Sci-Fi Discipline &amp; Iron Terminal</title>
+<title>Hibi — Daily Techo &amp; Training Log</title>
 
 <!-- PWA & Mobile App Meta Tags -->
-<meta name="theme-color" id="meta-theme-color" content="#070B12" />
+<meta name="theme-color" id="meta-theme-color" content="#FAF8F3" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="PROTOCOL-75" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Hibi Techo" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
 
 <style>
-/* ============================================================================
-   SKIN 1: CYBERPUNK / NEON TERMINAL (BLADE RUNNER / TRON)
-   ============================================================================ */
-:root, [data-skin="cyber"] {
-  --bg: #05060A;
-  --surface: #0B0E17;
-  --surface-2: #111625;
-  --surface-3: #1A2236;
-  --text: #EBF4FF;
-  --text-muted: #7C8CA8;
-  --border: #1E2C47;
-  --accent: #00F0FF;
-  --accent-hover: #00C8D6;
-  --accent-soft: rgba(0, 240, 255, 0.12);
-  --accent-text: #03151A;
-  --secondary: #FF2A85;
-  --secondary-soft: rgba(255, 42, 133, 0.15);
-  --warn: #FFB800;
-  --warn-soft: rgba(255, 184, 0, 0.15);
-  --ok: #00FF9C;
-  --ok-soft: rgba(0, 255, 156, 0.14);
-  --danger: #FF3B5C;
-  --danger-soft: rgba(255, 59, 92, 0.16);
-  --glow: 0 0 14px rgba(0, 240, 255, 0.22);
-  --radius: 4px;
-  --radius-sm: 3px;
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+/* ===== JAPANESE STATIONERY / HOBONICHI GRID TOKENS ===== */
+:root {
+  --bg: #FAF8F3;          /* Tomoe River cream paper */
+  --surface: #FFFDF9;     /* Clean page card */
+  --surface-2: #F3EFE6;   /* Soft Muji paper tint */
+  --surface-3: #E7E1D5;   /* Pressed paper */
+  --grid-line: rgba(168, 159, 145, 0.22);
+  --text: #1F1E1C;        /* Sumi charcoal ink */
+  --text-muted: #767067;  /* Graphite pencil */
+  --border: #DCD6C8;      /* Fine hairline rule */
+  --accent: #C84B31;      /* Vermilion Hanko Stamp */
+  --accent-hover: #AE3C24;
+  --accent-soft: #F9E8E3;
+  --accent-text: #FFFDF9;
+  --secondary: #3D5A45;   /* Matcha ink */
+  --secondary-soft: #E5EFE8;
+  --warn: #B87314;        /* Ochre pencil */
+  --warn-soft: #FAF0DC;
+  --danger: #B83227;
+  --danger-soft: #FBE6E4;
+  --shadow-sm: 0 1px 2px rgba(31, 30, 28, 0.05);
+  --shadow-md: 0 6px 18px rgba(31, 30, 28, 0.07);
+  --radius: 8px;
+  --radius-sm: 5px;
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* Cyberpunk Colorways (Dark) */
-[data-skin="cyber"][data-theme="blade"]  { --accent:#FF2A85; --accent-hover:#E01B70; --accent-soft:rgba(255,42,133,.15); --accent-text:#FFFFFF; --secondary:#00F0FF; --glow:0 0 14px rgba(255,42,133,.28); }
-[data-skin="cyber"][data-theme="matrix"] { --accent:#00FF9C; --accent-hover:#00D480; --accent-soft:rgba(0,255,156,.14); --accent-text:#031A10; --secondary:#00F0FF; --glow:0 0 14px rgba(0,255,156,.24); }
-[data-skin="cyber"][data-theme="amber"]  { --accent:#FFB800; --accent-hover:#D99B00; --accent-soft:rgba(255,184,0,.15); --accent-text:#1A1100; --secondary:#FF2A85; --glow:0 0 14px rgba(255,184,0,.24); }
-
-/* Cyberpunk Light Mode */
-[data-skin="cyber"][data-mode="light"] {
-  --bg: #EEF3F9; --surface: #FFFFFF; --surface-2: #E4ECF5; --surface-3: #D5E0EE;
-  --text: #0A101F; --text-muted: #52637D; --border: #BFD0E6;
-  --accent: #0088A8; --accent-hover: #006E8A; --accent-soft: #D9F4FA; --accent-text: #FFFFFF;
-  --secondary: #D81B60; --secondary-soft: #FCE4EC;
-  --warn: #C27803; --warn-soft: #FEF3C7;
-  --ok: #047857; --ok-soft: #D1FAE5;
-  --danger: #DC2626; --danger-soft: #FEE2E2;
-  --glow: 0 2px 10px rgba(0, 136, 168, 0.14);
+/* 4 Japanese Stationery Ink Colorways (Light) */
+[data-theme="indigo"] {
+  --accent: #2B4C7E; --accent-hover: #1E3860; --accent-soft: #E4ECF7;
+  --secondary: #C84B31; --secondary-soft: #F9E8E3;
 }
-[data-skin="cyber"][data-mode="light"][data-theme="blade"]  { --accent:#D81B60; --accent-hover:#B0134D; --accent-soft:#FCE4EC; }
-[data-skin="cyber"][data-mode="light"][data-theme="matrix"] { --accent:#059669; --accent-hover:#047857; --accent-soft:#D1FAE5; }
-[data-skin="cyber"][data-mode="light"][data-theme="amber"]  { --accent:#C27803; --accent-hover:#9A5E02; --accent-soft:#FEF3C7; }
-
-[data-skin="cyber"] body {
-  background-image:
-    radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 40%),
-    radial-gradient(circle at 85% 90%, color-mix(in srgb, var(--secondary) 7%, transparent), transparent 40%),
-    linear-gradient(color-mix(in srgb, var(--border) 28%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--border) 28%, transparent) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+[data-theme="matcha"] {
+  --accent: #3F6A4E; --accent-hover: #30543D; --accent-soft: #E3EFE7;
+  --secondary: #B86B2B; --secondary-soft: #F8ECE0;
 }
-[data-skin="cyber"] .card { position: relative; box-shadow: 0 4px 20px rgba(0,0,0,.32); }
-[data-skin="cyber"] .card::before {
-  content: ""; position: absolute; top: -1px; left: -1px; width: 12px; height: 12px;
-  border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); pointer-events: none;
-}
-[data-skin="cyber"] .card::after {
-  content: ""; position: absolute; bottom: -1px; right: -1px; width: 12px; height: 12px;
-  border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); pointer-events: none;
-}
-[data-skin="cyber"] .bar-fill { box-shadow: var(--glow); }
-[data-skin="cyber"] .pill-btn.primary { box-shadow: var(--glow); }
-
-/* ============================================================================
-   SKIN 2: RETRO-FUTURIST / CASSETTE SCI-FI (ALIEN / FALLOUT / TEENAGE ENG.)
-   ============================================================================ */
-[data-skin="retro"] {
-  --bg: #141512;
-  --surface: #1B1D18;
-  --surface-2: #23261F;
-  --surface-3: #2E3229;
-  --text: #F2E8CF;
-  --text-muted: #9A9582;
-  --border: #3B3F34;
-  --accent: #FFB000;
-  --accent-hover: #E09B00;
-  --accent-soft: rgba(255, 176, 0, 0.14);
-  --accent-text: #16130A;
-  --secondary: #FF5500;
-  --secondary-soft: rgba(255, 85, 0, 0.16);
-  --warn: #FF8800;
-  --warn-soft: rgba(255, 136, 0, 0.16);
-  --ok: #76E06E;
-  --ok-soft: rgba(118, 224, 110, 0.15);
-  --danger: #F04E37;
-  --danger-soft: rgba(240, 78, 55, 0.16);
-  --glow: none;
-  --radius: 6px;
-  --radius-sm: 4px;
-  --font-display: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+[data-theme="kraft"] {
+  --bg: #F6F2E9; --surface: #FCF9F2; --surface-2: #EDE6D8; --surface-3: #E0D7C5;
+  --accent: #8C5A2B; --accent-hover: #70461F; --accent-soft: #F2E5D5;
+  --secondary: #3F6A4E; --secondary-soft: #E3EFE7;
 }
 
-/* Cassette Colorways (Dark) */
-[data-skin="retro"][data-theme="crt"]     { --bg:#0E1410; --surface:#141E17; --surface-2:#1B281F; --surface-3:#24352A; --border:#2E4535; --text:#D8FFE2; --text-muted:#7CA688; --accent:#33FF66; --accent-hover:#20DB50; --accent-soft:rgba(51,255,102,.14); --accent-text:#071A0C; --secondary:#FFB000; }
-[data-skin="retro"][data-theme="field"]   { --bg:#1A1A1A; --surface:#242424; --surface-2:#2E2E2E; --surface-3:#3A3A3A; --border:#4A4A4A; --text:#F5F5F2; --text-muted:#A3A39E; --accent:#FF5500; --accent-hover:#E04B00; --accent-soft:rgba(255,85,0,.16); --accent-text:#FFFFFF; --secondary:#FFB000; }
-[data-skin="retro"][data-theme="weyland"] { --bg:#10151A; --surface:#161E26; --surface-2:#1E2933; --surface-3:#283644; --border:#334657; --text:#E4F1FA; --text-muted:#89A1B5; --accent:#7DD3FC; --accent-hover:#5BC2F5; --accent-soft:rgba(125,211,252,.15); --accent-text:#071924; --secondary:#FFB000; }
-
-/* Cassette Light Mode (Teenage Engineering / Industrial Paper) */
-[data-skin="retro"][data-mode="light"] {
-  --bg: #E7E5DE; --surface: #F4F2EC; --surface-2: #EAE7DF; --surface-3: #DCD8CE;
-  --text: #1B1C19; --text-muted: #626056; --border: #C2BEB2;
-  --accent: #E84E0F; --accent-hover: #C9410A; --accent-soft: #FDE5DC; --accent-text: #FFFFFF;
-  --secondary: #1E6B52; --secondary-soft: #DCEFE8;
-  --warn: #B86B00; --warn-soft: #FBF0D9;
-  --ok: #1E7A4C; --ok-soft: #DDF3E6;
-  --danger: #C92A2A; --danger-soft: #FDE2E2;
+/* Evening Desk (Warm Dark Mode) */
+[data-mode="dark"] {
+  --bg: #171614;
+  --surface: #1F1E1B;
+  --surface-2: #282622;
+  --surface-3: #33302B;
+  --grid-line: rgba(215, 206, 190, 0.065);
+  --text: #EDE8DE;
+  --text-muted: #9C9588;
+  --border: #38352F;
+  --accent: #E06D53;
+  --accent-hover: #ED8168;
+  --accent-soft: rgba(224, 109, 83, 0.16);
+  --accent-text: #171311;
+  --secondary: #74B489;
+  --secondary-soft: rgba(116, 180, 137, 0.16);
+  --warn: #E2A347;
+  --warn-soft: rgba(226, 163, 71, 0.16);
+  --danger: #E66A5E;
+  --danger-soft: rgba(230, 106, 94, 0.16);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
-[data-skin="retro"][data-mode="light"][data-theme="crt"]     { --accent:#18794E; --accent-hover:#11613E; --accent-soft:#DDF3E6; }
-[data-skin="retro"][data-mode="light"][data-theme="field"]   { --accent:#FF5500; --accent-hover:#D94800; --accent-soft:#FFE5D9; }
-[data-skin="retro"][data-mode="light"][data-theme="weyland"] { --accent:#0369A1; --accent-hover:#075985; --accent-soft:#E0F2FE; }
+[data-mode="dark"][data-theme="indigo"] { --accent:#6D9BE0; --accent-hover:#85AEEC; --accent-soft:rgba(109,155,224,.16); }
+[data-mode="dark"][data-theme="matcha"] { --accent:#74B489; --accent-hover:#8AC69D; --accent-soft:rgba(116,180,137,.16); }
+[data-mode="dark"][data-theme="kraft"]  { --accent:#D49B63; --accent-hover:#E2AF7D; --accent-soft:rgba(212,155,99,.16); }
 
-[data-skin="retro"] body {
-  background-image: repeating-linear-gradient(
-    0deg, transparent, transparent 3px, rgba(0, 0, 0, 0.06) 3px, rgba(0, 0, 0, 0.06) 4px
-  );
-}
-[data-skin="retro"] .card { box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 80%, #000); }
-[data-skin="retro"] .pill-btn { box-shadow: 0 2px 0 color-mix(in srgb, var(--border) 90%, #000); }
-[data-skin="retro"] .pill-btn:active { transform: translateY(1px); box-shadow: none; }
-[data-skin="retro"] .bar-fill { background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 12px); }
-[data-skin="retro"] .bar-fill.cals { background: repeating-linear-gradient(90deg, var(--secondary) 0 10px, transparent 10px 12px); }
-
-
-/* ============================================================================
-   SKIN 3: ORBITAL COCKPIT / CLEAN AEROSPACE (SPACEX / STARFIELD)
-   ============================================================================ */
-[data-skin="orbital"] {
-  --bg: #070B12;
-  --surface: #0D1420;
-  --surface-2: #131D2E;
-  --surface-3: #1C2A42;
-  --text: #F0F6FC;
-  --text-muted: #8499B8;
-  --border: #223452;
-  --accent: #38BDF8;
-  --accent-hover: #0EA5E9;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --accent-text: #041826;
-  --secondary: #E2E8F0;
-  --secondary-soft: rgba(226, 232, 240, 0.12);
-  --warn: #F59E0B;
-  --warn-soft: rgba(245, 158, 11, 0.15);
-  --ok: #34D399;
-  --ok-soft: rgba(52, 211, 153, 0.14);
-  --danger: #F87171;
-  --danger-soft: rgba(248, 113, 113, 0.15);
-  --glow: 0 0 12px rgba(56, 189, 248, 0.18);
-  --radius: 10px;
-  --radius-sm: 6px;
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-/* Orbital Colorways (Dark) */
-[data-skin="orbital"][data-theme="starfield"] { --accent:#F59E0B; --accent-hover:#D97706; --accent-soft:rgba(245,158,11,.15); --accent-text:#1F1302; --secondary:#38BDF8; }
-[data-skin="orbital"][data-theme="lunar"]     { --accent:#E2E8F0; --accent-hover:#CBD5E1; --accent-soft:rgba(226,232,240,.14); --accent-text:#0B111C; --secondary:#38BDF8; }
-[data-skin="orbital"][data-theme="mars"]      { --accent:#FB923C; --accent-hover:#F97316; --accent-soft:rgba(251,146,60,.15); --accent-text:#240E02; --secondary:#F87171; }
-
-/* Orbital Light Mode (Flight Deck Day) */
-[data-skin="orbital"][data-mode="light"] {
-  --bg: #F1F5F9; --surface: #FFFFFF; --surface-2: #E6EDF5; --surface-3: #D8E2EE;
-  --text: #0F172A; --text-muted: #556987; --border: #CBD5E1;
-  --accent: #0284C7; --accent-hover: #0369A1; --accent-soft: #E0F2FE; --accent-text: #FFFFFF;
-  --secondary: #334155; --secondary-soft: #E2E8F0;
-  --warn: #D97706; --warn-soft: #FEF3C7;
-  --ok: #059669; --ok-soft: #D1FAE5;
-  --danger: #DC2626; --danger-soft: #FEE2E2;
-  --glow: none;
-}
-[data-skin="orbital"][data-mode="light"][data-theme="starfield"] { --accent:#D97706; --accent-hover:#B45309; --accent-soft:#FEF3C7; }
-[data-skin="orbital"][data-mode="light"][data-theme="lunar"]     { --accent:#1E293B; --accent-hover:#0F172A; --accent-soft:#E2E8F0; }
-[data-skin="orbital"][data-mode="light"][data-theme="mars"]      { --accent:#EA580C; --accent-hover:#C2410C; --accent-soft:#FFEDD5; }
-
-[data-skin="orbital"] body {
-  background-image:
-    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%),
-    radial-gradient(color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px);
-  background-size: 100% 100%, 28px 28px;
-}
-[data-skin="orbital"] .card {
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
-}
-
-/* ============================================================================
-   SKIN 4: SOLARPUNK / CLEAN BIO-LAB (DUNE / MIRROR'S EDGE)
-   ============================================================================ */
-[data-skin="biolab"] {
-  --bg: #F6F7F5;
-  --surface: #FFFFFF;
-  --surface-2: #EEF0EC;
-  --surface-3: #E1E5DD;
-  --text: #111613;
-  --text-muted: #5C6860;
-  --border: #D2D9CE;
-  --accent: #0D9488;
-  --accent-hover: #0F766E;
-  --accent-soft: #CCFBF1;
-  --accent-text: #FFFFFF;
-  --secondary: #EA580C;
-  --secondary-soft: #FFEDD5;
-  --warn: #D97706;
-  --warn-soft: #FEF3C7;
-  --ok: #059669;
-  --ok-soft: #D1FAE5;
-  --danger: #DC2626;
-  --danger-soft: #FEE2E2;
-  --glow: none;
-  --radius: 14px;
-  --radius-sm: 8px;
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-/* Bio-Lab Colorways (Light-first) */
-[data-skin="biolab"][data-theme="mirrors"] { --accent:#E11D48; --accent-hover:#BE123C; --accent-soft:#FFE4E6; --secondary:#0284C7; --secondary-soft:#E0F2FE; }
-[data-skin="biolab"][data-theme="dune"]    { --accent:#C26A27; --accent-hover:#9E531C; --accent-soft:#FDE8D7; --secondary:#0D9488; --secondary-soft:#CCFBF1; }
-[data-skin="biolab"][data-theme="cobalt"]  { --accent:#2563EB; --accent-hover:#1D4ED8; --accent-soft:#DBEAFE; --secondary:#0D9488; --secondary-soft:#CCFBF1; }
-
-/* Bio-Lab Dark Mode (Night Lab) */
-[data-skin="biolab"][data-mode="dark"] {
-  --bg: #0E1311; --surface: #151C19; --surface-2: #1D2622; --surface-3: #27332E;
-  --text: #EDF2EF; --text-muted: #8FA398; --border: #2B3933;
-  --accent: #2DD4BF; --accent-hover: #14B8A6; --accent-soft: rgba(45, 212, 191, 0.14); --accent-text: #041F1C;
-  --secondary: #FB923C; --secondary-soft: rgba(251, 146, 60, 0.15);
-  --warn: #FBBF24; --warn-soft: rgba(251, 191, 36, 0.15);
-  --ok: #34D399; --ok-soft: rgba(52, 211, 153, 0.14);
-  --danger: #F87171; --danger-soft: rgba(248, 113, 113, 0.15);
-}
-[data-skin="biolab"][data-mode="dark"][data-theme="mirrors"] { --accent:#FB7185; --accent-hover:#F43F5E; --accent-soft:rgba(251,113,133,.15); --accent-text:#26050B; }
-[data-skin="biolab"][data-mode="dark"][data-theme="dune"]    { --accent:#F59E0B; --accent-hover:#D97706; --accent-soft:rgba(245,158,11,.15); --accent-text:#241402; }
-[data-skin="biolab"][data-mode="dark"][data-theme="cobalt"]  { --accent:#60A5FA; --accent-hover:#3B82F6; --accent-soft:rgba(96,165,250,.15); --accent-text:#06172E; }
-
-[data-skin="biolab"] body {
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-[data-skin="biolab"] .card {
-  box-shadow: 0 4px 18px rgba(15, 23, 18, 0.06);
-}
-
-/* ============================================================================
-   BASE & LAYOUT
-   ============================================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 html, body {
-  margin: 0; padding: 0; background-color: var(--bg); color: var(--text);
-  font-family: var(--font-display); line-height: 1.45; -webkit-font-smoothing: antialiased;
+  margin: 0; padding: 0;
+  background-color: var(--bg);
+  /* Classic Hobonichi 3.7mm graph paper */
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
   transition: background-color .2s ease, color .2s ease;
 }
 button, input, select, textarea { font-family: inherit; color: inherit; }
@@ -283,239 +108,272 @@ button { cursor: pointer; border: none; background: none; }
 /* ===== HEADER ===== */
 .app-header {
   position: sticky; top: 0; z-index: 40;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: max(10px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
 }
 .header-inner {
-  max-width: 1180px; margin: 0 auto;
+  max-width: 1120px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand-emblem {
-  width: 36px; height: 36px; border-radius: var(--radius-sm); flex-shrink: 0;
-  background: var(--accent-soft); border: 1.5px solid var(--accent);
-  display: grid; place-items: center; color: var(--accent);
+.hanko-seal {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid var(--accent); color: var(--accent);
+  display: grid; place-items: center; font-family: var(--font-serif);
+  font-weight: 700; font-size: 15px; background: var(--surface);
 }
-.brand h1 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: .04em; line-height: 1.1; font-family: var(--font-mono); }
-.brand-sub { display: block; font-size: 10.5px; color: var(--text-muted); font-weight: 600; letter-spacing: .03em; }
+.brand h1 {
+  margin: 0; font-family: var(--font-serif); font-size: 20px; font-weight: 700;
+  letter-spacing: -.01em; line-height: 1.05;
+}
+.brand-sub { display: block; font-size: 11px; color: var(--text-muted); font-weight: 500; }
 .offline-badge {
-  display: none; padding: 2px 6px; border-radius: 3px; font-size: 9.5px; font-weight: 800; font-family: var(--font-mono);
+  display: none; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;
   background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn);
 }
 .offline-badge.show { display: inline-block; }
 
-.header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.hud-pill {
-  display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px;
-  border-radius: var(--radius-sm); font-size: 11.5px; font-weight: 800; font-family: var(--font-mono);
-  background: var(--surface-2); border: 1px solid var(--border); white-space: nowrap;
+.header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.meta-pill {
+  display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px;
+  border-radius: var(--radius-sm); font-size: 11.5px; font-weight: 700; font-family: var(--font-mono);
+  background: var(--surface); border: 1px solid var(--border); white-space: nowrap;
 }
-.hud-pill.accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.meta-pill.accent { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
 .hdr-icon-group {
   display: inline-flex; align-items: center; gap: 2px; padding: 2px;
-  border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border);
 }
 .hdr-icon-btn {
-  position: relative; width: 30px; height: 30px; border-radius: var(--radius-sm);
+  position: relative; width: 28px; height: 28px; border-radius: 4px;
   display: grid; place-items: center; color: var(--text-muted); transition: background .15s, color .15s;
 }
-.hdr-icon-btn:hover { background: var(--surface-3); color: var(--text); }
-.hdr-icon-btn svg { width: 16px; height: 16px; }
+.hdr-icon-btn:hover { background: var(--surface-2); color: var(--text); }
+.hdr-icon-btn svg { width: 15px; height: 15px; }
 .theme-accent-dot {
-  position: absolute; bottom: 4px; right: 4px; width: 7px; height: 7px;
-  border-radius: 50%; background: var(--accent); border: 1.5px solid var(--surface-2);
+  position: absolute; bottom: 3px; right: 3px; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--accent);
 }
 
-/* Skin + Colorway Popover */
 .theme-wrap { position: relative; }
 .theme-popover {
-  position: absolute; right: 0; top: 42px; width: 256px; padding: 12px;
-  background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius);
-  box-shadow: 0 18px 44px rgba(0,0,0,.6); z-index: 60; display: none;
+  position: absolute; right: 0; top: 40px; width: 224px; padding: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-md); z-index: 60; display: none;
 }
 .theme-popover.open { display: block; }
-.theme-popover h4 { margin: 0 0 7px; font-size: 10px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
-.skin-switch {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 12px;
-}
-.skin-btn {
-  padding: 7px 6px; border-radius: var(--radius-sm); border: 1px solid var(--border);
-  background: var(--surface-2); font-size: 11px; font-weight: 800; font-family: var(--font-mono);
-  text-align: center; color: var(--text-muted);
-}
-.skin-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.theme-popover h4 { margin: 0 0 8px; font-size: 10.5px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); }
 .theme-grid { display: grid; gap: 6px; }
 .theme-opt {
   display: flex; align-items: center; justify-content: space-between;
   padding: 7px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border);
-  background: var(--surface-2); font-size: 12px; font-weight: 700;
+  background: var(--surface-2); font-size: 12.5px; font-weight: 600;
 }
-.theme-opt.active { border-color: var(--accent); background: var(--accent-soft); }
-.theme-dot { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.theme-opt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.theme-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 
-/* ===== NAVIGATION ===== */
+/* ===== NAVIGATION (MINIMAL NOTEBOOK TABS) ===== */
 .nav-bar {
-  max-width: 1180px; margin: 14px auto 0; padding: 0 16px;
-  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  max-width: 1120px; margin: 14px auto 0; padding: 0 16px;
+  display: flex; gap: 6px; border-bottom: 1px solid var(--border);
+  overflow-x: auto; scrollbar-width: none;
 }
 .nav-bar::-webkit-scrollbar { display: none; }
 .tab-btn {
-  position: relative; padding: 8px 16px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 800;
-  font-family: var(--font-mono); letter-spacing: .04em;
-  color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); white-space: nowrap;
-  transition: all .15s;
+  position: relative; padding: 9px 15px; font-size: 13px; font-weight: 600;
+  color: var(--text-muted); background: transparent; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; white-space: nowrap; transition: color .15s, border-color .15s;
 }
-.tab-btn:hover { color: var(--text); border-color: var(--accent); }
-.tab-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
 
 .backup-dot {
-  display: none; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--warn); position: absolute; top: 4px; right: 5px;
+  display: none; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); position: absolute; top: 8px; right: 5px;
 }
 .backup-dot.show { display: block; }
 
 /* ===== MAIN LAYOUT ===== */
-.main { max-width: 1180px; margin: 16px auto 64px; padding: 0 16px; }
+.main { max-width: 1120px; margin: 18px auto 64px; padding: 0 16px; }
 .panel { display: none; }
 .panel.active { display: block; }
 
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 16px; margin-bottom: 14px;
+  padding: 16px 18px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
 }
-.card-title { margin: 0; font-size: 15px; font-weight: 800; font-family: var(--font-mono); letter-spacing: .03em; display: flex; align-items: center; gap: 7px; text-transform: uppercase; }
-.card-sub { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
+.card-title {
+  margin: 0; font-family: var(--font-serif); font-size: 17px; font-weight: 700;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-kicker {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-muted); font-weight: 700;
+}
+.card-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); }
 
-.grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: start; }
-.grid-even { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.grid-2 { display: grid; grid-template-columns: 1.38fr 1fr; gap: 16px; align-items: start; }
+.grid-even { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 @media (max-width: 860px) { .grid-2, .grid-even { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 
 /* Buttons & Inputs */
-.pill-btn {
+.btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 8px 13px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 800; font-family: var(--font-mono);
+  padding: 7px 13px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600;
   background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-  transition: transform .1s, background .15s, border-color .15s; white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .1s; white-space: nowrap;
 }
-.pill-btn:hover { background: var(--surface-3); border-color: var(--accent); }
-.pill-btn:active { transform: scale(.97); }
-.pill-btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-.pill-btn.primary:hover { background: var(--accent-hover); }
-.pill-btn.sec { background: var(--secondary-soft); color: var(--secondary); border-color: var(--secondary); }
-.pill-btn.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
-.pill-btn.danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
-.pill-btn.sm { padding: 5px 10px; font-size: 11.5px; }
-.pill-btn.xs { padding: 3px 7px; font-size: 10.5px; }
-.pill-btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:hover { background: var(--surface-3); border-color: var(--text-muted); }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.sec { background: var(--secondary-soft); color: var(--secondary); border-color: color-mix(in srgb, var(--secondary) 45%, transparent); }
+.btn.warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+.btn.danger { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.btn.sm { padding: 5px 10px; font-size: 12px; }
+.btn.xs { padding: 3px 7px; font-size: 11px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
 
 .input, .select, .textarea {
   background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-  border-radius: var(--radius-sm); padding: 8px 11px; font-size: 13px; outline: none;
+  border-radius: var(--radius-sm); padding: 8px 11px; font-size: 13.5px; outline: none;
 }
-.input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--accent); background: var(--surface); }
+
 .chip-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .chip {
-  padding: 4px 10px; border-radius: var(--radius-sm); font-size: 11.5px; font-weight: 700; font-family: var(--font-mono);
+  padding: 4px 10px; border-radius: var(--radius-sm); font-size: 11.5px; font-weight: 600;
   background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
 }
 .chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+/* ===== HOBONICHI DAILY PAGE HEADER ===== */
+.techo-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+  padding-bottom: 14px; border-bottom: 1px solid var(--border);
+}
+.date-stamp { display: flex; align-items: baseline; gap: 12px; }
+.date-big {
+  font-family: var(--font-serif); font-size: 42px; font-weight: 700; line-height: 1;
+  color: var(--accent); letter-spacing: -.02em;
+}
+.date-meta { display: flex; flex-direction: column; gap: 2px; }
+.date-month { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.date-dow { font-family: var(--font-serif); font-size: 15px; color: var(--text-muted); font-style: italic; }
 
 .seg-toggle {
   display: inline-flex; padding: 2px; border-radius: var(--radius-sm);
   background: var(--surface-2); border: 1px solid var(--border); gap: 2px;
 }
-.seg-btn { padding: 4px 10px; border-radius: var(--radius-sm); font-size: 11.5px; font-weight: 800; font-family: var(--font-mono); color: var(--text-muted); }
-.seg-btn.active { background: var(--accent); color: var(--accent-text); }
-.seg-btn.yday.active { background: var(--warn); color: #1A1000; }
+.seg-btn { padding: 4px 10px; border-radius: 3px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+.seg-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+.seg-btn.yday.active { color: var(--warn); }
 
-/* ===== MISSION HEADER BANNER ===== */
-.mission-hud { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
-.hud-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.hud-kicker { font-size: 10.5px; font-family: var(--font-mono); letter-spacing: .1em; color: var(--accent); font-weight: 800; }
-.hud-title { font-size: 19px; font-weight: 900; margin: 2px 0 0; font-family: var(--font-mono); }
+.intention-row {
+  display: flex; align-items: center; gap: 10px; margin-top: 12px;
+  padding-bottom: 8px; border-bottom: 1px dashed var(--border);
+}
+.intention-row label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.intention-input {
+  flex: 1; border: none; background: transparent; font-family: var(--font-serif);
+  font-size: 15px; font-style: italic; color: var(--text); outline: none; padding: 2px 0;
+}
+.intention-input::placeholder { color: var(--text-muted); opacity: .7; }
 
 .bar-wrap { margin-top: 12px; }
-.bar-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; font-family: var(--font-mono); color: var(--text-muted); margin-bottom: 5px; }
-.bar-track { height: 10px; border-radius: 2px; background: var(--surface-3); overflow: hidden; border: 1px solid var(--border); }
-.bar-fill { height: 100%; background: var(--accent); transition: width .3s ease; }
-.bar-fill.cals { background: var(--secondary); }
+.bar-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-family: var(--font-mono); color: var(--text-muted); margin-bottom: 5px; }
+.bar-track { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s ease; }
+.bar-fill.sec { background: var(--secondary); }
 
-.hud-badges { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
-.stat-badge {
-  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: var(--radius-sm);
-  font-size: 11px; font-weight: 800; font-family: var(--font-mono); background: var(--surface-2); border: 1px solid var(--border);
+/* ===== DAILY TOP 3 PRIORITIES (PLANNER CHECKLIST) ===== */
+.todo-list { display: grid; gap: 6px; margin-top: 10px; }
+.todo-row {
+  display: flex; align-items: center; gap: 9px; padding: 6px 0;
+  border-bottom: 1px dotted var(--border);
 }
-.stat-badge.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
-.stat-badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+.todo-check {
+  width: 19px; height: 19px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--text-muted); display: grid; place-items: center;
+  font-size: 11px; color: transparent; transition: all .15s;
+}
+.todo-row.done .todo-check { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.todo-row.done .todo-text { text-decoration: line-through; color: var(--text-muted); }
+.todo-text { flex: 1; font-size: 13.5px; }
 
-/* ===== QUICK MACRO COUNTER ===== */
+/* ===== RECURRING HABITS + INLINE TIMERS ===== */
+.task-list { display: grid; gap: 8px; }
+.task-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  transition: border-color .15s, background .15s;
+}
+.task-card.done {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+}
+.task-card.paused { opacity: .58; border-style: dashed; }
+.task-row { display: flex; align-items: center; gap: 10px; }
+.stamp-check {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--border); background: var(--surface-2);
+  display: grid; place-items: center; color: transparent; font-size: 13px; font-weight: 800;
+  transition: all .15s;
+}
+.task-card.done .stamp-check {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-text);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent);
+}
+.task-meta { flex: 1; min-width: 0; }
+.task-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.task-card.done .task-title span:first-child { text-decoration: line-through; opacity: .72; }
+.task-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+.tag-pill {
+  padding: 1px 6px; border-radius: 3px; font-size: 10px; font-weight: 700; font-family: var(--font-mono);
+  background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border);
+}
+.tag-pill.core { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+
+.stepper { display: inline-flex; align-items: center; gap: 5px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 5px; }
+.stepper button { width: 22px; height: 22px; border-radius: 3px; background: var(--surface); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.stepper span { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; min-width: 36px; text-align: center; }
+
+.inline-timer {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 7px 10px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);
+}
+.inline-timer.running { border-color: var(--accent); }
+.timer-clock { font-family: var(--font-mono); font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+.timer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
+.inline-timer.running .timer-dot { background: var(--accent); animation: pulseDot 1s infinite; }
+@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+.timer-btns { display: flex; gap: 4px; align-items: center; }
+
+/* Ruled Paper Textarea for Daily Memo */
+.ruled-memo {
+  width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(transparent, transparent 27px, var(--grid-line) 27px, var(--grid-line) 28px);
+  line-height: 28px; padding: 4px 10px; font-size: 13.5px; resize: vertical; outline: none;
+}
+.ruled-memo:focus { border-color: var(--accent); }
+
+/* ===== QUICK MACRO METER ===== */
 .macro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 @media (max-width: 560px) { .macro-grid { grid-template-columns: 1fr; } }
 .macro-box {
   background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 10px; display: flex; flex-direction: column; gap: 7px;
 }
-.macro-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; font-weight: 800; font-family: var(--font-mono); }
+.macro-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; font-weight: 700; font-family: var(--font-mono); }
 .macro-btns { display: flex; gap: 4px; flex-wrap: wrap; }
 
-/* ===== PROTOCOL CARDS + INLINE TIMERS ===== */
-.task-list { display: grid; gap: 9px; }
-.task-card {
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
-  padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
-  transition: border-color .15s, background .15s;
-}
-.task-card.done {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
-}
-.task-card.paused { opacity: .58; border-style: dashed; }
-.task-row { display: flex; align-items: center; gap: 10px; }
-.check-btn {
-  width: 28px; height: 28px; border-radius: var(--radius-sm); flex-shrink: 0;
-  border: 2px solid var(--border); background: var(--surface);
-  display: grid; place-items: center; color: transparent; font-weight: 900; transition: all .15s;
-}
-.task-card.done .check-btn { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-.task-meta { flex: 1; min-width: 0; }
-.task-title { font-weight: 800; font-size: 13.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.task-card.done .task-title span:first-child { text-decoration: line-through; opacity: .7; }
-.task-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 3px; font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); }
-.tag-pill {
-  padding: 1px 6px; border-radius: 2px; font-size: 10px; font-weight: 800; font-family: var(--font-mono);
-  background: var(--surface-3); color: var(--text-muted); border: 1px solid var(--border);
-}
-.tag-pill.core { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-.tag-pill.cat  { background: var(--secondary-soft); color: var(--secondary); border-color: var(--secondary); }
-
-.stepper { display: inline-flex; align-items: center; gap: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 5px; }
-.stepper button { width: 22px; height: 22px; border-radius: 2px; background: var(--surface-2); font-weight: 900; font-size: 13px; display: grid; place-items: center; }
-.stepper span { font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; min-width: 38px; text-align: center; }
-
-.inline-timer {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  padding: 7px 10px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border);
-}
-.inline-timer.running { border-color: var(--accent); }
-.timer-clock { font-family: var(--font-mono); font-size: 15px; font-weight: 900; letter-spacing: .04em; display: flex; align-items: center; gap: 7px; }
-.timer-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
-.inline-timer.running .timer-dot { background: var(--accent); animation: pulseDot 1s infinite; }
-@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
-.timer-btns { display: flex; gap: 5px; align-items: center; }
-
-.dow-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 5px; }
-.dow-btn {
-  padding: 6px 2px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 800; font-family: var(--font-mono);
-  text-align: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
-}
-.dow-btn.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-
-/* ===== IRON PLAN (8-WEEK WEIGHTLIFTING) ===== */
+/* ===== 8-WEEK TRAINING LOG ===== */
 .max-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
 @media (max-width: 780px) { .max-grid { grid-template-columns: repeat(2, 1fr); } }
 .max-box {
@@ -524,41 +382,41 @@ button { cursor: pointer; border: none; background: none; }
 }
 .max-lift-select {
   width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text);
-  border-radius: var(--radius-sm); padding: 5px 7px; font-size: 11px; font-weight: 800; font-family: var(--font-mono);
+  border-radius: 4px; padding: 5px 7px; font-size: 11.5px; font-weight: 700;
 }
 .max-input-row { display: flex; align-items: center; gap: 5px; }
-.max-input-row input { width: 100%; font-family: var(--font-mono); font-weight: 900; font-size: 15px; padding: 6px 8px; }
-.max-proj { font-size: 10.5px; font-family: var(--font-mono); color: var(--accent); font-weight: 700; }
+.max-input-row input { width: 100%; font-family: var(--font-mono); font-weight: 800; font-size: 15px; padding: 6px 8px; }
+.max-proj { font-size: 11px; font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
 
 .week-tabs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 12px 0; }
 @media (max-width: 640px) { .week-tabs { grid-template-columns: repeat(4, 1fr); } }
 .wk-btn {
-  padding: 8px 4px; border-radius: var(--radius-sm); text-align: center; font-size: 11.5px; font-weight: 800; font-family: var(--font-mono);
+  padding: 7px 4px; border-radius: var(--radius-sm); text-align: center; font-size: 12px; font-weight: 700; font-family: var(--font-mono);
   background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
 }
 .wk-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-.wk-btn.complete { border-color: var(--ok); color: var(--ok); }
+.wk-btn.complete { border-color: var(--secondary); color: var(--secondary); }
 .wk-btn.active.complete { color: var(--accent-text); }
 
 .lift-day-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 @media (max-width: 760px) { .lift-day-grid { grid-template-columns: 1fr; } }
 .lift-day-card {
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
-  padding: 13px; display: flex; flex-direction: column; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm);
 }
-.lift-day-card.done { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface-2)); }
+.lift-day-card.done { border-color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 35%, var(--surface)); }
 .set-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .set-chip {
-  padding: 7px 10px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 11.5px; font-weight: 800;
-  background: var(--surface); border: 1px solid var(--border); color: var(--text); transition: all .14s;
+  padding: 6px 10px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); transition: all .14s;
 }
 .set-chip.checked { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-.acc-list { font-size: 11.5px; color: var(--text-muted); padding-top: 8px; border-top: 1px dashed var(--border); display: grid; gap: 3px; }
+.acc-list { font-size: 12px; color: var(--text-muted); padding-top: 8px; border-top: 1px dashed var(--border); display: grid; gap: 3px; }
 
 .rest-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  padding: 11px 14px; border-radius: var(--radius-sm);
-  background: var(--surface); border: 1px solid var(--accent); margin-bottom: 12px;
+  padding: 10px 14px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border); margin-bottom: 14px; box-shadow: var(--shadow-sm);
 }
 
 /* Plate Calculator Visual */
@@ -567,33 +425,33 @@ button { cursor: pointer; border: none; background: none; }
   min-height: 92px; padding: 14px 10px; border-radius: var(--radius-sm);
   background: var(--surface-2); border: 1px solid var(--border); overflow-x: auto;
 }
-.bar-shaft { height: 10px; width: 64px; background: #94A3B8; border-radius: 2px; flex-shrink: 0; }
-.bar-collar { height: 22px; width: 8px; background: #64748B; border-radius: 2px; flex-shrink: 0; }
-.bar-sleeve { height: 12px; width: 16px; background: #94A3B8; border-radius: 2px; flex-shrink: 0; }
+.bar-shaft { height: 10px; width: 64px; background: #8B867E; border-radius: 2px; flex-shrink: 0; }
+.bar-collar { height: 22px; width: 8px; background: #5C5852; border-radius: 2px; flex-shrink: 0; }
+.bar-sleeve { height: 12px; width: 16px; background: #8B867E; border-radius: 2px; flex-shrink: 0; }
 .plate-el {
-  border-radius: 2px; display: grid; place-items: center; font-family: var(--font-mono);
-  font-size: 9.5px; font-weight: 900; color: #fff; flex-shrink: 0; border: 1px solid rgba(0,0,0,.3);
+  border-radius: 3px; display: grid; place-items: center; font-family: var(--font-mono);
+  font-size: 9.5px; font-weight: 800; color: #fff; flex-shrink: 0; border: 1px solid rgba(0,0,0,.22);
 }
 
-/* ===== TELEMETRY & LOGS ===== */
+/* ===== OVERVIEW (KPIs, STAMP GRID, PHOTOS) ===== */
 .kpi-card {
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
-  padding: 12px; display: flex; flex-direction: column; gap: 4px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; box-shadow: var(--shadow-sm);
 }
 .kpi-lbl { font-size: 10.5px; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
-.kpi-val { font-size: 22px; font-weight: 900; font-family: var(--font-mono); color: var(--accent); }
+.kpi-val { font-size: 24px; font-weight: 700; font-family: var(--font-serif); color: var(--accent); line-height: 1.15; }
 .kpi-sub { font-size: 11px; color: var(--text-muted); }
 
 .day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; margin-top: 10px; }
 .day-cell {
-  aspect-ratio: 1; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+  aspect-ratio: 1; border-radius: 50%; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
   display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
   cursor: pointer; transition: transform .1s;
 }
 .day-cell:hover { transform: scale(1.08); border-color: var(--accent); }
 .day-cell.won { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 .day-cell.grace { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
-.day-cell.today { outline: 2px solid var(--secondary); outline-offset: 1px; color: var(--text); }
+.day-cell.today { outline: 2px solid var(--text); outline-offset: 1px; color: var(--text); }
 
 .photo-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 .photo-slot {
@@ -602,7 +460,7 @@ button { cursor: pointer; border: none; background: none; }
 }
 .photo-slot img { width: 100%; height: 100%; object-fit: cover; transition: filter .2s; }
 .photo-slot img.blurred { filter: blur(18px); }
-.photo-lbl { position: absolute; bottom: 6px; left: 6px; background: rgba(0,0,0,.78); color: #fff; font-size: 10px; font-family: var(--font-mono); font-weight: 700; padding: 2px 7px; border-radius: 2px; }
+.photo-lbl { position: absolute; bottom: 6px; left: 6px; background: rgba(31,30,28,.8); color: #FAF8F3; font-size: 10px; font-family: var(--font-mono); font-weight: 700; padding: 2px 7px; border-radius: 3px; }
 
 .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
 .vault-item {
@@ -610,26 +468,33 @@ button { cursor: pointer; border: none; background: none; }
   padding: 11px; display: flex; flex-direction: column; gap: 7px;
 }
 
+.dow-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 5px; }
+.dow-btn {
+  padding: 6px 2px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 700; font-family: var(--font-mono);
+  text-align: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+}
+.dow-btn.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
 /* ===== MODALS & TOAST ===== */
 .modal-backdrop {
-  position: fixed; inset: 0; z-index: 90; background: rgba(4, 6, 10, .74);
-  backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 16px;
+  position: fixed; inset: 0; z-index: 90; background: rgba(24, 22, 19, .55);
+  backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px;
 }
 .modal-backdrop.open { display: flex; }
 .modal {
-  background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius);
-  width: 100%; max-width: 540px; max-height: 88vh; display: flex; flex-direction: column;
-  box-shadow: 0 22px 60px rgba(0,0,0,.7); overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  width: 100%; max-width: 520px; max-height: 88vh; display: flex; flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0,0,0,.28); overflow: hidden;
 }
-.modal-head { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-.modal-head h2 { margin: 0; font-size: 16px; font-weight: 900; font-family: var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
-.modal-body { padding: 15px 16px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
-.modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+.modal-head { padding: 13px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.modal-head h2 { margin: 0; font-family: var(--font-serif); font-size: 18px; font-weight: 700; }
+.modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
+.modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
 
 .toast {
   position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
-  background: var(--accent); color: var(--accent-text); padding: 9px 16px; border-radius: var(--radius-sm);
-  font-size: 12.5px; font-weight: 800; font-family: var(--font-mono); box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow-md);
   opacity: 0; pointer-events: none; transition: all .2s; z-index: 180;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -638,16 +503,16 @@ button { cursor: pointer; border: none; background: none; }
 .mobile-bottom-nav {
   display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
   background: color-mix(in srgb, var(--surface) 96%, transparent);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .mob-nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 560px; margin: 0 auto; padding: 6px; }
 .mob-tab-btn {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  padding: 6px 2px; border-radius: var(--radius-sm); color: var(--text-muted); font-size: 10px; font-weight: 800; font-family: var(--font-mono);
+  padding: 6px 2px; border-radius: var(--radius-sm); color: var(--text-muted); font-size: 10.5px; font-weight: 600;
 }
 .mob-tab-btn svg { width: 19px; height: 19px; }
-.mob-tab-btn.active { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+.mob-tab-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 
 @media (max-width: 767px) {
   .nav-bar { display: none; }
@@ -663,40 +528,33 @@ button { cursor: pointer; border: none; background: none; }
 <header class="app-header">
   <div class="header-inner">
     <div class="brand">
-      <div class="brand-emblem" id="brand-emblem" aria-hidden="true"></div>
+      <div class="hanko-seal" aria-hidden="true">日</div>
       <div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <h1>PROTOCOL-75</h1>
-          <span id="offline-badge" class="offline-badge">OFFLINE</span>
+          <h1>Hibi Techo</h1>
+          <span id="offline-badge" class="offline-badge">Offline</span>
         </div>
-        <span class="brand-sub" id="brand-sub">Neon Terminal // Discipline &amp; Iron</span>
+        <span class="brand-sub">Daily Planner · Habits · 8-Week Training</span>
       </div>
     </div>
 
     <div class="header-actions">
-      <div class="hud-pill accent" id="hdr-day">DAY 01/75</div>
-      <div class="hud-pill" id="hdr-streak">0d STREAK</div>
+      <div class="meta-pill accent" id="hdr-day">Day 1 / 75</div>
+      <div class="meta-pill" id="hdr-streak">0d Streak</div>
       <div class="hdr-icon-group">
-        <button class="hdr-icon-btn" id="btn-sound" title="Toggle Audio Signals" aria-label="Toggle Audio Signals"></button>
+        <button class="hdr-icon-btn" id="btn-sound" title="Toggle Chime" aria-label="Toggle Chime"></button>
         <div class="theme-wrap">
-          <button class="hdr-icon-btn" id="btn-theme-menu" title="Skin & Colorway" aria-label="Skin & Colorway">
+          <button class="hdr-icon-btn" id="btn-theme-menu" title="Ink Colorway" aria-label="Ink Colorway">
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
             <span class="theme-accent-dot"></span>
           </button>
           <div class="theme-popover" id="theme-popover">
-            <h4>Interface Style</h4>
-            <div class="skin-switch">
-              <button class="skin-btn active" data-skin-pick="orbital">ORBITAL</button>
-              <button class="skin-btn" data-skin-pick="biolab">BIO-LAB</button>
-              <button class="skin-btn" data-skin-pick="cyber">CYBERPUNK</button>
-              <button class="skin-btn" data-skin-pick="retro">CASSETTE</button>
-            </div>
-            <h4>Display Colorway</h4>
+            <h4>Stationery Ink</h4>
             <div class="theme-grid" id="theme-options"></div>
           </div>
         </div>
-        <button class="hdr-icon-btn" id="btn-mode-toggle" title="Dark / Light Mode" aria-label="Dark / Light Mode"></button>
-        <button class="hdr-icon-btn" id="btn-open-welcome" title="System Guide" aria-label="System Guide">
+        <button class="hdr-icon-btn" id="btn-mode-toggle" title="Paper / Evening Mode" aria-label="Paper / Evening Mode"></button>
+        <button class="hdr-icon-btn" id="btn-open-welcome" title="Techo Guide" aria-label="Techo Guide">
           <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9.75 9.25a2.25 2.25 0 114.08 1.3c-.44.63-1.08.96-1.45 1.45-.25.33-.38.7-.38 1.25M12 16.5h.01"/></svg>
         </button>
       </div>
@@ -704,139 +562,169 @@ button { cursor: pointer; border: none; background: none; }
   </div>
 </header>
 
-<nav class="nav-bar" aria-label="Main sections">
-  <button class="tab-btn active" data-tab="protocols">01.PROTOCOLS</button>
-  <button class="tab-btn" data-tab="iron">02.IRON-8W</button>
-  <button class="tab-btn" data-tab="telemetry">03.TELEMETRY</button>
-  <button class="tab-btn" data-tab="system">
-    04.SYSTEM
+<nav class="nav-bar" aria-label="Planner sections">
+  <button class="tab-btn active" data-tab="daily">Daily Page</button>
+  <button class="tab-btn" data-tab="training">8-Week Training</button>
+  <button class="tab-btn" data-tab="overview">75-Day Overview</button>
+  <button class="tab-btn" data-tab="index">
+    Index &amp; Backup
     <span class="backup-dot" id="backup-dot-desk" title="Backup recommended"></span>
   </button>
 </nav>
 
 <main class="main">
 
-  <!-- ===== TAB 1: DAILY PROTOCOLS ===== -->
-  <section id="tab-protocols" class="panel active">
-    <div class="card mission-hud">
-      <div class="hud-top">
-        <div>
-          <div class="hud-kicker" id="hud-kicker">NEON TERMINAL // ONLINE</div>
-          <div class="hud-title" id="hud-title">DAY 01 / 75 // FLEX MODE</div>
+  <!-- ===== TAB 1: HOBONICHI DAILY PAGE ===== -->
+  <section id="tab-daily" class="panel active">
+    <!-- Daily Page Masthead -->
+    <div class="card">
+      <div class="techo-header">
+        <div class="date-stamp">
+          <div class="date-big" id="date-day-num">31</div>
+          <div class="date-meta">
+            <span class="date-month" id="date-month-yr">DEC 2026</span>
+            <span class="date-dow" id="date-weekday">Thursday</span>
+          </div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="pill-btn sm" id="btn-open-presets">PRESETS</button>
-          <button class="pill-btn sm" id="btn-open-restdays">REST DAYS</button>
-          <button class="pill-btn sm primary" id="btn-add-task">+ NEW TASK</button>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+          <div class="seg-toggle" role="group" aria-label="Day switcher">
+            <button class="seg-btn active" id="btn-day-today">Today</button>
+            <button class="seg-btn yday" id="btn-day-yday">Yesterday</button>
+          </div>
+          <button class="btn sm" id="btn-open-presets">Presets</button>
+          <button class="btn sm" id="btn-open-restdays">Rest Days</button>
+          <button class="btn sm primary" id="btn-add-task">+ Habit</button>
         </div>
       </div>
 
+      <!-- Daily Intention Line -->
+      <div class="intention-row">
+        <label for="daily-intention">Focus:</label>
+        <input type="text" id="daily-intention" class="intention-input" placeholder="Write one clear intention for today...">
+      </div>
+
+      <!-- Daily Progress Bar + Rule Selector -->
       <div class="bar-wrap">
         <div class="bar-meta">
-          <span id="hud-adherence">ADHERENCE: 0%</span>
-          <span id="hud-completed-count">0 / 0 COMPLETED</span>
+          <span id="hud-adherence">0% Completed Today</span>
+          <span id="hud-completed-count">0 / 0 habits</span>
         </div>
         <div class="bar-track"><div class="bar-fill" id="hud-prog-fill" style="width:0%"></div></div>
       </div>
 
-      <div class="hud-badges">
-        <span class="stat-badge ok" id="badge-consistency">CONSISTENCY: 0%</span>
-        <span class="stat-badge" id="badge-grace">GRACE DAYS: 3</span>
-        <span class="stat-badge warn" id="badge-restday" style="display:none;">[REST DAY ACTIVE]</span>
-        <select id="rule-mode-select" class="select" style="padding:3px 9px;font-size:11px;font-family:var(--font-mono);font-weight:800;">
-          <option value="flex">MODE: FLEX (GRACE DAYS)</option>
-          <option value="80">MODE: 80% THRESHOLD</option>
-          <option value="strict">MODE: STRICT 100% CORE</option>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+        <span class="tag-pill core" id="badge-consistency">Consistency: 0%</span>
+        <span class="tag-pill" id="badge-grace">Grace Days: 3</span>
+        <span class="tag-pill" id="badge-restday" style="display:none;color:var(--warn);border-color:var(--warn);">Rest Day Active</span>
+        <select id="rule-mode-select" class="select" style="padding:3px 9px;font-size:11.5px;font-weight:600;margin-left:auto;">
+          <option value="flex">Flex Mode (Grace Days)</option>
+          <option value="80">80% Rule (Pass at 80%)</option>
+          <option value="strict">Strict 75 (100% Core)</option>
         </select>
       </div>
     </div>
 
     <div class="grid-2">
+      <!-- Left Column: Daily To-Do Priorities + Recurring Habits -->
       <div>
-        <!-- Quick Macro & Protein Counter -->
-        <div class="card" style="padding:13px 14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <!-- Today's Priorities / Daily Planner Tasks -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div>
-              <strong style="font-size:13px;font-family:var(--font-mono);letter-spacing:.03em;">BIO-FUEL // PROTEIN &amp; KCAL</strong>
-              <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);margin-left:6px;" id="macro-date-lbl">[TODAY]</span>
+              <div class="card-kicker">DAILY PLANNER</div>
+              <h2 class="card-title">Today's Priorities</h2>
             </div>
-            <div style="display:flex;gap:5px;">
-              <button class="pill-btn xs" id="btn-macro-targets">TARGETS</button>
-              <button class="pill-btn xs" id="btn-macro-reset">ZERO</button>
-            </div>
+            <span style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);" id="todo-count-lbl">0 / 0</span>
           </div>
-          <div class="macro-grid">
-            <div class="macro-box">
-              <div class="macro-head">
-                <span style="color:var(--accent);">PROTEIN</span>
-                <span id="macro-pro-val">0 / 180g</span>
-              </div>
-              <div class="bar-track" style="height:8px;"><div class="bar-fill" id="macro-pro-bar" style="width:0%"></div></div>
-              <div class="macro-btns">
-                <button class="pill-btn xs primary" data-pro="10">+10g</button>
-                <button class="pill-btn xs primary" data-pro="25">+25g</button>
-                <button class="pill-btn xs primary" data-pro="40">+40g</button>
-                <button class="pill-btn xs" data-pro="-10">&minus;10g</button>
-              </div>
-            </div>
-            <div class="macro-box">
-              <div class="macro-head">
-                <span style="color:var(--secondary);">CALORIES</span>
-                <span id="macro-cal-val">0 / 2000 kcal</span>
-              </div>
-              <div class="bar-track" style="height:8px;"><div class="bar-fill cals" id="macro-cal-bar" style="width:0%"></div></div>
-              <div class="macro-btns">
-                <button class="pill-btn xs sec" data-cal="100">+100</button>
-                <button class="pill-btn xs sec" data-cal="250">+250</button>
-                <button class="pill-btn xs sec" data-cal="500">+500</button>
-                <button class="pill-btn xs" data-cal="-100">&minus;100</button>
-              </div>
-            </div>
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <input type="text" id="new-todo-input" class="input" style="flex:1;padding:7px 10px;" placeholder="Add a one-off task for today (e.g. Meal prep chicken, Call dentist)...">
+            <button class="btn sm primary" id="btn-add-todo">Add</button>
           </div>
+          <div class="todo-list" id="daily-todos"></div>
         </div>
 
-        <!-- Daily Protocols List with Today / Yesterday Toggle -->
+        <!-- Daily Habit Checklist with Timers -->
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <h2 class="card-title">DAILY PROTOCOLS</h2>
-              <div class="seg-toggle" role="group" aria-label="Check-in Day">
-                <button class="seg-btn active" id="btn-day-today">TODAY</button>
-                <button class="seg-btn yday" id="btn-day-yday">YESTERDAY</button>
-              </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div class="card-kicker">RECURRING ROUTINE</div>
+              <h2 class="card-title">Daily Habits</h2>
             </div>
             <div class="chip-row">
-              <button class="chip active" data-stack-filter="all">ALL</button>
-              <button class="chip" data-stack-filter="Morning">AM</button>
-              <button class="chip" data-stack-filter="Midday">MID</button>
-              <button class="chip" data-stack-filter="Evening">PM</button>
+              <button class="chip active" data-stack-filter="all">All</button>
+              <button class="chip" data-stack-filter="Morning">Morning</button>
+              <button class="chip" data-stack-filter="Midday">Midday</button>
+              <button class="chip" data-stack-filter="Evening">Evening</button>
             </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:11px;font-family:var(--font-mono);color:var(--text-muted);flex-wrap:wrap;gap:6px;">
-            <span id="checkin-date-banner">SCHEDULED FOR TODAY</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:11.5px;color:var(--text-muted);flex-wrap:wrap;gap:6px;">
+            <span id="checkin-date-banner">Scheduled for today</span>
             <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-              <input type="checkbox" id="show-offday-toggle"> SHOW OFF-DAY / PAUSED
+              <input type="checkbox" id="show-offday-toggle"> Show off-day / paused
             </label>
           </div>
           <div class="task-list" id="today-tasks"></div>
         </div>
       </div>
 
+      <!-- Right Column: Macros, Quick Timer, Daily Stamp & Ruled Memo -->
       <div>
-        <!-- Quick Session Timer -->
-        <div class="card" style="padding:13px 14px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <!-- Quick Protein & Calorie Counter -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div>
-              <strong style="font-size:13px;font-family:var(--font-mono);">CHRONO // SESSION TIMER</strong>
-              <div style="font-size:11px;color:var(--text-muted);">Standalone focus or workout countdown</div>
+              <div class="card-kicker">NUTRITION LOG <span id="macro-date-lbl">(Today)</span></div>
+              <h2 class="card-title">Protein &amp; Calories</h2>
             </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span id="qtimer-clock" style="font-family:var(--font-mono);font-size:17px;font-weight:900;min-width:58px;text-align:center;color:var(--accent);">25:00</span>
-              <button class="pill-btn sm primary" id="btn-qtimer-toggle">START</button>
-              <button class="pill-btn sm" id="btn-qtimer-reset">RST</button>
+            <div style="display:flex;gap:5px;">
+              <button class="btn xs" id="btn-macro-targets">Targets</button>
+              <button class="btn xs" id="btn-macro-reset">Reset</button>
             </div>
           </div>
-          <div class="chip-row" style="margin-top:9px;">
+          <div class="macro-grid">
+            <div class="macro-box">
+              <div class="macro-head">
+                <span style="color:var(--accent);">Protein</span>
+                <span id="macro-pro-val">0 / 180g</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="macro-pro-bar" style="width:0%"></div></div>
+              <div class="macro-btns">
+                <button class="btn xs primary" data-pro="10">+10g</button>
+                <button class="btn xs primary" data-pro="25">+25g</button>
+                <button class="btn xs primary" data-pro="40">+40g</button>
+                <button class="btn xs" data-pro="-10">&minus;10</button>
+              </div>
+            </div>
+            <div class="macro-box">
+              <div class="macro-head">
+                <span style="color:var(--secondary);">Calories</span>
+                <span id="macro-cal-val">0 / 2000</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill sec" id="macro-cal-bar" style="width:0%"></div></div>
+              <div class="macro-btns">
+                <button class="btn xs sec" data-cal="100">+100</button>
+                <button class="btn xs sec" data-cal="250">+250</button>
+                <button class="btn xs sec" data-cal="500">+500</button>
+                <button class="btn xs" data-cal="-100">&minus;100</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Focus / Session Timer -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div class="card-kicker">DESK TIMER</div>
+              <h2 class="card-title">Focus &amp; Workout</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span id="qtimer-clock" style="font-family:var(--font-mono);font-size:18px;font-weight:800;min-width:58px;text-align:center;color:var(--accent);">25:00</span>
+              <button class="btn sm primary" id="btn-qtimer-toggle">Start</button>
+              <button class="btn sm" id="btn-qtimer-reset">Reset</button>
+            </div>
+          </div>
+          <div class="chip-row" style="margin-top:10px;">
             <button class="chip" data-qmin="10">10m</button>
             <button class="chip" data-qmin="20">20m</button>
             <button class="chip active" data-qmin="25">25m</button>
@@ -845,69 +733,71 @@ button { cursor: pointer; border: none; background: none; }
           </div>
         </div>
 
-        <!-- Daily Commit / Lock-In -->
+        <!-- Daily Stamp / Close Out Day -->
         <div class="card">
-          <h2 class="card-title">DAILY LOG COMMIT</h2>
-          <p class="card-sub" id="day-verdict-sub">Verify your scheduled protocols to mark this cycle complete, or apply a Grace Day.</p>
+          <div class="card-kicker">END OF DAY</div>
+          <h2 class="card-title">Stamp Today Complete</h2>
+          <p class="card-sub">Lock in today on your 75-day grid or use a Grace Day.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button class="pill-btn primary" id="btn-complete-day" style="flex:1;">COMMIT DAY 01</button>
-            <button class="pill-btn warn" id="btn-use-grace">GRACE DAY</button>
+            <button class="btn primary" id="btn-complete-day" style="flex:1;">Stamp Day 1 Complete</button>
+            <button class="btn warn" id="btn-use-grace">Grace Day</button>
           </div>
         </div>
 
-        <!-- Quick Daily Debrief -->
+        <!-- Ruled Notebook Memo -->
         <div class="card">
-          <h2 class="card-title">FIELD NOTE // DEBRIEF</h2>
+          <div class="card-kicker">DAILY MEMO</div>
+          <h2 class="card-title">Notes &amp; Reflection</h2>
           <div class="chip-row" style="margin:9px 0;" id="mood-chips">
-            <button class="chip active" data-mood="OPTIMAL">OPTIMAL</button>
-            <button class="chip" data-mood="STEADY">STEADY</button>
-            <button class="chip" data-mood="FATIGUED">FATIGUED</button>
-            <button class="chip" data-mood="RECOVERY">RECOVERY</button>
+            <button class="chip active" data-mood="Focused">Focused</button>
+            <button class="chip" data-mood="Calm">Calm</button>
+            <button class="chip" data-mood="Tired">Tired</button>
+            <button class="chip" data-mood="Grateful">Grateful</button>
           </div>
-          <textarea id="journal-text" class="textarea" rows="3" style="width:100%;" placeholder="Log execution notes, sleep quality, or adjustments for tomorrow..."></textarea>
-          <button class="pill-btn primary sm" id="btn-save-journal" style="margin-top:9px;">SAVE ENTRY</button>
+          <textarea id="journal-text" class="ruled-memo" rows="4" placeholder="Write a few lines about today..."></textarea>
+          <button class="btn sm primary" id="btn-save-journal" style="margin-top:9px;">Save to Archive</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== TAB 2: 8-WEEK IRON PLAN ===== -->
-  <section id="tab-iron" class="panel">
+  <!-- ===== TAB 2: 8-WEEK WEIGHTLIFTING LOG ===== -->
+  <section id="tab-training" class="panel">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <div>
-          <h2 class="card-title">IRON-8W // PROGRESSIVE LOAD MATRIX</h2>
-          <p class="card-sub">Swap any main lift, enter current 1RM maxes, and tap <strong>PLATES</strong> for exact per-side loading.</p>
+          <div class="card-kicker">PROGRESSIVE OVERLOAD</div>
+          <h2 class="card-title">8-Week Strength Plan</h2>
+          <p class="card-sub">Swap any of the 4 main lifts, enter your current 1RM maxes, and tap <strong>Plates</strong> for bar loading.</p>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <select id="iron-unit" class="select" style="padding:6px 10px;font-size:11.5px;font-family:var(--font-mono);font-weight:800;">
-            <option value="lbs">UNIT: LBS (5)</option>
-            <option value="kg">UNIT: KG (2.5)</option>
+          <select id="iron-unit" class="select" style="padding:6px 10px;font-size:12px;font-weight:700;">
+            <option value="lbs">lbs (round 5)</option>
+            <option value="kg">kg (round 2.5)</option>
           </select>
-          <button class="pill-btn sm sec" id="btn-open-plate-calc">PLATE CALC</button>
-          <button class="pill-btn sm" id="btn-toggle-1rm-calc">1RM EST</button>
+          <button class="btn sm sec" id="btn-open-plate-calc">Plate Calc</button>
+          <button class="btn sm" id="btn-toggle-1rm-calc">1RM Estimator</button>
         </div>
       </div>
 
       <!-- 1RM Estimator Drawer -->
       <div id="calc-1rm-box" style="display:none;margin-top:12px;padding:12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);">
-        <strong style="font-size:11.5px;font-family:var(--font-mono);">EPLEY 1RM ESTIMATOR:</strong>
+        <strong style="font-size:12px;">Estimate 1RM (Epley Formula):</strong>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;">
-          <select id="calc-lift" class="select" style="padding:7px 10px;font-size:12px;"></select>
-          <input type="number" id="calc-wt" class="input" placeholder="Weight (e.g. 185)" style="width:130px;padding:7px 10px;">
-          <input type="number" id="calc-reps" class="input" placeholder="Reps (e.g. 5)" min="1" max="15" style="width:105px;padding:7px 10px;">
-          <button class="pill-btn sm primary" id="btn-apply-1rm">APPLY 1RM</button>
-          <span id="calc-result" style="font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--accent);"></span>
+          <select id="calc-lift" class="select" style="padding:6px 10px;font-size:12.5px;"></select>
+          <input type="number" id="calc-wt" class="input" placeholder="Weight (e.g. 185)" style="width:130px;padding:6px 10px;">
+          <input type="number" id="calc-reps" class="input" placeholder="Reps (e.g. 5)" min="1" max="15" style="width:105px;padding:6px 10px;">
+          <button class="btn sm primary" id="btn-apply-1rm">Calculate &amp; Apply</button>
+          <span id="calc-result" style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent);"></span>
         </div>
       </div>
 
-      <!-- 4 Swappable Core Lift Max Inputs -->
       <div class="max-grid" id="iron-max-grid"></div>
 
       <div class="bar-wrap">
         <div class="bar-meta">
-          <span id="iron-prog-text">0 / 32 SESSIONS</span>
-          <span id="iron-phase-label" style="color:var(--accent);">WEEK 1: HYPERTROPHY BASE (70%)</span>
+          <span id="iron-prog-text">0 / 32 sessions completed</span>
+          <span id="iron-phase-label" style="color:var(--accent);">Week 1: Hypertrophy Base (70%)</span>
         </div>
         <div class="bar-track"><div class="bar-fill" id="iron-prog-bar" style="width:0%"></div></div>
       </div>
@@ -915,97 +805,99 @@ button { cursor: pointer; border: none; background: none; }
       <div class="week-tabs" id="iron-week-tabs"></div>
     </div>
 
-    <!-- Built-in Rest Timer Bar -->
+    <!-- Rest Timer Bar -->
     <div class="rest-bar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <strong style="font-size:12.5px;font-family:var(--font-mono);">REST TIMER</strong>
-        <span id="rest-clock" style="font-family:var(--font-mono);font-size:17px;font-weight:900;color:var(--accent);">01:30</span>
-        <label style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-          <input type="checkbox" id="rest-auto" checked> AUTO-START ON SET
+        <strong style="font-size:13px;">Set Rest Timer</strong>
+        <span id="rest-clock" style="font-family:var(--font-mono);font-size:17px;font-weight:800;color:var(--accent);">01:30</span>
+        <label style="font-size:12px;color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+          <input type="checkbox" id="rest-auto" checked> Auto-start on set tap
         </label>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        <button class="pill-btn sm" data-rest="60">60s</button>
-        <button class="pill-btn sm" data-rest="90">90s</button>
-        <button class="pill-btn sm" data-rest="120">2m</button>
-        <button class="pill-btn sm" data-rest="180">3m</button>
-        <button class="pill-btn sm danger" id="btn-rest-stop">STOP</button>
+        <button class="btn sm" data-rest="60">60s</button>
+        <button class="btn sm" data-rest="90">90s</button>
+        <button class="btn sm" data-rest="120">2m</button>
+        <button class="btn sm" data-rest="180">3m</button>
+        <button class="btn sm danger" id="btn-rest-stop">Stop</button>
       </div>
     </div>
 
     <div class="lift-day-grid" id="iron-days-grid"></div>
   </section>
 
-  <!-- ===== TAB 3: TELEMETRY, CAMPAIGN GRID, PHOTOS & LOGS ===== -->
-  <section id="tab-telemetry" class="panel">
+  <!-- ===== TAB 3: 75-DAY OVERVIEW & ARCHIVE ===== -->
+  <section id="tab-overview" class="panel">
     <div class="grid-4" style="margin-bottom:14px;">
       <div class="kpi-card">
-        <span class="kpi-lbl">CONSISTENCY</span>
+        <span class="kpi-lbl">Consistency</span>
         <span class="kpi-val" id="kpi-consistency">0%</span>
-        <span class="kpi-sub" id="kpi-won-sub">0 days committed</span>
+        <span class="kpi-sub" id="kpi-won-sub">0 days stamped</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-lbl">ACTIVE STREAK</span>
+        <span class="kpi-lbl">Active Streak</span>
         <span class="kpi-val" id="kpi-streak">0d</span>
         <span class="kpi-sub" id="kpi-best-sub">Best: 0d</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-lbl">IRON SESSIONS</span>
+        <span class="kpi-lbl">Training Plan</span>
         <span class="kpi-val" id="kpi-iron">0/32</span>
-        <span class="kpi-sub" id="kpi-iron-sub">8-Week Plan</span>
+        <span class="kpi-sub">8-Week sessions</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-lbl">PROTEIN TARGETS</span>
+        <span class="kpi-lbl">Protein Goal</span>
         <span class="kpi-val" id="kpi-protein">0</span>
-        <span class="kpi-sub">Days hit</span>
+        <span class="kpi-sub">Days reached</span>
       </div>
     </div>
 
     <div class="grid-even">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-          <h2 class="card-title" id="grid-title">75-DAY MISSION MATRIX</h2>
-          <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);" id="grid-summary">0 DONE</span>
+          <h2 class="card-title" id="grid-title">75-Day Stamp Grid</h2>
+          <span style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);" id="grid-summary">0 Done</span>
         </div>
-        <p class="card-sub">Tap any day tile to retroactively cycle: Complete &rarr; Grace &rarr; Pending.</p>
+        <p class="card-sub">Tap any day circle to toggle Stamped &rarr; Grace &rarr; Blank.</p>
         <div class="day-grid" id="campaign-grid"></div>
       </div>
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h2 class="card-title">VISUAL CHECK-IN LOG</h2>
-          <label style="font-size:11.5px;font-family:var(--font-mono);font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
-            <input type="checkbox" id="photo-blur-toggle"> PRIVACY BLUR
+          <h2 class="card-title">Check-In Photos</h2>
+          <label style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="photo-blur-toggle"> Privacy Blur
           </label>
         </div>
         <p class="card-sub">Compressed &amp; stored strictly on this device.</p>
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <label class="pill-btn sm primary" style="cursor:pointer;">
-            UPLOAD PHOTO
+          <label class="btn sm primary" style="cursor:pointer;">
+            Add Photo
             <input type="file" id="photo-file" accept="image/*" style="display:none;">
           </label>
-          <button class="pill-btn sm" id="btn-clear-photos">CLEAR</button>
+          <button class="btn sm" id="btn-clear-photos">Clear</button>
         </div>
         <div class="photo-compare">
-          <div class="photo-slot" id="photo-first"><span style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);">DAY 01</span></div>
-          <div class="photo-slot" id="photo-latest"><span style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);">LATEST</span></div>
+          <div class="photo-slot" id="photo-first"><span style="font-size:12px;color:var(--text-muted);">Day 1</span></div>
+          <div class="photo-slot" id="photo-latest"><span style="font-size:12px;color:var(--text-muted);">Latest</span></div>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h2 class="card-title">FIELD DEBRIEF ARCHIVE</h2>
-      <div id="journal-history" style="margin-top:10px;display:grid;gap:8px;max-height:240px;overflow-y:auto;"></div>
+      <div class="card-kicker">JOURNAL</div>
+      <h2 class="card-title">Past Daily Memos</h2>
+      <div id="journal-history" style="margin-top:10px;display:grid;gap:8px;max-height:260px;overflow-y:auto;"></div>
     </div>
   </section>
 
-  <!-- ===== TAB 4: SYSTEM (TASK VAULT, PWA INSTALL, BACKUP) ===== -->
-  <section id="tab-system" class="panel">
+  <!-- ===== TAB 4: INDEX, HABIT LIBRARY & BACKUP ===== -->
+  <section id="tab-index" class="panel">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
-          <h2 class="card-title">PROTOCOL LIBRARY</h2>
-          <p class="card-sub">Toggle standard protocols into your active daily schedule.</p>
+          <div class="card-kicker">HABIT LIBRARY</div>
+          <h2 class="card-title">Curated Daily Habits</h2>
+          <p class="card-sub">Add or remove standard habits from your daily planner page.</p>
         </div>
         <div class="chip-row" id="vault-cat-chips"></div>
       </div>
@@ -1014,31 +906,33 @@ button { cursor: pointer; border: none; background: none; }
 
     <div class="grid-even">
       <div class="card">
-        <h2 class="card-title">OFFLINE PWA INSTALL</h2>
-        <p class="card-sub">Runs 100% offline with zero subscriptions or accounts.</p>
-        <ul style="font-size:12.5px;color:var(--text-muted);padding-left:18px;display:grid;gap:6px;margin:10px 0;">
-          <li><strong>iOS Safari:</strong> Tap <em>Share</em> &rarr; <em>Add to Home Screen</em>.</li>
-          <li><strong>Android Chrome:</strong> Tap <em>Menu (&#8942;)</em> &rarr; <em>Install App</em>.</li>
-          <li><strong>Desktop Chrome/Edge:</strong> Click the install icon in the address bar.</li>
+        <div class="card-kicker">OFFLINE APP</div>
+        <h2 class="card-title">Install Hibi Techo</h2>
+        <p class="card-sub">Works 100% offline with zero subscriptions or accounts.</p>
+        <ul style="font-size:13px;color:var(--text-muted);padding-left:18px;display:grid;gap:6px;margin:10px 0;">
+          <li><strong>iPhone / iPad (Safari):</strong> Tap <em>Share</em> &rarr; <em>Add to Home Screen</em>.</li>
+          <li><strong>Android (Chrome):</strong> Tap <em>Menu (&#8942;)</em> &rarr; <em>Install App</em>.</li>
+          <li><strong>Desktop (Chrome / Edge):</strong> Click the install icon in the address bar.</li>
         </ul>
-        <button class="pill-btn primary sm" id="btn-pwa-install" style="display:none;">INSTALL APP NOW</button>
+        <button class="btn sm primary" id="btn-pwa-install" style="display:none;">Install App Now</button>
       </div>
 
       <div class="card">
-        <h2 class="card-title">EXPORT, BACKUP &amp; RESET</h2>
-        <p class="card-sub" id="backup-status-line">All data is stored locally on this device.</p>
+        <div class="card-kicker">PORTABILITY</div>
+        <h2 class="card-title">Print, Backup &amp; Reset</h2>
+        <p class="card-sub" id="backup-status-line">All data is stored privately on this device.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <button class="pill-btn primary sm" id="btn-exp-json">EXPORT JSON</button>
-          <label class="pill-btn sm" style="cursor:pointer;">
-            RESTORE JSON
+          <button class="btn sm primary" id="btn-exp-json">Export JSON</button>
+          <label class="btn sm" style="cursor:pointer;">
+            Restore JSON
             <input type="file" id="imp-json-file" accept=".json,application/json" style="display:none;">
           </label>
-          <button class="pill-btn sm" id="btn-exp-html">WALL TRACKER</button>
-          <button class="pill-btn sm" id="btn-exp-csv">EXPORT CSV</button>
+          <button class="btn sm" id="btn-exp-html">Printable Wall Sheet</button>
+          <button class="btn sm" id="btn-exp-csv">Export CSV</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
-          <button class="pill-btn sm sec" id="btn-load-sample">LOAD SAMPLE DATA</button>
-          <button class="pill-btn sm danger" id="btn-reset-all">WIPE SYSTEM</button>
+          <button class="btn sm sec" id="btn-load-sample">Load Sample Planner</button>
+          <button class="btn sm danger" id="btn-reset-all">Reset All Data</button>
         </div>
       </div>
     </div>
@@ -1049,8 +943,8 @@ button { cursor: pointer; border: none; background: none; }
 <div class="modal-backdrop" id="modal-presets">
   <div class="modal">
     <div class="modal-head">
-      <h2>PROTOCOL PRESETS</h2>
-      <button class="pill-btn sm" data-close="modal-presets">&times;</button>
+      <h2>Routine Presets</h2>
+      <button class="btn sm" data-close="modal-presets">&times;</button>
     </div>
     <div class="modal-body" id="presets-list"></div>
   </div>
@@ -1060,81 +954,81 @@ button { cursor: pointer; border: none; background: none; }
 <div class="modal-backdrop" id="modal-restdays">
   <div class="modal" style="max-width:440px;">
     <div class="modal-head">
-      <h2>SCHEDULED REST DAYS</h2>
-      <button class="pill-btn sm" data-close="modal-restdays">&times;</button>
+      <h2>Scheduled Rest Days</h2>
+      <button class="btn sm" data-close="modal-restdays">&times;</button>
     </div>
     <div class="modal-body">
-      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">
-        Select weekly recovery days. Physical (<strong>Body / Lift</strong>) protocols pause automatically on Rest Days without breaking your streak.
+      <p style="margin:0;font-size:13px;color:var(--text-muted);">
+        Pick your weekly recovery days. Physical (<strong>Body / Lift</strong>) habits pause automatically on Rest Days without breaking your streak.
       </p>
       <div class="dow-grid" id="rest-dow-grid"></div>
-      <div style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);" id="rest-dow-summary">No rest days scheduled.</div>
+      <div style="font-size:12px;color:var(--text-muted);" id="rest-dow-summary">No rest days scheduled.</div>
     </div>
     <div class="modal-foot">
-      <button class="pill-btn primary" data-close="modal-restdays">CONFIRM</button>
+      <button class="btn primary" data-close="modal-restdays">Done</button>
     </div>
   </div>
 </div>
 
-<!-- Add / Edit Task Modal -->
+<!-- Add / Edit Habit Modal -->
 <div class="modal-backdrop" id="modal-task">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2 id="task-modal-title">NEW PROTOCOL</h2>
-      <button class="pill-btn sm" data-close="modal-task">&times;</button>
+      <h2 id="task-modal-title">New Daily Habit</h2>
+      <button class="btn sm" data-close="modal-task">&times;</button>
     </div>
     <div class="modal-body">
       <div>
-        <label style="font-size:11.5px;font-family:var(--font-mono);font-weight:800;">PROTOCOL NAME</label>
-        <input type="text" id="nt-name" class="input" style="width:100%;margin-top:4px;" placeholder="e.g. 45-Min Lift or 10k Steps">
+        <label style="font-size:12px;font-weight:700;">Habit Name</label>
+        <input type="text" id="nt-name" class="input" style="width:100%;margin-top:4px;" placeholder="e.g. 45-Min Lift or Read 10 Pages">
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <div>
-          <label style="font-size:11.5px;font-family:var(--font-mono);font-weight:800;">CATEGORY</label>
+          <label style="font-size:12px;font-weight:700;">Category</label>
           <select id="nt-cat" class="select" style="width:100%;margin-top:4px;">
             <option value="Body">Body / Lift</option>
             <option value="Nutrition">Nutrition</option>
-            <option value="Mind">Mind / Focus</option>
+            <option value="Mind">Mind / Reading</option>
             <option value="Discipline">Discipline</option>
             <option value="Recovery">Recovery</option>
           </select>
         </div>
         <div>
-          <label style="font-size:11.5px;font-family:var(--font-mono);font-weight:800;">TIME BLOCK</label>
+          <label style="font-size:12px;font-weight:700;">Time Block</label>
           <select id="nt-stack" class="select" style="width:100%;margin-top:4px;">
-            <option value="Morning">Morning (AM)</option>
-            <option value="Midday">Midday (MID)</option>
-            <option value="Evening">Evening (PM)</option>
+            <option value="Morning">Morning</option>
+            <option value="Midday">Midday</option>
+            <option value="Evening">Evening</option>
           </select>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <div>
-          <label style="font-size:11.5px;font-family:var(--font-mono);font-weight:800;">INLINE TIMER (MINS, 0=OFF)</label>
+          <label style="font-size:12px;font-weight:700;">Inline Timer (Minutes, 0 = none)</label>
           <input type="number" id="nt-mins" class="input" style="width:100%;margin-top:4px;" value="0" min="0" max="180">
         </div>
         <div>
-          <label style="font-size:11.5px;font-family:var(--font-mono);font-weight:800;">TARGET COUNT (1=CHECK)</label>
+          <label style="font-size:12px;font-weight:700;">Target Count (1 = check)</label>
           <input type="number" id="nt-target" class="input" style="width:100%;margin-top:4px;" value="1" min="1" max="20">
         </div>
       </div>
-      <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;">
-        <input type="checkbox" id="nt-core" checked> Core Protocol (Required for Strict Mode)
+      <label style="font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="nt-core" checked> Core Habit (Required in Strict Mode)
       </label>
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <label style="font-size:11.5px;font-family:var(--font-mono);font-weight:800;">ACTIVE WEEKDAYS</label>
+          <label style="font-size:12px;font-weight:700;">Active Days of the Week</label>
           <div style="display:flex;gap:4px;">
-            <button type="button" class="pill-btn xs" id="btn-dow-all">ALL</button>
-            <button type="button" class="pill-btn xs" id="btn-dow-wkd">MON-FRI</button>
+            <button type="button" class="btn xs" id="btn-dow-all">All</button>
+            <button type="button" class="btn xs" id="btn-dow-wkd">Mon-Fri</button>
           </div>
         </div>
         <div class="dow-grid" id="nt-dow-grid"></div>
       </div>
     </div>
     <div class="modal-foot">
-      <button class="pill-btn" data-close="modal-task">CANCEL</button>
-      <button class="pill-btn primary" id="btn-save-task">SAVE</button>
+      <button class="btn" data-close="modal-task">Cancel</button>
+      <button class="btn primary" id="btn-save-task">Save</button>
     </div>
   </div>
 </div>
@@ -1143,18 +1037,18 @@ button { cursor: pointer; border: none; background: none; }
 <div class="modal-backdrop" id="modal-plates">
   <div class="modal" style="max-width:500px;">
     <div class="modal-head">
-      <h2 id="plate-modal-title">PLATE CALCULATOR</h2>
-      <button class="pill-btn sm" data-close="modal-plates">&times;</button>
+      <h2 id="plate-modal-title">Barbell Plate Calculator</h2>
+      <button class="btn sm" data-close="modal-plates">&times;</button>
     </div>
     <div class="modal-body">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <div>
-          <label style="font-size:11px;font-family:var(--font-mono);font-weight:800;color:var(--text-muted);">TARGET WEIGHT</label>
-          <input type="number" id="plate-target-input" class="input" style="width:100%;margin-top:4px;font-family:var(--font-mono);font-weight:900;font-size:16px;" step="2.5">
+          <label style="font-size:11.5px;font-weight:700;color:var(--text-muted);">TARGET WEIGHT</label>
+          <input type="number" id="plate-target-input" class="input" style="width:100%;margin-top:4px;font-family:var(--font-mono);font-weight:800;font-size:16px;" step="2.5">
         </div>
         <div>
-          <label style="font-size:11px;font-family:var(--font-mono);font-weight:800;color:var(--text-muted);">BARBELL</label>
-          <select id="plate-bar-select" class="select" style="width:100%;margin-top:4px;font-weight:700;">
+          <label style="font-size:11.5px;font-weight:700;color:var(--text-muted);">BARBELL</label>
+          <select id="plate-bar-select" class="select" style="width:100%;margin-top:4px;font-weight:600;">
             <option value="45">45 lbs (Standard)</option>
             <option value="35">35 lbs (Tech/Women's)</option>
             <option value="20">20 kg (Olympic)</option>
@@ -1163,10 +1057,10 @@ button { cursor: pointer; border: none; background: none; }
         </div>
       </div>
       <div class="barbell-vis" id="plate-visual"></div>
-      <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;font-family:var(--font-mono);" id="plate-breakdown"></div>
+      <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);font-size:13px;font-family:var(--font-mono);" id="plate-breakdown"></div>
     </div>
     <div class="modal-foot">
-      <button class="pill-btn primary" data-close="modal-plates">CLOSE</button>
+      <button class="btn primary" data-close="modal-plates">Done</button>
     </div>
   </div>
 </div>
@@ -1175,76 +1069,70 @@ button { cursor: pointer; border: none; background: none; }
 <div class="modal-backdrop" id="modal-macros">
   <div class="modal" style="max-width:400px;">
     <div class="modal-head">
-      <h2>DAILY FUEL TARGETS</h2>
-      <button class="pill-btn sm" data-close="modal-macros">&times;</button>
+      <h2>Daily Nutrition Targets</h2>
+      <button class="btn sm" data-close="modal-macros">&times;</button>
     </div>
     <div class="modal-body">
       <div>
-        <label style="font-size:11.5px;font-family:var(--font-mono);font-weight:800;">PROTEIN TARGET (GRAMS)</label>
+        <label style="font-size:12px;font-weight:700;">Protein Target (grams)</label>
         <input type="number" id="mt-pro" class="input" style="width:100%;margin-top:4px;" min="40" max="400" step="5">
       </div>
       <div>
-        <label style="font-size:11.5px;font-family:var(--font-mono);font-weight:800;">CALORIE TARGET (KCAL)</label>
+        <label style="font-size:12px;font-weight:700;">Calorie Target (kcal)</label>
         <input type="number" id="mt-cal" class="input" style="width:100%;margin-top:4px;" min="1000" max="6000" step="50">
       </div>
     </div>
     <div class="modal-foot">
-      <button class="pill-btn" data-close="modal-macros">CANCEL</button>
-      <button class="pill-btn primary" id="btn-save-macros">SAVE</button>
+      <button class="btn" data-close="modal-macros">Cancel</button>
+      <button class="btn primary" id="btn-save-macros">Save</button>
     </div>
   </div>
 </div>
 
-<!-- Welcome Modal (with Instant Skin Picker!) -->
+<!-- Welcome Modal -->
 <div class="modal-backdrop" id="modal-welcome">
-  <div class="modal" style="max-width:500px;">
+  <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>INITIALIZE PROTOCOL-75</h2>
-      <button class="pill-btn sm" data-close="modal-welcome">&times;</button>
+      <h2>Welcome to Hibi Techo</h2>
+      <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
-    <div class="modal-body" style="font-size:13px;">
-      <p style="margin:0;">Offline sci-fi discipline &amp; 8-week weightlifting terminal. Pick your interface style below (you can switch anytime in the header):</p>
-      <div class="skin-switch" style="margin-bottom:2px;">
-        <button class="skin-btn active" data-skin-pick="orbital" style="padding:9px 6px;">ORBITAL COCKPIT<br><span style="font-size:9.5px;font-weight:600;opacity:.8;">SpaceX / Starfield</span></button>
-        <button class="skin-btn" data-skin-pick="biolab" style="padding:9px 6px;">SOLARPUNK LAB<br><span style="font-size:9.5px;font-weight:600;opacity:.8;">Mirror's Edge / Dune</span></button>
-        <button class="skin-btn" data-skin-pick="cyber" style="padding:9px 6px;">CYBERPUNK<br><span style="font-size:9.5px;font-weight:600;opacity:.8;">Tron / Blade Runner</span></button>
-        <button class="skin-btn" data-skin-pick="retro" style="padding:9px 6px;">CASSETTE SCI-FI<br><span style="font-size:9.5px;font-weight:600;opacity:.8;">Alien / Fallout / TE</span></button>
+    <div class="modal-body" style="font-size:13.5px;">
+      <p style="margin:0;">A quiet, offline daily planner &amp; training notebook modeled after Japanese grid stationery. No subscriptions, no clutter.</p>
+      <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);">
+        <strong>Daily Planner Spread</strong>
+        <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-muted);">Set your daily focus, check off one-off priorities &amp; recurring habits (with inline timers), track protein/calories, and jot down a ruled memo.</p>
       </div>
-      <div style="padding:10px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);">
-        <strong>8-Week Iron Plan + Plate Calculator</strong>
-        <p style="margin:3px 0 0;font-size:12px;color:var(--text-muted);">Swap any of the 4 main lifts, plug in your 1RMs, and tap <em>PLATES</em> for exact barbell loading.</p>
-      </div>
-      <div style="padding:10px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);">
-        <strong>Flexible Discipline + Timers + Macros</strong>
-        <p style="margin:3px 0 0;font-size:12px;color:var(--text-muted);">Today/Yesterday toggle, weekday scheduling, Rest Days, inline countdown timers, and quick Protein/Calorie tracking.</p>
+      <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);">
+        <strong>8-Week Strength Plan + Plate Calculator</strong>
+        <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-muted);">Swap any of the 4 main lifts, enter your 1RMs, and tap <em>Plates</em> on any workout day for instant bar loading.</p>
       </div>
     </div>
     <div class="modal-foot" style="justify-content:space-between;">
-      <button class="pill-btn" id="btn-welcome-fresh">START BLANK</button>
-      <button class="pill-btn primary" id="btn-welcome-sample">LOAD SAMPLE DATA</button>
+      <button class="btn" id="btn-welcome-fresh">Start Blank Page</button>
+      <button class="btn primary" id="btn-welcome-sample">Load Sample Planner</button>
     </div>
   </div>
 </div>
 
-<!-- Mobile Fixed Bottom Nav (4 Tabs) -->
+<!-- Mobile Bottom Nav -->
 <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
   <div class="mob-nav-grid">
-    <button class="mob-tab-btn active" data-mob-tab="protocols">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      <span>Protocols</span>
+    <button class="mob-tab-btn active" data-mob-tab="daily">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      <span>Daily</span>
     </button>
-    <button class="mob-tab-btn" data-mob-tab="iron">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg>
-      <span>Iron 8W</span>
+    <button class="mob-tab-btn" data-mob-tab="training">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg>
+      <span>Training</span>
     </button>
-    <button class="mob-tab-btn" data-mob-tab="telemetry">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-      <span>Telemetry</span>
+    <button class="mob-tab-btn" data-mob-tab="overview">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+      <span>Overview</span>
     </button>
-    <button class="mob-tab-btn" data-mob-tab="system">
+    <button class="mob-tab-btn" data-mob-tab="index">
       <span class="backup-dot" id="backup-dot-mob" style="top:4px;right:14px;"></span>
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      <span>System</span>
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Index</span>
     </button>
   </div>
 </nav>
@@ -1255,62 +1143,18 @@ button { cursor: pointer; border: none; background: none; }
 (function(){
   "use strict";
 
-  const STORAGE_KEY = "protocol75_v1_state";
-  const DOW_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const STORAGE_KEY = "hibi_techo_v1_state";
+  const DOW_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const DOW_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
   const ALL_DOWS = [0, 1, 2, 3, 4, 5, 6];
 
-  const SKIN_CONFIG = {
-    orbital: {
-      sub: "Orbital Cockpit // Aerospace Discipline",
-      kicker: "ORBITAL TELEMETRY // NOMINAL",
-      defaultTheme: "spacex",
-      defaultMode: "dark",
-      emblem: `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>`,
-      themes: [
-        { id: "spacex",    name: "Aerospace Cyan",    color: "#38BDF8" },
-        { id: "starfield", name: "Starfield Gold",    color: "#F59E0B" },
-        { id: "lunar",     name: "Lunar Titanium",    color: "#E2E8F0" },
-        { id: "mars",      name: "Mars Telemetry",    color: "#FB923C" }
-      ]
-    },
-    biolab: {
-      sub: "Solarpunk Bio-Lab // Clean Metrics",
-      kicker: "BIO-LAB // CYCLE CALIBRATED",
-      defaultTheme: "teal",
-      defaultMode: "light",
-      emblem: `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 12h14"/><circle cx="12" cy="12" r="7"/></svg>`,
-      themes: [
-        { id: "teal",    name: "Surgical Teal",       color: "#0D9488" },
-        { id: "mirrors", name: "Mirror's Edge Red",   color: "#E11D48" },
-        { id: "dune",    name: "Arrakis Sand",        color: "#C26A27" },
-        { id: "cobalt",  name: "Bio Cobalt",          color: "#2563EB" }
-      ]
-    },
-    cyber: {
-      sub: "Neon Terminal // Discipline & Iron",
-      kicker: "NEON TERMINAL // SYS.LINK ACTIVE",
-      defaultTheme: "tron",
-      emblem: `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><polygon points="12,2 22,12 12,22 2,12"/><polyline points="8,14 12,9 16,14"/></svg>`,
-      themes: [
-        { id: "tron",   name: "Tron Cyan",         color: "#00F0FF" },
-        { id: "blade",  name: "Blade Runner Pink", color: "#FF2A85" },
-        { id: "matrix", name: "Neural Green",      color: "#00FF9C" },
-        { id: "amber",  name: "Solaris Amber",     color: "#FFB800" }
-      ]
-    },
-    retro: {
-      sub: "Cassette Field Deck // Discipline & Iron",
-      kicker: "CASSETTE DECK // HARDWARE READY",
-      defaultTheme: "amber",
-      emblem: `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="15.5" cy="12" r="2"/><line x1="8.5" y1="14" x2="15.5" y2="14"/></svg>`,
-      themes: [
-        { id: "amber",   name: "Phosphor Amber (Alien)", color: "#FFB000" },
-        { id: "crt",     name: "CRT Green (Fallout)",    color: "#33FF66" },
-        { id: "field",   name: "TE Field Orange",        color: "#FF5500" },
-        { id: "weyland", name: "Weyland Ice",            color: "#7DD3FC" }
-      ]
-    }
-  };
+  const THEMES = [
+    { id: "hanko",  name: "Vermilion Stamp", color: "#C84B31" },
+    { id: "indigo", name: "Indigo Ink",      color: "#2B4C7E" },
+    { id: "matcha", name: "Matcha Paper",    color: "#3F6A4E" },
+    { id: "kraft",  name: "Muji Kraft",      color: "#8C5A2B" }
+  ];
 
   const VAULT_TASKS = [
     { id:"v1",  name:"45-Min Strength / Workout",  cat:"Body",       stack:"Morning", mins:45, target:1, core:true,  days:[1,2,3,4,5,6] },
@@ -1318,8 +1162,8 @@ button { cursor: pointer; border: none; background: none; }
     { id:"v3",  name:"Hit Daily Protein & Macros", cat:"Nutrition",  stack:"Evening", mins:0,  target:1, core:true,  days:[0,1,2,3,4,5,6] },
     { id:"v4",  name:"Hydration (8 Glasses)",      cat:"Nutrition",  stack:"Midday",  mins:0,  target:8, core:true,  days:[0,1,2,3,4,5,6] },
     { id:"v5",  name:"Read 10 Pages Non-Fiction",  cat:"Mind",       stack:"Evening", mins:15, target:1, core:true,  days:[0,1,2,3,4,5,6] },
-    { id:"v6",  name:"25-Min Deep Work Block",     cat:"Mind",       stack:"Morning", mins:25, target:1, core:false, days:[1,2,3,4,5] },
-    { id:"v7",  name:"10-Min Breathwork / Reset",  cat:"Recovery",   stack:"Morning", mins:10, target:1, core:false, days:[0,1,2,3,4,5,6] },
+    { id:"v6",  name:"25-Min Deep Focus Block",    cat:"Mind",       stack:"Morning", mins:25, target:1, core:false, days:[1,2,3,4,5] },
+    { id:"v7",  name:"10-Min Quiet Breath / Tea",  cat:"Recovery",   stack:"Morning", mins:10, target:1, core:false, days:[0,1,2,3,4,5,6] },
     { id:"v8",  name:"No Junk Food / Zero Alcohol",cat:"Discipline", stack:"Evening", mins:0,  target:1, core:true,  days:[0,1,2,3,4,5,6] },
     { id:"v9",  name:"Phone-Free First 30 Mins",   cat:"Discipline", stack:"Morning", mins:30, target:1, core:false, days:[0,1,2,3,4,5,6] },
     { id:"v10", name:"15-Min Mobility & Stretch",  cat:"Recovery",   stack:"Evening", mins:15, target:1, core:false, days:[0,1,2,3,4,5,6] },
@@ -1328,9 +1172,9 @@ button { cursor: pointer; border: none; background: none; }
 
   const PRESETS = [
     { id:"75soft",   name:"75 Soft (Flexible)",   days:75, rule:"flex",   desc:"Workout, steps, protein, hydration, reading, plus Grace Days & Rest Days.", ids:["v1","v2","v3","v4","v5"] },
-    { id:"75medium", name:"75 Medium (80% Rule)", days:75, rule:"80",     desc:"Balanced consistency: workout, walk, nutrition, reading, breathwork. Pass at 80%.", ids:["v1","v2","v3","v4","v5","v7"] },
-    { id:"75hard",   name:"75 Hard Strict",       days:75, rule:"strict", desc:"Zero compromises: 100% scheduled Core protocols required daily.", ids:["v1","v2","v3","v4","v5","v8"] },
-    { id:"sprint30", name:"30-Day Execution",     days:30, rule:"flex",   desc:"30-day sprint: Strength, Deep Work, Phone-Free AM, Reading, Clean Diet.", ids:["v1","v6","v9","v5","v8"] }
+    { id:"75medium", name:"75 Medium (80% Rule)", days:75, rule:"80",     desc:"Balanced consistency: workout, walk, nutrition, reading, quiet time. Pass at 80%.", ids:["v1","v2","v3","v4","v5","v7"] },
+    { id:"75hard",   name:"75 Hard Strict",       days:75, rule:"strict", desc:"Zero compromises: 100% scheduled Core habits required daily.", ids:["v1","v2","v3","v4","v5","v8"] },
+    { id:"reset30",  name:"30-Day Analog Reset",  days:30, rule:"flex",   desc:"30-day reset: Strength, Deep Focus, Phone-Free AM, Reading, Clean Diet.", ids:["v1","v6","v9","v5","v8"] }
   ];
 
   const LIFT_SLOTS = [
@@ -1348,30 +1192,30 @@ button { cursor: pointer; border: none; background: none; }
     { w:5, phase:"Heavy Power",      pct:0.825, sets:5, reps:"4",  note:"5 heavy sets of 4. Rest 2-3 min between sets." },
     { w:6, phase:"Peak Intensity",   pct:0.875, sets:5, reps:"3",  note:"Peak heavy triples. Focus on explosive drive." },
     { w:7, phase:"Deload & Prime",   pct:0.65,  sets:3, reps:"5",  note:"Active recovery week so your CNS peaks for Week 8." },
-    { w:8, phase:"PR Max-Out Week",  pct:1.05,  sets:5, reps:"PR", note:"Ramp: 50%x5, 70%x3, 85%x1, 95%x1, then 105% New PR." }
+    { w:8, phase:"PR Max-Out Week",  pct:1.05,  sets:5, reps:"PR", note:"Ramp: 50%×5, 70%×3, 85%×1, 95%×1, then 105% New PR." }
   ];
 
   // ===== DATE & STATE =====
-  function dateKeyOffset(offset = 0) {
-    const d = new Date(); d.setDate(d.getDate() + offset);
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  function dateObjOffset(offset = 0) {
+    const d = new Date(); d.setDate(d.getDate() + offset); return d;
   }
-  function dowForOffset(offset = 0) {
-    const d = new Date(); d.setDate(d.getDate() + offset);
-    return d.getDay();
+  function dateKeyOffset(offset = 0) {
+    const d = dateObjOffset(offset);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   }
 
   let activeDayOffset = 0;
+  function currentDateObj() { return dateObjOffset(activeDayOffset); }
   function currentDateKey() { return dateKeyOffset(activeDayOffset); }
-  function currentDow() { return dowForOffset(activeDayOffset); }
+  function currentDow() { return currentDateObj().getDay(); }
 
   function defaultState() {
     return {
-      skin: "orbital", mode: "dark", theme: "spacex", sound: true, seenWelcome: false,
+      mode: "light", theme: "hanko", sound: true, seenWelcome: false,
       ruleMode: "flex", targetDays: 75, currentDay: 1, streak: 0, bestStreak: 0, graceLeft: 3,
       restDays: [0],
       macroTargets: { protein: 180, cals: 2000 },
-      dailyLogs: {},
+      dailyLogs: {}, // dateKey -> { intention, todos:[{id,text,done}], progress:{}, macros:{protein,cals,proHit} }
       tasks: VAULT_TASKS.slice(0, 5).map(t => ({ ...t, days: [...t.days] })),
       days: {},
       journal: [],
@@ -1394,7 +1238,6 @@ button { cursor: pointer; border: none; background: none; }
       const p = JSON.parse(raw), b = defaultState();
       return {
         ...b, ...p,
-        skin: SKIN_CONFIG[p.skin] ? p.skin : "orbital",
         macroTargets: { ...b.macroTargets, ...(p.macroTargets || {}) },
         photos: { ...b.photos, ...(p.photos || {}) },
         dailyLogs: p.dailyLogs || {},
@@ -1413,9 +1256,13 @@ button { cursor: pointer; border: none; background: none; }
   let state = loadState();
 
   function getDayLog(dKey) {
-    if (!state.dailyLogs[dKey]) state.dailyLogs[dKey] = { progress: {}, macros: { protein: 0, cals: 0, proHit: false } };
-    if (!state.dailyLogs[dKey].macros) state.dailyLogs[dKey].macros = { protein: 0, cals: 0, proHit: false };
-    return state.dailyLogs[dKey];
+    if (!state.dailyLogs[dKey]) {
+      state.dailyLogs[dKey] = { intention: "", todos: [], progress: {}, macros: { protein: 0, cals: 0, proHit: false } };
+    }
+    const log = state.dailyLogs[dKey];
+    if (!Array.isArray(log.todos)) log.todos = [];
+    if (!log.macros) log.macros = { protein: 0, cals: 0, proHit: false };
+    return log;
   }
 
   function saveState(countEdit = true) {
@@ -1426,20 +1273,19 @@ button { cursor: pointer; border: none; background: none; }
 
   // ===== AUDIO & TOAST =====
   let audioCtx = null;
-  function beep(freqs, dur = 0.1, type = "sine") {
+  function chime(freqs, dur = 0.11) {
     if (!state.sound) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
       freqs.forEach((f, idx) => {
         const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-        osc.type = state.skin === "retro" ? "square" : type;
-        osc.frequency.value = f;
-        g.gain.setValueAtTime(state.skin === "retro" ? 0.04 : 0.07, audioCtx.currentTime + idx * 0.08);
-        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + dur);
+        osc.type = "sine"; osc.frequency.value = f;
+        g.gain.setValueAtTime(0.06, audioCtx.currentTime + idx * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.09 + dur);
         osc.connect(g); g.connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime + idx * 0.08);
-        osc.stop(audioCtx.currentTime + idx * 0.08 + dur + 0.02);
+        osc.start(audioCtx.currentTime + idx * 0.09);
+        osc.stop(audioCtx.currentTime + idx * 0.09 + dur + 0.02);
       });
     } catch (e) {}
   }
@@ -1475,11 +1321,10 @@ button { cursor: pointer; border: none; background: none; }
         const item = state.tasks.find(x => x.id === tid);
         if (item) {
           t.remainingSec = item.mins * 60;
-          const log = getDayLog(currentDateKey());
-          log.progress[tid] = item.target;
-          beep([660, 880, 1100], 0.14);
+          getDayLog(currentDateKey()).progress[tid] = item.target;
+          chime([523, 659, 784], 0.14);
           saveState(true); renderAll();
-          showToast(`TIMER COMPLETE // ${item.name} LOGGED`);
+          showToast(`Timer complete — "${item.name}" checked off`);
         }
       }
     });
@@ -1490,9 +1335,9 @@ button { cursor: pointer; border: none; background: none; }
       if (qc) qc.textContent = fmtClock(qTimer.remainingSec);
       if (qTimer.remainingSec <= 0) {
         qTimer.running = false; qTimer.remainingSec = qTimer.totalSec;
-        document.getElementById("btn-qtimer-toggle").textContent = "START";
-        beep([660, 880, 1100], 0.15);
-        showToast("SESSION TIMER COMPLETE");
+        document.getElementById("btn-qtimer-toggle").textContent = "Start";
+        chime([523, 659, 784], 0.16);
+        showToast("Focus timer complete");
       }
     }
 
@@ -1502,8 +1347,8 @@ button { cursor: pointer; border: none; background: none; }
       if (rc) rc.textContent = fmtClock(restTimer.remainingSec);
       if (restTimer.remainingSec <= 0) {
         restTimer.running = false;
-        beep([740, 980, 740, 980], 0.12);
-        showToast("REST COMPLETE // NEXT SET");
+        chime([659, 880, 659], 0.13);
+        showToast("Rest complete — ready for next set");
       }
     }
   }, 250);
@@ -1511,9 +1356,9 @@ button { cursor: pointer; border: none; background: none; }
   // ===== HELPERS =====
   function isTaskActiveForDay(t, dow) {
     const isRest = (state.restDays || []).includes(dow);
-    if (isRest && t.cat === "Body") return { active: false, reason: "REST DAY" };
+    if (isRest && t.cat === "Body") return { active: false, reason: "Rest Day" };
     const days = Array.isArray(t.days) && t.days.length ? t.days : ALL_DOWS;
-    if (!days.includes(dow)) return { active: false, reason: "OFF-DAY" };
+    if (!days.includes(dow)) return { active: false, reason: "Off-Day" };
     return { active: true, reason: "" };
   }
 
@@ -1532,34 +1377,13 @@ button { cursor: pointer; border: none; background: none; }
     return Math.round((won / Math.max(1, state.currentDay - (state.days[state.currentDay] ? 0 : 1))) * 100);
   }
 
-  function countIronSessions() {
-    return Object.values(state.iron.completedDays || {}).filter(Boolean).length;
-  }
+  function countIronSessions() { return Object.values(state.iron.completedDays || {}).filter(Boolean).length; }
+  function roundWeight(val, unit) { const step = unit === "kg" ? 2.5 : 5; return Math.max(step, Math.round(val / step) * step); }
 
-  function roundWeight(val, unit) {
-    const step = unit === "kg" ? 2.5 : 5;
-    return Math.max(step, Math.round(val / step) * step);
-  }
-
-  // ===== APPEARANCE (SKIN + COLORWAY + MODE) =====
+  // ===== APPEARANCE =====
   function applyAppearance() {
-    const skinCfg = SKIN_CONFIG[state.skin] || SKIN_CONFIG.orbital;
-    if (!skinCfg.themes.some(t => t.id === state.theme)) {
-      state.theme = skinCfg.defaultTheme;
-    }
-
-    document.documentElement.setAttribute("data-skin", state.skin);
     document.documentElement.setAttribute("data-mode", state.mode);
     document.documentElement.setAttribute("data-theme", state.theme);
-
-    document.getElementById("brand-emblem").innerHTML = skinCfg.emblem;
-    document.getElementById("brand-sub").textContent = skinCfg.sub;
-    document.getElementById("hud-kicker").textContent = skinCfg.kicker;
-
-    document.querySelectorAll("[data-skin-pick]").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.skinPick === state.skin);
-    });
-
     const modeBtn = document.getElementById("btn-mode-toggle");
     modeBtn.innerHTML = state.mode === "dark"
       ? `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`
@@ -1568,12 +1392,11 @@ button { cursor: pointer; border: none; background: none; }
     sndBtn.innerHTML = state.sound
       ? `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>`
       : `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>`;
-
     const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
     const meta = document.getElementById("meta-theme-color");
     if (meta && bg) meta.setAttribute("content", bg);
 
-    document.getElementById("theme-options").innerHTML = skinCfg.themes.map(t => `
+    document.getElementById("theme-options").innerHTML = THEMES.map(t => `
       <button class="theme-opt ${state.theme === t.id ? "active" : ""}" data-theme-pick="${t.id}">
         <span>${t.name}</span><span class="theme-dot" style="background:${t.color};"></span>
       </button>`).join("");
@@ -1587,47 +1410,67 @@ button { cursor: pointer; border: none; background: none; }
     if (el) {
       el.textContent = remind
         ? `${state.editsSinceBackup} unsaved edits — JSON backup recommended.`
-        : (state.lastBackupAt ? `Last backup: ${new Date(state.lastBackupAt).toLocaleDateString()}` : "All data is stored locally on this device.");
+        : (state.lastBackupAt ? `Last backup: ${new Date(state.lastBackupAt).toLocaleDateString()}` : "All data is stored privately on this device.");
     }
   }
 
-  // ===== RENDER TAB 1: PROTOCOLS =====
+  // ===== RENDER TAB 1: DAILY PAGE =====
   let activeStackFilter = "all";
 
-  function renderProtocols() {
-    const dKey = currentDateKey(), dow = currentDow();
+  function renderDaily() {
+    const dObj = currentDateObj(), dKey = currentDateKey(), dow = dObj.getDay();
     const log = getDayLog(dKey);
     const st = dayStats(dKey, dow);
     const isRest = (state.restDays || []).includes(dow);
-    const ruleLabel = state.ruleMode === "strict" ? "STRICT 100%" : (state.ruleMode === "80" ? "80% RULE" : "FLEX MODE");
 
-    document.getElementById("hdr-day").textContent = `DAY ${String(state.currentDay).padStart(2,"0")}/${state.targetDays}`;
-    document.getElementById("hdr-streak").textContent = `${state.streak}d STREAK`;
-    document.getElementById("hud-title").textContent = `DAY ${String(state.currentDay).padStart(2,"0")} / ${state.targetDays} // ${ruleLabel}`;
-    document.getElementById("hud-adherence").textContent = `ADHERENCE: ${st.pct}% (${activeDayOffset === 0 ? "TODAY" : "YESTERDAY"})`;
-    document.getElementById("hud-completed-count").textContent = `${st.done} / ${st.total} COMPLETED`;
-    document.getElementById("hud-prog-fill").style.width = st.pct + "%";
-    document.getElementById("badge-consistency").textContent = `CONSISTENCY: ${Math.min(100, overallConsistency())}%`;
-    document.getElementById("badge-grace").textContent = `GRACE DAYS: ${state.graceLeft}`;
-    document.getElementById("badge-restday").style.display = isRest ? "inline-flex" : "none";
-    document.getElementById("rule-mode-select").value = state.ruleMode;
+    document.getElementById("hdr-day").textContent = `Day ${state.currentDay} / ${state.targetDays}`;
+    document.getElementById("hdr-streak").textContent = `${state.streak}d Streak`;
+
+    // Hobonichi Date Masthead
+    document.getElementById("date-day-num").textContent = String(dObj.getDate()).padStart(2, "0");
+    document.getElementById("date-month-yr").textContent = `${MONTHS[dObj.getMonth()]} ${dObj.getFullYear()}`;
+    document.getElementById("date-weekday").textContent = `${DOW_LONG[dow]}${activeDayOffset === -1 ? " (Yesterday)" : ""}`;
+
+    const intInp = document.getElementById("daily-intention");
+    if (document.activeElement !== intInp) intInp.value = log.intention || "";
 
     document.getElementById("btn-day-today").classList.toggle("active", activeDayOffset === 0);
     document.getElementById("btn-day-yday").classList.toggle("active", activeDayOffset === -1);
-    document.getElementById("btn-day-today").textContent = `TODAY (${DOW_LABELS[dowForOffset(0)].toUpperCase()})`;
-    document.getElementById("btn-day-yday").textContent = `YDAY (${DOW_LABELS[dowForOffset(-1)].toUpperCase()})`;
-    document.getElementById("checkin-date-banner").textContent =
-      activeDayOffset === -1
-        ? `RETROACTIVE LOG: ${DOW_LABELS[dow].toUpperCase()} ${dKey}${isRest ? " // REST DAY" : ""}`
-        : `ACTIVE SCHEDULE: ${DOW_LABELS[dow].toUpperCase()} ${dKey}${isRest ? " // REST DAY (BODY PAUSED)" : ""}`;
+    document.getElementById("hud-adherence").textContent = `${st.pct}% Completed ${activeDayOffset === 0 ? "Today" : "Yesterday"}`;
+    document.getElementById("hud-completed-count").textContent = `${st.done} / ${st.total} habits`;
+    document.getElementById("hud-prog-fill").style.width = st.pct + "%";
+    document.getElementById("badge-consistency").textContent = `Consistency: ${Math.min(100, overallConsistency())}%`;
+    document.getElementById("badge-grace").textContent = `Grace Days: ${state.graceLeft}`;
+    document.getElementById("badge-restday").style.display = isRest ? "inline-flex" : "none";
+    document.getElementById("rule-mode-select").value = state.ruleMode;
 
+    // Daily Priorities (To-Dos)
+    const todos = log.todos || [];
+    const doneTodos = todos.filter(x => x.done).length;
+    document.getElementById("todo-count-lbl").textContent = `${doneTodos} / ${todos.length}`;
+    const todoBox = document.getElementById("daily-todos");
+    if (!todos.length) {
+      todoBox.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);font-style:italic;padding:6px 0;">No one-off tasks written for this page yet.</div>`;
+    } else {
+      todoBox.innerHTML = todos.map(td => `
+        <div class="todo-row ${td.done ? "done" : ""}">
+          <button class="todo-check" data-todo-toggle="${td.id}" aria-label="Toggle task">&#10003;</button>
+          <span class="todo-text">${td.text}</span>
+          <button class="btn xs" style="color:var(--text-muted);border:none;background:none;" data-todo-del="${td.id}" title="Delete">&times;</button>
+        </div>`).join("");
+    }
+
+    // Macros
     const mt = state.macroTargets, m = log.macros;
-    document.getElementById("macro-date-lbl").textContent = activeDayOffset === 0 ? "[TODAY]" : "[YESTERDAY]";
+    document.getElementById("macro-date-lbl").textContent = activeDayOffset === 0 ? "(Today)" : "(Yesterday)";
     document.getElementById("macro-pro-val").textContent = `${m.protein} / ${mt.protein}g`;
     document.getElementById("macro-pro-bar").style.width = Math.min(100, Math.round((m.protein / Math.max(1, mt.protein)) * 100)) + "%";
-    document.getElementById("macro-cal-val").textContent = `${m.cals} / ${mt.cals} kcal`;
+    document.getElementById("macro-cal-val").textContent = `${m.cals} / ${mt.cals}`;
     document.getElementById("macro-cal-bar").style.width = Math.min(100, Math.round((m.cals / Math.max(1, mt.cals)) * 100)) + "%";
 
+    // Recurring Habits
+    document.getElementById("checkin-date-banner").textContent =
+      `Scheduled for ${DOW_LONG[dow]}${isRest ? " · Rest Day (Body habits paused)" : ""}`;
     const showOffday = document.getElementById("show-offday-toggle").checked;
     const filtered = state.tasks.filter(t => {
       if (activeStackFilter !== "all" && t.stack !== activeStackFilter) return false;
@@ -1638,7 +1481,7 @@ button { cursor: pointer; border: none; background: none; }
 
     const box = document.getElementById("today-tasks");
     if (!filtered.length) {
-      box.innerHTML = `<div style="text-align:center;padding:22px;color:var(--text-muted);font-size:12px;font-family:var(--font-mono);">NO PROTOCOLS SCHEDULED HERE.</div>`;
+      box.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;">No habits scheduled in this block.</div>`;
     } else {
       box.innerHTML = filtered.map(t => {
         const cur = log.progress[t.id] || 0;
@@ -1653,9 +1496,9 @@ button { cursor: pointer; border: none; background: none; }
               <span id="ttimer-${t.id}">${fmtClock(tm.remainingSec)}</span>
             </div>
             <div class="timer-btns">
-              <button class="pill-btn xs ${tm.running ? "warn" : "primary"}" data-tt-toggle="${t.id}">${tm.running ? "PAUSE" : "START"}</button>
-              <button class="pill-btn xs" data-tt-plus="${t.id}">+1M</button>
-              <button class="pill-btn xs" data-tt-reset="${t.id}">RST</button>
+              <button class="btn xs ${tm.running ? "warn" : "primary"}" data-tt-toggle="${t.id}">${tm.running ? "Pause" : "Start"}</button>
+              <button class="btn xs" data-tt-plus="${t.id}">+1m</button>
+              <button class="btn xs" data-tt-reset="${t.id}">Reset</button>
             </div>
           </div>` : "";
 
@@ -1666,26 +1509,25 @@ button { cursor: pointer; border: none; background: none; }
             <button data-step-inc="${t.id}">+</button>
           </div>` : "";
 
-        const daysLabel = (t.days && t.days.length < 7) ? t.days.map(d => DOW_LABELS[d]).join("/") : "DAILY";
+        const daysLabel = (t.days && t.days.length < 7) ? t.days.map(d => DOW_SHORT[d]).join("/") : "Daily";
 
         return `
           <div class="task-card ${done ? "done" : ""} ${!sched.active ? "paused" : ""}">
             <div class="task-row">
-              <button class="check-btn" data-toggle-task="${t.id}" aria-label="Toggle ${t.name}">&#10003;</button>
+              <button class="stamp-check" data-toggle-task="${t.id}" aria-label="Toggle ${t.name}">&#10003;</button>
               <div class="task-meta">
                 <div class="task-title">
                   <span>${t.name}</span>
                   ${!sched.active ? `<span class="tag-pill" style="color:var(--warn);border-color:var(--warn);">${sched.reason}</span>`
-                    : (t.core ? `<span class="tag-pill core">CORE</span>` : `<span class="tag-pill">OPT</span>`)}
+                    : (t.core ? `<span class="tag-pill core">Core</span>` : `<span class="tag-pill">Opt</span>`)}
                 </div>
                 <div class="task-tags">
-                  <span class="tag-pill cat">${t.cat.toUpperCase()}</span>
-                  <span>${t.stack.toUpperCase()} // ${daysLabel}</span>
+                  <span>${t.cat}</span><span>&middot;</span><span>${t.stack}</span><span>&middot;</span><span>${daysLabel}</span>
                 </div>
               </div>
               ${stepperHtml}
-              <button class="pill-btn xs" data-edit-task="${t.id}" title="Edit">&#9998;</button>
-              <button class="pill-btn xs" style="color:var(--text-muted);" data-del-task="${t.id}" title="Delete">&times;</button>
+              <button class="btn xs" data-edit-task="${t.id}" title="Edit">&#9998;</button>
+              <button class="btn xs" style="color:var(--text-muted);" data-del-task="${t.id}" title="Remove">&times;</button>
             </div>
             ${timerHtml}
           </div>`;
@@ -1694,12 +1536,12 @@ button { cursor: pointer; border: none; background: none; }
 
     const committed = Boolean(state.days[state.currentDay]);
     document.getElementById("btn-complete-day").textContent = committed
-      ? `ADVANCE TO DAY ${String(state.currentDay + 1).padStart(2,"0")}`
-      : `COMMIT DAY ${String(state.currentDay).padStart(2,"0")}`;
+      ? `Advance to Day ${state.currentDay + 1}`
+      : `Stamp Day ${state.currentDay} Complete`;
   }
 
-  // ===== RENDER TAB 2: IRON PLAN =====
-  function renderIronPlan() {
+  // ===== RENDER TAB 2: 8-WEEK TRAINING =====
+  function renderTraining() {
     const u = state.iron.unit;
     document.getElementById("iron-unit").value = u;
 
@@ -1719,18 +1561,18 @@ button { cursor: pointer; border: none; background: none; }
           </select>
           <div class="max-input-row">
             <input type="number" class="input" data-max-slot="${s.slot}" min="20" max="1500" step="${u === "kg" ? "2.5" : "5"}" value="${curMax}">
-            <span style="font-size:11px;font-family:var(--font-mono);font-weight:800;color:var(--text-muted);">${u.toUpperCase()}</span>
+            <span style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);">${u}</span>
           </div>
-          <span class="max-proj">WK8 PR TARGET: ${target} ${u}</span>
+          <span class="max-proj">Wk 8 Target: ${target} ${u}</span>
         </div>`;
     }).join("");
 
     const totalDone = countIronSessions();
-    document.getElementById("iron-prog-text").textContent = `${totalDone} / 32 SESSIONS`;
+    document.getElementById("iron-prog-text").textContent = `${totalDone} / 32 sessions completed`;
     document.getElementById("iron-prog-bar").style.width = Math.round((totalDone / 32) * 100) + "%";
 
     const curW = IRON_WEEKS[state.iron.week - 1];
-    document.getElementById("iron-phase-label").textContent = `WEEK ${curW.w}: ${curW.phase.toUpperCase()} (${Math.round(curW.pct * 100)}%)`;
+    document.getElementById("iron-phase-label").textContent = `Week ${curW.w}: ${curW.phase} (${Math.round(curW.pct * 100)}%)`;
 
     document.getElementById("iron-week-tabs").innerHTML = IRON_WEEKS.map(wk => {
       const wDone = LIFT_SLOTS.every(d => state.iron.completedDays[`w${wk.w}-d${d.day}`]);
@@ -1761,25 +1603,25 @@ button { cursor: pointer; border: none; background: none; }
       }
 
       const prBtn = curW.w === 8 ? `
-        <button class="pill-btn sm sec" data-log-pr="${s.slot}" data-pr-val="${workWt}">
-          LOG NEW ${liftName.toUpperCase()} PR (${workWt} ${u})
+        <button class="btn sm sec" data-log-pr="${s.slot}" data-pr-val="${workWt}">
+          Log New ${liftName} PR (${workWt} ${u})
         </button>` : "";
 
       return `
         <div class="lift-day-card ${isDone ? "done" : ""}">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <div>
-              <strong style="font-size:13.5px;font-family:var(--font-mono);">D0${s.day} // ${liftName.toUpperCase()}</strong>
-              <div style="font-size:12px;color:var(--accent);font-weight:800;font-family:var(--font-mono);margin-top:2px;">
-                ${curW.w === 8 ? `PEAK TEST → ${workWt} ${u}` : `${curW.sets}×${curW.reps} @ ${workWt} ${u} (${Math.round(curW.pct*100)}%)`}
+              <strong style="font-family:var(--font-serif);font-size:15.5px;">Day ${s.day}: ${liftName}</strong>
+              <div style="font-size:12px;color:var(--accent);font-weight:700;font-family:var(--font-mono);margin-top:2px;">
+                ${curW.w === 8 ? `Peak Test → ${workWt} ${u}` : `${curW.sets}×${curW.reps} @ ${workWt} ${u} (${Math.round(curW.pct*100)}%)`}
               </div>
             </div>
             <div style="display:flex;gap:5px;align-items:center;">
-              <button class="pill-btn xs sec" data-calc-plate="${workWt}" data-calc-name="${liftName}">PLATES</button>
-              <span class="tag-pill ${isDone ? "core" : ""}">${isDone ? "DONE" : "OPEN"}</span>
+              <button class="btn xs sec" data-calc-plate="${workWt}" data-calc-name="${liftName}">Plates</button>
+              <span class="tag-pill ${isDone ? "core" : ""}">${isDone ? "Done" : "Open"}</span>
             </div>
           </div>
-          <div style="font-size:11.5px;color:var(--text-muted);">${curW.note}</div>
+          <div style="font-size:12px;color:var(--text-muted);">${curW.note}</div>
           <div class="set-chips">
             ${setLabels.map((lbl, idx) => `
               <button class="set-chip ${savedSets[idx] ? "checked" : ""}" data-set-key="${key}" data-set-idx="${idx}" data-set-total="${curW.sets}">
@@ -1788,7 +1630,7 @@ button { cursor: pointer; border: none; background: none; }
           </div>
           ${prBtn}
           <div class="acc-list">
-            <strong style="font-size:10.5px;font-family:var(--font-mono);color:var(--text);">ACCESSORIES</strong>
+            <strong style="font-size:11px;font-family:var(--font-mono);color:var(--text);">ACCESSORIES</strong>
             ${s.acc.map(a => `<span>&bull; ${a}</span>`).join("")}
           </div>
         </div>`;
@@ -1798,21 +1640,21 @@ button { cursor: pointer; border: none; background: none; }
   // ===== PLATE CALCULATOR =====
   const PLATE_SPECS = {
     lbs: [
-      { w: 45, h: 66, wd: 18, bg: "#2563EB" }, { w: 35, h: 58, wd: 16, bg: "#CA8A04" },
-      { w: 25, h: 50, wd: 16, bg: "#16A34A" }, { w: 10, h: 40, wd: 13, bg: "#475569" },
-      { w: 5,  h: 34, wd: 12, bg: "#DC2626" }, { w: 2.5,h: 28, wd: 11, bg: "#9333EA" }
+      { w: 45, h: 66, wd: 18, bg: "#2B4C7E" }, { w: 35, h: 58, wd: 16, bg: "#B87314" },
+      { w: 25, h: 50, wd: 16, bg: "#3F6A4E" }, { w: 10, h: 40, wd: 13, bg: "#5C5852" },
+      { w: 5,  h: 34, wd: 12, bg: "#C84B31" }, { w: 2.5,h: 28, wd: 11, bg: "#7B5E7B" }
     ],
     kg: [
-      { w: 25, h: 68, wd: 18, bg: "#DC2626" }, { w: 20, h: 64, wd: 17, bg: "#2563EB" },
-      { w: 15, h: 56, wd: 16, bg: "#CA8A04" }, { w: 10, h: 48, wd: 15, bg: "#16A34A" },
-      { w: 5,  h: 38, wd: 13, bg: "#475569" }, { w: 2.5,h: 32, wd: 12, bg: "#9333EA" },
-      { w: 1.25,h: 26, wd: 11, bg: "#0EA5E9" }
+      { w: 25, h: 68, wd: 18, bg: "#C84B31" }, { w: 20, h: 64, wd: 17, bg: "#2B4C7E" },
+      { w: 15, h: 56, wd: 16, bg: "#B87314" }, { w: 10, h: 48, wd: 15, bg: "#3F6A4E" },
+      { w: 5,  h: 38, wd: 13, bg: "#5C5852" }, { w: 2.5,h: 32, wd: 12, bg: "#7B5E7B" },
+      { w: 1.25,h: 26, wd: 11, bg: "#4F7CAC" }
     ]
   };
 
   function openPlateCalc(targetWeight, title) {
     const u = state.iron.unit;
-    document.getElementById("plate-modal-title").textContent = `PLATES // ${(title || "BARBELL").toUpperCase()}`;
+    document.getElementById("plate-modal-title").textContent = `Plates — ${title || "Barbell"}`;
     document.getElementById("plate-target-input").value = targetWeight || (u === "kg" ? 100 : 225);
     document.getElementById("plate-bar-select").value = u === "kg" ? "20" : "45";
     renderPlateCalc();
@@ -1827,7 +1669,7 @@ button { cursor: pointer; border: none; background: none; }
 
     if (target <= barWt) {
       document.getElementById("plate-visual").innerHTML = `<div class="bar-sleeve"></div><div class="bar-collar"></div><div class="bar-shaft"></div><div class="bar-collar"></div><div class="bar-sleeve"></div>`;
-      document.getElementById("plate-breakdown").innerHTML = `<strong>EMPTY BAR ONLY (${barWt} ${u})</strong>`;
+      document.getElementById("plate-breakdown").innerHTML = `<strong>Empty Bar Only (${barWt} ${u})</strong>`;
       return;
     }
 
@@ -1848,26 +1690,26 @@ button { cursor: pointer; border: none; background: none; }
     const diff = Math.abs(target - loadedTotal);
 
     document.getElementById("plate-breakdown").innerHTML = `
-      <div><strong>PER SIDE:</strong> ${summary || "NONE"} (${u})</div>
-      <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">
-        BAR (${barWt}) + PLATES (${loadedTotal - barWt}) = <strong style="color:var(--accent);">${loadedTotal} ${u}</strong>
-        ${diff > 0.05 ? ` <span style="color:var(--warn);">(NEAREST LOADABLE)</span>` : ""}
+      <div><strong>Load Per Side:</strong> ${summary || "None"} (${u})</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
+        Bar (${barWt}) + Plates (${loadedTotal - barWt}) = <strong style="color:var(--accent);">${loadedTotal} ${u}</strong>
+        ${diff > 0.05 ? ` <span style="color:var(--warn);">(nearest loadable)</span>` : ""}
       </div>`;
   }
 
-  // ===== RENDER TAB 3: TELEMETRY =====
-  function renderTelemetry() {
+  // ===== RENDER TAB 3: OVERVIEW =====
+  function renderOverview() {
     const won = Object.values(state.days).filter(v => v === "won").length;
     const grace = Object.values(state.days).filter(v => v === "grace").length;
     document.getElementById("kpi-consistency").textContent = `${Math.min(100, overallConsistency())}%`;
-    document.getElementById("kpi-won-sub").textContent = `${won} complete · ${grace} grace`;
+    document.getElementById("kpi-won-sub").textContent = `${won} stamped · ${grace} grace`;
     document.getElementById("kpi-streak").textContent = `${state.streak}d`;
     document.getElementById("kpi-best-sub").textContent = `Best: ${Math.max(state.bestStreak || 0, state.streak)}d`;
     document.getElementById("kpi-iron").textContent = `${countIronSessions()}/32`;
     document.getElementById("kpi-protein").textContent = `${state.proteinHits || 0}`;
 
-    document.getElementById("grid-title").textContent = `${state.targetDays}-DAY MISSION MATRIX`;
-    document.getElementById("grid-summary").textContent = `${won} COMPLETE // DAY ${state.currentDay}/${state.targetDays}`;
+    document.getElementById("grid-title").textContent = `${state.targetDays}-Day Stamp Grid`;
+    document.getElementById("grid-summary").textContent = `${won} Done · Day ${state.currentDay}/${state.targetDays}`;
     let cells = "";
     for (let d = 1; d <= state.targetDays; d++) {
       const st = state.days[d] || "";
@@ -1877,32 +1719,32 @@ button { cursor: pointer; border: none; background: none; }
 
     const blurCls = document.getElementById("photo-blur-toggle").checked ? "blurred" : "";
     document.getElementById("photo-first").innerHTML = state.photos.first
-      ? `<img src="${state.photos.first}" class="${blurCls}" alt="Day 1"><span class="photo-lbl">DAY 01</span>`
-      : `<span style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);">DAY 01</span>`;
+      ? `<img src="${state.photos.first}" class="${blurCls}" alt="Day 1"><span class="photo-lbl">Day 1</span>`
+      : `<span style="font-size:12px;color:var(--text-muted);">Day 1</span>`;
     document.getElementById("photo-latest").innerHTML = state.photos.latest
-      ? `<img src="${state.photos.latest}" class="${blurCls}" alt="Latest"><span class="photo-lbl">LATEST</span>`
-      : `<span style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);">LATEST</span>`;
+      ? `<img src="${state.photos.latest}" class="${blurCls}" alt="Latest"><span class="photo-lbl">Latest</span>`
+      : `<span style="font-size:12px;color:var(--text-muted);">Latest</span>`;
 
     const jBox = document.getElementById("journal-history");
     if (!state.journal.length) {
-      jBox.innerHTML = `<div style="font-size:12px;font-family:var(--font-mono);color:var(--text-muted);">NO FIELD ENTRIES LOGGED YET.</div>`;
+      jBox.innerHTML = `<div style="font-size:13px;color:var(--text-muted);font-style:italic;">No daily memos saved yet.</div>`;
     } else {
-      jBox.innerHTML = state.journal.slice(0, 12).map(j => `
-        <div style="padding:9px 11px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);font-size:12px;">
-          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-weight:800;margin-bottom:3px;">
-            <span style="color:var(--accent);">[${j.mood}]</span><span style="color:var(--text-muted);">${j.date}</span>
+      jBox.innerHTML = state.journal.slice(0, 14).map(j => `
+        <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);font-size:13px;">
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;font-weight:700;margin-bottom:4px;">
+            <span style="color:var(--accent);">${j.mood}</span><span style="color:var(--text-muted);">${j.date}</span>
           </div>
-          <div style="color:var(--text-muted);">${j.text}</div>
+          <div>${j.text}</div>
         </div>`).join("");
     }
   }
 
-  // ===== RENDER TAB 4: SYSTEM VAULT =====
+  // ===== RENDER TAB 4: INDEX =====
   let vaultCat = "All";
-  function renderSystem() {
+  function renderIndex() {
     const cats = ["All", "Body", "Nutrition", "Mind", "Discipline", "Recovery"];
     document.getElementById("vault-cat-chips").innerHTML = cats.map(c =>
-      `<button class="chip ${vaultCat === c ? "active" : ""}" data-vcat="${c}">${c.toUpperCase()}</button>`
+      `<button class="chip ${vaultCat === c ? "active" : ""}" data-vcat="${c}">${c}</button>`
     ).join("");
     const activeIds = new Set(state.tasks.map(t => t.id));
     const items = VAULT_TASKS.filter(t => vaultCat === "All" || t.cat === vaultCat);
@@ -1911,41 +1753,37 @@ button { cursor: pointer; border: none; background: none; }
       return `
         <div class="vault-item">
           <div style="display:flex;justify-content:space-between;gap:6px;">
-            <strong style="font-size:12.5px;">${t.name}</strong>
-            <span class="tag-pill cat">${t.cat.toUpperCase()}</span>
+            <strong style="font-size:13px;">${t.name}</strong>
+            <span class="tag-pill">${t.cat}</span>
           </div>
-          <div style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);flex:1;">
-            ${t.stack.toUpperCase()} ${t.mins ? `// ${t.mins}M TIMER` : ""}
+          <div style="font-size:11.5px;color:var(--text-muted);flex:1;">
+            ${t.stack}${t.mins ? ` · ${t.mins}m timer` : ""}
           </div>
-          <button class="pill-btn sm ${on ? "" : "primary"}" data-vault-toggle="${t.id}">
-            ${on ? "REMOVE" : "+ ADD TO DAILY"}
+          <button class="btn sm ${on ? "" : "primary"}" data-vault-toggle="${t.id}">
+            ${on ? "Remove" : "+ Add to Daily"}
           </button>
         </div>`;
     }).join("");
   }
 
   function renderAll() {
-    renderProtocols();
-    renderIronPlan();
-    renderTelemetry();
-    renderSystem();
-    updateBackupUI();
+    renderDaily(); renderTraining(); renderOverview(); renderIndex(); updateBackupUI();
   }
 
-  // ===== MODALS: ADD/EDIT TASK & REST DAYS =====
+  // ===== ADD / EDIT HABIT & REST DAYS =====
   let editingTaskId = null;
   let draftDays = [...ALL_DOWS];
 
   function renderDraftDow() {
-    document.getElementById("nt-dow-grid").innerHTML = DOW_LABELS.map((lbl, idx) =>
-      `<button type="button" class="dow-btn ${draftDays.includes(idx) ? "on" : ""}" data-nt-dow="${idx}">${lbl.toUpperCase()}</button>`
+    document.getElementById("nt-dow-grid").innerHTML = DOW_SHORT.map((lbl, idx) =>
+      `<button type="button" class="dow-btn ${draftDays.includes(idx) ? "on" : ""}" data-nt-dow="${idx}">${lbl}</button>`
     ).join("");
   }
 
   function openTaskModal(task) {
     if (task) {
       editingTaskId = task.id;
-      document.getElementById("task-modal-title").textContent = "EDIT PROTOCOL";
+      document.getElementById("task-modal-title").textContent = "Edit Daily Habit";
       document.getElementById("nt-name").value = task.name;
       document.getElementById("nt-cat").value = task.cat;
       document.getElementById("nt-stack").value = task.stack;
@@ -1955,7 +1793,7 @@ button { cursor: pointer; border: none; background: none; }
       draftDays = Array.isArray(task.days) && task.days.length ? [...task.days] : [...ALL_DOWS];
     } else {
       editingTaskId = null;
-      document.getElementById("task-modal-title").textContent = "NEW PROTOCOL";
+      document.getElementById("task-modal-title").textContent = "New Daily Habit";
       document.getElementById("nt-name").value = "";
       document.getElementById("nt-cat").value = "Body";
       document.getElementById("nt-stack").value = "Morning";
@@ -1969,24 +1807,18 @@ button { cursor: pointer; border: none; background: none; }
   }
 
   function renderRestDaysModal() {
-    document.getElementById("rest-dow-grid").innerHTML = DOW_LABELS.map((lbl, idx) =>
-      `<button type="button" class="dow-btn ${(state.restDays || []).includes(idx) ? "on" : ""}" data-rest-dow="${idx}">${lbl.toUpperCase()}</button>`
+    document.getElementById("rest-dow-grid").innerHTML = DOW_SHORT.map((lbl, idx) =>
+      `<button type="button" class="dow-btn ${(state.restDays || []).includes(idx) ? "on" : ""}" data-rest-dow="${idx}">${lbl}</button>`
     ).join("");
-    const names = (state.restDays || []).map(d => DOW_LABELS[d].toUpperCase()).join(", ");
-    document.getElementById("rest-dow-summary").textContent = names ? `REST DAYS: ${names}` : "NO REST DAYS SCHEDULED.";
+    const names = (state.restDays || []).map(d => DOW_LONG[d]).join(", ");
+    document.getElementById("rest-dow-summary").textContent = names ? `Rest Days: ${names}` : "No rest days scheduled.";
   }
 
-  // ===== SAMPLE DATA & EXPORTS =====
-  function loadSampleData() {
-    const keepSkin = state.skin, keepTheme = state.theme, keepMode = state.mode;
-    state = defaultState();
-    state.skin = keepSkin; state.theme = keepTheme; state.mode = keepMode;
-    state.seenWelcome = true;
-    state.currentDay = 14;
-    state.streak = 11;
-    state.bestStreak = 11;
-    state.graceLeft = 2;
-    state.proteinHits = 10;
+  // ===== SAMPLE PLANNER & EXPORTS =====
+  function loadSamplePlanner() {
+    const km = state.mode, kt = state.theme;
+    state = defaultState(); state.mode = km; state.theme = kt; state.seenWelcome = true;
+    state.currentDay = 14; state.streak = 11; state.bestStreak = 11; state.graceLeft = 2; state.proteinHits = 10;
     for (let d = 1; d <= 13; d++) state.days[d] = d === 7 ? "grace" : "won";
     state.iron.maxes = { push: 205, legs: 275, upper: 135, pull: 345 };
     state.iron.week = 3;
@@ -1997,10 +1829,16 @@ button { cursor: pointer; border: none; background: none; }
       }
     }
     const tLog = getDayLog(dateKeyOffset(0));
-    tLog.macros = { protein: 130, cals: 1450, proHit: false };
-    state.journal = [{ date: dateKeyOffset(0), mood: "OPTIMAL", text: "Week 2 squats moved fast. Protein on track before 6 PM." }];
+    tLog.intention = "Stay consistent, hit protein early, and finish Week 3 Day 1.";
+    tLog.todos = [
+      { id: "td1", text: "Prep high-protein chicken & rice for 3 days", done: true },
+      { id: "td2", text: "Evening 30-min outdoor walk", done: false },
+      { id: "td3", text: "Read 10 pages before bed (no phone)", done: false }
+    ];
+    tLog.macros = { protein: 125, cals: 1380, proHit: false };
+    state.journal = [{ date: dateKeyOffset(0), mood: "Focused", text: "Week 2 squats moved cleanly. Morning routine felt calm and unhurried." }];
     saveState(false); applyAppearance(); renderAll();
-    showToast("SAMPLE TELEMETRY LOADED");
+    showToast("Sample planner loaded");
   }
 
   function downloadBlob(blob, filename) {
@@ -2040,71 +1878,71 @@ button { cursor: pointer; border: none; background: none; }
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     document.querySelectorAll(".mob-tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.mobTab)));
 
-    // Header + Skin & Theme Switcher
+    // Header
     document.getElementById("btn-sound").addEventListener("click", () => { state.sound = !state.sound; saveState(false); applyAppearance(); });
     document.getElementById("btn-mode-toggle").addEventListener("click", () => { state.mode = state.mode === "dark" ? "light" : "dark"; saveState(false); applyAppearance(); });
-
     const pop = document.getElementById("theme-popover");
     document.getElementById("btn-theme-menu").addEventListener("click", e => { e.stopPropagation(); pop.classList.toggle("open"); });
-
-    // Skin switching (works from both Header Popover & Welcome Modal)
-    document.addEventListener("click", e => {
-      const sk = e.target.closest("[data-skin-pick]");
-      if (sk) {
-        const nextSkin = sk.dataset.skinPick;
-        if (state.skin !== nextSkin && SKIN_CONFIG[nextSkin]) {
-          state.skin = nextSkin;
-          state.theme = SKIN_CONFIG[nextSkin].defaultTheme;
-          state.mode = SKIN_CONFIG[nextSkin].defaultMode || "dark";
-          saveState(false);
-          applyAppearance();
-          beep([520, 740], 0.08);
-          const labels = { orbital: "ORBITAL COCKPIT", biolab: "SOLARPUNK BIO-LAB", cyber: "CYBERPUNK TERMINAL", retro: "CASSETTE SCI-FI" };
-          showToast(`STYLE // ${labels[nextSkin]}`);
-        }
-        return;
-      }
-      if (!e.target.closest(".theme-wrap")) pop.classList.remove("open");
-    });
-
     document.getElementById("theme-options").addEventListener("click", e => {
       const b = e.target.closest("[data-theme-pick]"); if (!b) return;
       state.theme = b.dataset.themePick; saveState(false); applyAppearance(); pop.classList.remove("open");
     });
+    document.addEventListener("click", e => { if (!e.target.closest(".theme-wrap")) pop.classList.remove("open"); });
 
     // Modals
     document.getElementById("btn-open-welcome").addEventListener("click", () => openModal("modal-welcome"));
     document.getElementById("btn-welcome-fresh").addEventListener("click", () => { state.seenWelcome = true; saveState(false); closeModal("modal-welcome"); });
-    document.getElementById("btn-welcome-sample").addEventListener("click", () => { loadSampleData(); closeModal("modal-welcome"); });
+    document.getElementById("btn-welcome-sample").addEventListener("click", () => { loadSamplePlanner(); closeModal("modal-welcome"); });
     document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
     document.querySelectorAll(".modal-backdrop").forEach(bd => bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); }));
 
-    // Today / Yesterday
-    document.getElementById("btn-day-today").addEventListener("click", () => { activeDayOffset = 0; renderProtocols(); });
-    document.getElementById("btn-day-yday").addEventListener("click", () => { activeDayOffset = -1; renderProtocols(); });
-    document.getElementById("show-offday-toggle").addEventListener("change", renderProtocols);
+    // Daily Intention + Today/Yesterday
+    document.getElementById("daily-intention").addEventListener("input", e => {
+      getDayLog(currentDateKey()).intention = e.target.value; saveState(false);
+    });
+    document.getElementById("btn-day-today").addEventListener("click", () => { activeDayOffset = 0; renderDaily(); });
+    document.getElementById("btn-day-yday").addEventListener("click", () => { activeDayOffset = -1; renderDaily(); });
+    document.getElementById("show-offday-toggle").addEventListener("change", renderDaily);
+
+    // Daily To-Do Priorities
+    function addTodo() {
+      const inp = document.getElementById("new-todo-input");
+      const txt = inp.value.trim(); if (!txt) return;
+      getDayLog(currentDateKey()).todos.push({ id: "td" + Date.now(), text: txt, done: false });
+      inp.value = ""; saveState(true); renderDaily();
+    }
+    document.getElementById("btn-add-todo").addEventListener("click", addTodo);
+    document.getElementById("new-todo-input").addEventListener("keydown", e => { if (e.key === "Enter") addTodo(); });
+    document.getElementById("daily-todos").addEventListener("click", e => {
+      const log = getDayLog(currentDateKey());
+      const tg = e.target.closest("[data-todo-toggle]");
+      if (tg) {
+        const it = log.todos.find(x => x.id === tg.dataset.todoToggle);
+        if (it) { it.done = !it.done; if (it.done) chime([587], 0.08); saveState(true); renderDaily(); }
+        return;
+      }
+      const dl = e.target.closest("[data-todo-del]");
+      if (dl) { log.todos = log.todos.filter(x => x.id !== dl.dataset.todoDel); saveState(true); renderDaily(); }
+    });
 
     // Macros
     document.querySelectorAll("[data-pro]").forEach(b => b.addEventListener("click", () => {
-      const delta = parseInt(b.dataset.pro, 10);
       const log = getDayLog(currentDateKey());
-      log.macros.protein = Math.max(0, log.macros.protein + delta);
+      log.macros.protein = Math.max(0, log.macros.protein + parseInt(b.dataset.pro, 10));
       if (log.macros.protein >= state.macroTargets.protein && !log.macros.proHit) {
-        log.macros.proHit = true;
-        state.proteinHits = (state.proteinHits || 0) + 1;
-        beep([660, 880], 0.12);
-        showToast("PROTEIN TARGET REACHED");
-      } else { beep([440], 0.05); }
+        log.macros.proHit = true; state.proteinHits = (state.proteinHits || 0) + 1;
+        chime([587, 784], 0.12); showToast("Daily protein goal reached");
+      } else chime([440], 0.05);
       saveState(true); renderAll();
     }));
     document.querySelectorAll("[data-cal]").forEach(b => b.addEventListener("click", () => {
       const log = getDayLog(currentDateKey());
       log.macros.cals = Math.max(0, log.macros.cals + parseInt(b.dataset.cal, 10));
-      beep([400], 0.04); saveState(true); renderProtocols();
+      chime([415], 0.04); saveState(true); renderDaily();
     }));
     document.getElementById("btn-macro-reset").addEventListener("click", () => {
       getDayLog(currentDateKey()).macros = { protein: 0, cals: 0, proHit: false };
-      saveState(true); renderProtocols();
+      saveState(true); renderDaily();
     });
     document.getElementById("btn-macro-targets").addEventListener("click", () => {
       document.getElementById("mt-pro").value = state.macroTargets.protein;
@@ -2114,29 +1952,26 @@ button { cursor: pointer; border: none; background: none; }
     document.getElementById("btn-save-macros").addEventListener("click", () => {
       state.macroTargets.protein = Math.max(40, parseInt(document.getElementById("mt-pro").value, 10) || 180);
       state.macroTargets.cals = Math.max(1000, parseInt(document.getElementById("mt-cal").value, 10) || 2000);
-      saveState(true); renderProtocols(); closeModal("modal-macros");
-      showToast("FUEL TARGETS UPDATED");
+      saveState(true); renderDaily(); closeModal("modal-macros"); showToast("Nutrition targets saved");
     });
 
     // Rest Days & Presets
     document.getElementById("btn-open-restdays").addEventListener("click", () => { renderRestDaysModal(); openModal("modal-restdays"); });
     document.getElementById("rest-dow-grid").addEventListener("click", e => {
       const b = e.target.closest("[data-rest-dow]"); if (!b) return;
-      const d = parseInt(b.dataset.restDow, 10);
-      const cur = new Set(state.restDays || []);
+      const d = parseInt(b.dataset.restDow, 10), cur = new Set(state.restDays || []);
       if (cur.has(d)) cur.delete(d); else cur.add(d);
-      state.restDays = Array.from(cur).sort();
-      saveState(true); renderRestDaysModal(); renderProtocols();
+      state.restDays = Array.from(cur).sort(); saveState(true); renderRestDaysModal(); renderDaily();
     });
 
     document.getElementById("btn-open-presets").addEventListener("click", () => {
       document.getElementById("presets-list").innerHTML = PRESETS.map(p => `
         <div class="vault-item">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>${p.name}</strong><span class="tag-pill core">${p.days}D</span>
+            <strong>${p.name}</strong><span class="tag-pill core">${p.days} Days</span>
           </div>
-          <p style="margin:0;font-size:12px;color:var(--text-muted);">${p.desc}</p>
-          <button class="pill-btn sm primary" data-apply-preset="${p.id}">LOAD PRESET</button>
+          <p style="margin:0;font-size:12.5px;color:var(--text-muted);">${p.desc}</p>
+          <button class="btn sm primary" data-apply-preset="${p.id}">Apply Preset</button>
         </div>`).join("");
       openModal("modal-presets");
     });
@@ -2145,13 +1980,11 @@ button { cursor: pointer; border: none; background: none; }
       const p = PRESETS.find(x => x.id === b.dataset.applyPreset); if (!p) return;
       state.targetDays = p.days; state.ruleMode = p.rule;
       state.tasks = p.ids.map(id => { const v = VAULT_TASKS.find(x => x.id === id); return { ...v, days: [...v.days] }; });
-      saveState(true); renderAll(); closeModal("modal-presets");
-      showToast(`LOADED // ${p.name.toUpperCase()}`);
+      saveState(true); renderAll(); closeModal("modal-presets"); showToast(`Applied ${p.name}`);
     });
+    document.getElementById("rule-mode-select").addEventListener("change", e => { state.ruleMode = e.target.value; saveState(true); renderDaily(); });
 
-    document.getElementById("rule-mode-select").addEventListener("change", e => { state.ruleMode = e.target.value; saveState(true); renderProtocols(); });
-
-    // Add / Edit Task
+    // Add / Edit Habit
     document.getElementById("btn-add-task").addEventListener("click", () => openTaskModal(null));
     document.getElementById("nt-dow-grid").addEventListener("click", e => {
       const b = e.target.closest("[data-nt-dow]"); if (!b) return;
@@ -2162,72 +1995,65 @@ button { cursor: pointer; border: none; background: none; }
     });
     document.getElementById("btn-dow-all").addEventListener("click", () => { draftDays = [...ALL_DOWS]; renderDraftDow(); });
     document.getElementById("btn-dow-wkd").addEventListener("click", () => { draftDays = [1,2,3,4,5]; renderDraftDow(); });
-
     document.getElementById("btn-save-task").addEventListener("click", () => {
       const name = document.getElementById("nt-name").value.trim();
-      if (!name) { showToast("ENTER A PROTOCOL NAME"); return; }
+      if (!name) { showToast("Enter a habit name"); return; }
       const payload = {
-        name,
-        cat: document.getElementById("nt-cat").value,
-        stack: document.getElementById("nt-stack").value,
+        name, cat: document.getElementById("nt-cat").value, stack: document.getElementById("nt-stack").value,
         mins: Math.max(0, parseInt(document.getElementById("nt-mins").value, 10) || 0),
         target: Math.max(1, parseInt(document.getElementById("nt-target").value, 10) || 1),
-        core: document.getElementById("nt-core").checked,
-        days: [...draftDays]
+        core: document.getElementById("nt-core").checked, days: [...draftDays]
       };
       if (editingTaskId) {
         const idx = state.tasks.findIndex(x => x.id === editingTaskId);
         if (idx >= 0) { state.tasks[idx] = { ...state.tasks[idx], ...payload }; delete taskTimers[editingTaskId]; }
-        showToast("PROTOCOL UPDATED");
+        showToast("Habit updated");
       } else {
         state.tasks.push({ id: "t" + Date.now(), ...payload });
-        showToast("PROTOCOL ADDED");
+        showToast("Habit added");
       }
       saveState(true); renderAll(); closeModal("modal-task");
     });
 
-    // Stack Filter
+    // Stack Filter & Quick Timer
     document.querySelectorAll("[data-stack-filter]").forEach(b => b.addEventListener("click", () => {
       activeStackFilter = b.dataset.stackFilter;
       document.querySelectorAll("[data-stack-filter]").forEach(x => x.classList.toggle("active", x.dataset.stackFilter === activeStackFilter));
-      renderProtocols();
+      renderDaily();
     }));
-
-    // Quick Timer
     document.querySelectorAll("[data-qmin]").forEach(b => b.addEventListener("click", () => {
       const mins = parseInt(b.dataset.qmin, 10);
       qTimer.running = false; qTimer.totalSec = mins * 60; qTimer.remainingSec = mins * 60;
       document.getElementById("qtimer-clock").textContent = fmtClock(qTimer.remainingSec);
-      document.getElementById("btn-qtimer-toggle").textContent = "START";
+      document.getElementById("btn-qtimer-toggle").textContent = "Start";
       document.querySelectorAll("[data-qmin]").forEach(x => x.classList.toggle("active", x === b));
     }));
     document.getElementById("btn-qtimer-toggle").addEventListener("click", () => {
-      if (qTimer.running) { qTimer.running = false; document.getElementById("btn-qtimer-toggle").textContent = "RESUME"; }
-      else { qTimer.running = true; qTimer.endAt = Date.now() + qTimer.remainingSec * 1000; document.getElementById("btn-qtimer-toggle").textContent = "PAUSE"; }
+      if (qTimer.running) { qTimer.running = false; document.getElementById("btn-qtimer-toggle").textContent = "Resume"; }
+      else { qTimer.running = true; qTimer.endAt = Date.now() + qTimer.remainingSec * 1000; document.getElementById("btn-qtimer-toggle").textContent = "Pause"; }
     });
     document.getElementById("btn-qtimer-reset").addEventListener("click", () => {
       qTimer.running = false; qTimer.remainingSec = qTimer.totalSec;
       document.getElementById("qtimer-clock").textContent = fmtClock(qTimer.remainingSec);
-      document.getElementById("btn-qtimer-toggle").textContent = "START";
+      document.getElementById("btn-qtimer-toggle").textContent = "Start";
     });
 
-    // Task List Clicks
+    // Habit Clicks
     document.getElementById("today-tasks").addEventListener("click", e => {
       const log = getDayLog(currentDateKey());
       const tg = e.target.closest("[data-toggle-task]");
       if (tg) {
-        const tid = tg.dataset.toggleTask;
-        const t = state.tasks.find(x => x.id === tid); if (!t) return;
+        const tid = tg.dataset.toggleTask, t = state.tasks.find(x => x.id === tid); if (!t) return;
         const wasDone = (log.progress[tid] || 0) >= t.target;
         log.progress[tid] = wasDone ? 0 : t.target;
-        if (!wasDone) beep([540, 720], 0.09);
+        if (!wasDone) chime([523, 659], 0.09);
         saveState(true); renderAll(); return;
       }
       const inc = e.target.closest("[data-step-inc]");
       if (inc) {
         const tid = inc.dataset.stepInc, t = state.tasks.find(x => x.id === tid); if (!t) return;
         const cur = log.progress[tid] || 0;
-        if (cur < t.target) { log.progress[tid] = cur + 1; beep([480], 0.06); saveState(true); renderAll(); }
+        if (cur < t.target) { log.progress[tid] = cur + 1; chime([440], 0.05); saveState(true); renderAll(); }
         return;
       }
       const dec = e.target.closest("[data-step-dec]");
@@ -2240,62 +2066,52 @@ button { cursor: pointer; border: none; background: none; }
       if (ed) { const t = state.tasks.find(x => x.id === ed.dataset.editTask); if (t) openTaskModal(t); return; }
       const del = e.target.closest("[data-del-task]");
       if (del) { state.tasks = state.tasks.filter(x => x.id !== del.dataset.delTask); saveState(true); renderAll(); return; }
-
       const ttT = e.target.closest("[data-tt-toggle]");
       if (ttT) {
         const tm = taskTimers[ttT.dataset.ttToggle]; if (!tm) return;
         if (tm.running) tm.running = false; else { tm.running = true; tm.endAt = Date.now() + tm.remainingSec * 1000; }
-        renderProtocols(); return;
+        renderDaily(); return;
       }
       const ttP = e.target.closest("[data-tt-plus]");
       if (ttP) {
         const tm = taskTimers[ttP.dataset.ttPlus]; if (!tm) return;
-        tm.remainingSec += 60; if (tm.running) tm.endAt += 60000;
-        renderProtocols(); return;
+        tm.remainingSec += 60; if (tm.running) tm.endAt += 60000; renderDaily(); return;
       }
       const ttR = e.target.closest("[data-tt-reset]");
       if (ttR) {
         const tid = ttR.dataset.ttReset, item = state.tasks.find(x => x.id === tid);
         if (item && taskTimers[tid]) { taskTimers[tid].running = false; taskTimers[tid].remainingSec = item.mins * 60; }
-        renderProtocols(); return;
+        renderDaily(); return;
       }
     });
 
-    // Commit Day & Grace Day
+    // Stamp Day & Grace Day
     document.getElementById("btn-complete-day").addEventListener("click", () => {
       if (state.days[state.currentDay]) {
         state.currentDay = Math.min(state.targetDays, state.currentDay + 1);
-        saveState(true); renderAll();
-        showToast(`ADVANCED TO DAY ${String(state.currentDay).padStart(2,"0")}`);
-        return;
+        saveState(true); renderAll(); showToast(`Moved to Day ${state.currentDay}`); return;
       }
-      const dKey = currentDateKey(), dow = currentDow(), log = getDayLog(dKey);
-      const st = dayStats(dKey, dow);
+      const dKey = currentDateKey(), dow = currentDow(), log = getDayLog(dKey), st = dayStats(dKey, dow);
       const coreDone = state.tasks.filter(t => t.core && isTaskActiveForDay(t, dow).active).every(t => (log.progress[t.id] || 0) >= t.target);
       const passed = state.ruleMode === "strict" ? coreDone : (state.ruleMode === "80" ? st.pct >= 80 : st.pct >= 60);
       if (!passed) {
-        showToast(state.ruleMode === "strict" ? "STRICT MODE REQUIRES 100% CORE" : "REACH TARGET OR USE GRACE DAY");
+        showToast(state.ruleMode === "strict" ? "Strict 75 requires 100% Core habits" : "Hit your daily target or use a Grace Day");
         return;
       }
-      state.days[state.currentDay] = "won";
-      state.streak++;
+      state.days[state.currentDay] = "won"; state.streak++;
       state.bestStreak = Math.max(state.bestStreak || 0, state.streak);
-      beep([523, 659, 880], 0.14);
-      saveState(true); renderAll();
-      showToast(`DAY ${String(state.currentDay).padStart(2,"0")} COMMITTED`);
+      chime([523, 659, 784], 0.14); saveState(true); renderAll();
+      showToast(`Day ${state.currentDay} stamped complete`);
     });
-
     document.getElementById("btn-use-grace").addEventListener("click", () => {
-      if (state.graceLeft <= 0) { showToast("NO GRACE DAYS REMAINING"); return; }
-      if (state.days[state.currentDay]) { showToast("CURRENT DAY ALREADY LOGGED"); return; }
-      state.graceLeft--;
-      state.days[state.currentDay] = "grace";
-      saveState(true); renderAll();
-      showToast(`GRACE DAY APPLIED // STREAK PRESERVED`);
+      if (state.graceLeft <= 0) { showToast("No Grace Days left"); return; }
+      if (state.days[state.currentDay]) { showToast("Current day already logged"); return; }
+      state.graceLeft--; state.days[state.currentDay] = "grace";
+      saveState(true); renderAll(); showToast("Grace Day applied — streak preserved");
     });
 
     // Journal
-    let selectedMood = "OPTIMAL";
+    let selectedMood = "Focused";
     document.getElementById("mood-chips").addEventListener("click", e => {
       const b = e.target.closest("[data-mood]"); if (!b) return;
       selectedMood = b.dataset.mood;
@@ -2303,22 +2119,20 @@ button { cursor: pointer; border: none; background: none; }
     });
     document.getElementById("btn-save-journal").addEventListener("click", () => {
       const txt = document.getElementById("journal-text").value.trim();
-      if (!txt) { showToast("ENTER DEBRIEF NOTE FIRST"); return; }
+      if (!txt) { showToast("Write a short note first"); return; }
       state.journal.unshift({ date: currentDateKey(), mood: selectedMood, text: txt });
       document.getElementById("journal-text").value = "";
-      beep([580], 0.08); saveState(true); renderTelemetry();
-      showToast("FIELD NOTE ARCHIVED");
+      chime([587], 0.08); saveState(true); renderOverview(); showToast("Memo saved to archive");
     });
 
-    // Iron Plan
-    document.getElementById("iron-unit").addEventListener("change", e => { state.iron.unit = e.target.value; saveState(true); renderIronPlan(); });
-    document.getElementById("btn-open-plate-calc").addEventListener("click", () => openPlateCalc(state.iron.unit === "kg" ? 100 : 225, "BARBELL"));
+    // 8-Week Training
+    document.getElementById("iron-unit").addEventListener("change", e => { state.iron.unit = e.target.value; saveState(true); renderTraining(); });
+    document.getElementById("btn-open-plate-calc").addEventListener("click", () => openPlateCalc(state.iron.unit === "kg" ? 100 : 225, "Barbell"));
     document.getElementById("plate-target-input").addEventListener("input", renderPlateCalc);
     document.getElementById("plate-bar-select").addEventListener("change", renderPlateCalc);
-
     document.getElementById("iron-max-grid").addEventListener("change", e => {
       const sw = e.target.closest("[data-swap-slot]");
-      if (sw) { state.iron.lifts[sw.dataset.swapSlot] = sw.value; saveState(true); renderIronPlan(); showToast(`SWAPPED TO ${sw.value.toUpperCase()}`); }
+      if (sw) { state.iron.lifts[sw.dataset.swapSlot] = sw.value; saveState(true); renderTraining(); showToast(`Swapped to ${sw.value}`); }
     });
     document.getElementById("iron-max-grid").addEventListener("input", e => {
       const inp = e.target.closest("[data-max-slot]");
@@ -2326,14 +2140,13 @@ button { cursor: pointer; border: none; background: none; }
         const val = parseFloat(inp.value);
         if (val > 0) {
           const slot = inp.dataset.maxSlot, pos = inp.selectionStart, sy = window.scrollY;
-          state.iron.maxes[slot] = val; saveState(true); renderIronPlan();
+          state.iron.maxes[slot] = val; saveState(true); renderTraining();
           const ni = document.querySelector(`[data-max-slot="${slot}"]`);
           if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (err) {} }
           window.scrollTo(0, sy);
         }
       }
     });
-
     document.getElementById("btn-toggle-1rm-calc").addEventListener("click", () => {
       const box = document.getElementById("calc-1rm-box");
       box.style.display = box.style.display === "none" ? "block" : "none";
@@ -2342,64 +2155,54 @@ button { cursor: pointer; border: none; background: none; }
       const slot = document.getElementById("calc-lift").value;
       const wt = parseFloat(document.getElementById("calc-wt").value);
       const reps = parseInt(document.getElementById("calc-reps").value, 10);
-      if (!wt || !reps || reps < 1) { showToast("ENTER VALID WEIGHT & REPS"); return; }
+      if (!wt || !reps || reps < 1) { showToast("Enter valid weight & reps"); return; }
       const est = roundWeight(reps === 1 ? wt : wt * (1 + reps / 30), state.iron.unit);
       state.iron.maxes[slot] = est;
-      document.getElementById("calc-result").textContent = `EST 1RM: ${est} ${state.iron.unit}`;
-      saveState(true); renderIronPlan();
+      document.getElementById("calc-result").textContent = `Est. 1RM: ${est} ${state.iron.unit}`;
+      saveState(true); renderTraining();
     });
-
     document.getElementById("iron-week-tabs").addEventListener("click", e => {
       const b = e.target.closest("[data-iron-wk]"); if (!b) return;
-      state.iron.week = parseInt(b.dataset.ironWk, 10); saveState(false); renderIronPlan();
+      state.iron.week = parseInt(b.dataset.ironWk, 10); saveState(false); renderTraining();
     });
-
     function startRest(sec) {
       restTimer.remainingSec = sec; restTimer.running = true; restTimer.endAt = Date.now() + sec * 1000;
       document.getElementById("rest-clock").textContent = fmtClock(sec);
     }
     document.querySelectorAll("[data-rest]").forEach(b => b.addEventListener("click", () => startRest(parseInt(b.dataset.rest, 10))));
     document.getElementById("btn-rest-stop").addEventListener("click", () => { restTimer.running = false; restTimer.remainingSec = 90; document.getElementById("rest-clock").textContent = "01:30"; });
-
     document.getElementById("iron-days-grid").addEventListener("click", e => {
       const pc = e.target.closest("[data-calc-plate]");
       if (pc) { openPlateCalc(parseFloat(pc.dataset.calcPlate), pc.dataset.calcName); return; }
-
       const sc = e.target.closest("[data-set-key]");
       if (sc) {
         const key = sc.dataset.setKey, idx = parseInt(sc.dataset.setIdx, 10), total = parseInt(sc.dataset.setTotal, 10);
         const arr = state.iron.sets[key] ? [...state.iron.sets[key]] : Array(total).fill(false);
         arr[idx] = !arr[idx]; state.iron.sets[key] = arr;
-
         const allDone = arr.every(Boolean);
         if (arr[idx] && document.getElementById("rest-auto").checked && !allDone) startRest(90);
-        if (allDone) { state.iron.completedDays[key] = true; beep([540, 740, 960], 0.12); showToast("IRON SESSION LOGGED"); }
-        else { delete state.iron.completedDays[key]; if (arr[idx]) beep([480], 0.06); }
+        if (allDone) { state.iron.completedDays[key] = true; chime([523, 659, 784], 0.12); showToast("Training session logged"); }
+        else { delete state.iron.completedDays[key]; if (arr[idx]) chime([480], 0.05); }
         saveState(true); renderAll(); return;
       }
-
       const pr = e.target.closest("[data-log-pr]");
       if (pr) {
         const slot = pr.dataset.logPr, val = parseFloat(pr.dataset.prVal), name = state.iron.lifts[slot];
-        const entered = prompt(`LOG NEW ${name.toUpperCase()} 1RM (${state.iron.unit}):`, String(val));
-        const num = parseFloat(entered);
-        if (!num || num <= 0) return;
-        state.iron.maxes[slot] = num; beep([660, 880, 1100], 0.14);
-        saveState(true); renderIronPlan();
-        showToast(`NEW PR SAVED // ${name.toUpperCase()}: ${num} ${state.iron.unit}`);
+        const entered = prompt(`Log new ${name} 1RM (${state.iron.unit}):`, String(val));
+        const num = parseFloat(entered); if (!num || num <= 0) return;
+        state.iron.maxes[slot] = num; chime([523, 659, 784, 1046], 0.14);
+        saveState(true); renderTraining(); showToast(`New PR saved: ${name} ${num} ${state.iron.unit}`);
       }
     });
 
-    // Telemetry Grid & Photos
+    // Overview Grid & Photos
     document.getElementById("campaign-grid").addEventListener("click", e => {
       const tile = e.target.closest("[data-grid-day]"); if (!tile) return;
       const d = parseInt(tile.dataset.gridDay, 10), cur = state.days[d] || "";
-      if (!cur) state.days[d] = "won";
-      else if (cur === "won") state.days[d] = "grace";
-      else delete state.days[d];
+      if (!cur) state.days[d] = "won"; else if (cur === "won") state.days[d] = "grace"; else delete state.days[d];
       saveState(true); renderAll();
     });
-    document.getElementById("photo-blur-toggle").addEventListener("change", renderTelemetry);
+    document.getElementById("photo-blur-toggle").addEventListener("change", renderOverview);
     document.getElementById("photo-file").addEventListener("change", e => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
@@ -2412,18 +2215,16 @@ button { cursor: pointer; border: none; background: none; }
           c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
           const url = c.toDataURL("image/jpeg", 0.72);
           if (!state.photos.first) state.photos.first = url;
-          state.photos.latest = url;
-          saveState(true); renderTelemetry();
-          showToast("CHECK-IN PHOTO SAVED LOCALLY");
+          state.photos.latest = url; saveState(true); renderOverview(); showToast("Photo saved locally");
         };
         img.src = r.result;
       };
       r.readAsDataURL(f); e.target.value = "";
     });
-    document.getElementById("btn-clear-photos").addEventListener("click", () => { state.photos = { first: null, latest: null }; saveState(true); renderTelemetry(); });
+    document.getElementById("btn-clear-photos").addEventListener("click", () => { state.photos = { first: null, latest: null }; saveState(true); renderOverview(); });
 
-    // System Vault & Data
-    document.getElementById("vault-cat-chips").addEventListener("click", e => { const b = e.target.closest("[data-vcat]"); if (b) { vaultCat = b.dataset.vcat; renderSystem(); } });
+    // Index & Backup
+    document.getElementById("vault-cat-chips").addEventListener("click", e => { const b = e.target.closest("[data-vcat]"); if (b) { vaultCat = b.dataset.vcat; renderIndex(); } });
     document.getElementById("vault-grid").addEventListener("click", e => {
       const b = e.target.closest("[data-vault-toggle]"); if (!b) return;
       const id = b.dataset.vaultToggle;
@@ -2431,17 +2232,15 @@ button { cursor: pointer; border: none; background: none; }
       else { const it = VAULT_TASKS.find(v => v.id === id); if (it) state.tasks.push({ ...it, days: [...it.days] }); }
       saveState(true); renderAll();
     });
-
     document.getElementById("btn-pwa-install").addEventListener("click", async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null;
       document.getElementById("btn-pwa-install").style.display = "none";
     });
-
     document.getElementById("btn-exp-json").addEventListener("click", () => {
       state.editsSinceBackup = 0; state.lastBackupAt = Date.now(); saveState(false);
-      downloadBlob(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), "protocol75-backup.json");
-      showToast("JSON BACKUP EXPORTED");
+      downloadBlob(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), "hibi-techo-backup.json");
+      showToast("JSON backup exported");
     });
     document.getElementById("imp-json-file").addEventListener("change", e => {
       const f = e.target.files[0]; if (!f) return;
@@ -2450,35 +2249,34 @@ button { cursor: pointer; border: none; background: none; }
         try {
           localStorage.setItem(STORAGE_KEY, r.result); state = loadState();
           state.editsSinceBackup = 0; state.lastBackupAt = Date.now();
-          saveState(false); applyAppearance(); renderAll(); showToast("BACKUP RESTORED");
-        } catch (err) { showToast("INVALID JSON FILE"); }
+          saveState(false); applyAppearance(); renderAll(); showToast("Backup restored");
+        } catch (err) { showToast("Invalid JSON file"); }
       };
       r.readAsText(f); e.target.value = "";
     });
     document.getElementById("btn-exp-csv").addEventListener("click", () => {
       const rows = ["Day,Status"];
       for (let d = 1; d <= state.targetDays; d++) rows.push(`${d},${state.days[d] || "pending"}`);
-      downloadBlob(new Blob([rows.join("\n")], { type: "text/csv" }), "protocol75-log.csv");
-      showToast("CSV EXPORTED");
+      downloadBlob(new Blob([rows.join("\n")], { type: "text/csv" }), "hibi-techo-log.csv");
+      showToast("CSV exported");
     });
     document.getElementById("btn-exp-html").addEventListener("click", () => {
       let grid = "";
       for (let d = 1; d <= state.targetDays; d++) {
-        const st = state.days[d] === "won" ? "background:#111;color:#fff;" : "";
-        grid += `<div style="border:1px solid #888;padding:12px 0;text-align:center;font-weight:700;${st}">${d}</div>`;
+        const st = state.days[d] === "won" ? "background:#C84B31;color:#fff;border-color:#C84B31;" : "";
+        grid += `<div style="border:1px solid #bbb;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;font-weight:700;${st}">${d}</div>`;
       }
       const l = state.iron.lifts, m = state.iron.maxes;
-      const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>PROTOCOL-75 Wall Tracker</title></head><body style="font-family:monospace;padding:24px;"><h1>PROTOCOL-75 — ${state.targetDays}-DAY MATRIX</h1><p>${l.push}: ${m.push} | ${l.legs}: ${m.legs} | ${l.upper}: ${m.upper} | ${l.pull}: ${m.pull} (${state.iron.unit})</p><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:16px;">${grid}</div></body></html>`;
-      downloadBlob(new Blob([doc], { type: "text/html" }), "protocol75-wall-tracker.html");
-      showToast("WALL TRACKER DOWNLOADED");
+      const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hibi Techo Wall Sheet</title></head><body style="font-family:Georgia,serif;background:#FAF8F3;color:#1F1E1C;padding:28px;"><h1>Hibi Techo — ${state.targetDays}-Day Stamp Sheet</h1><p style="font-family:monospace;font-size:13px;">${l.push}: ${m.push} · ${l.legs}: ${m.legs} · ${l.upper}: ${m.upper} · ${l.pull}: ${m.pull} (${state.iron.unit})</p><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:10px;max-width:640px;margin-top:18px;">${grid}</div></body></html>`;
+      downloadBlob(new Blob([doc], { type: "text/html" }), "hibi-techo-wall-sheet.html");
+      showToast("Printable wall sheet downloaded");
     });
-
-    document.getElementById("btn-load-sample").addEventListener("click", loadSampleData);
+    document.getElementById("btn-load-sample").addEventListener("click", loadSamplePlanner);
     document.getElementById("btn-reset-all").addEventListener("click", () => {
-      if (!confirm("Wipe all local protocols, 8-week lifting logs, and macros?")) return;
-      const keepSkin = state.skin, keepTheme = state.theme, keepMode = state.mode;
-      state = defaultState(); state.skin = keepSkin; state.theme = keepTheme; state.mode = keepMode; state.seenWelcome = true;
-      saveState(false); applyAppearance(); renderAll(); showToast("SYSTEM WIPED");
+      if (!confirm("Reset all Hibi Techo pages, training logs, and macros?")) return;
+      const km = state.mode, kt = state.theme;
+      state = defaultState(); state.mode = km; state.theme = kt; state.seenWelcome = true;
+      saveState(false); applyAppearance(); renderAll(); showToast("Planner reset to blank");
     });
   });
 })();
