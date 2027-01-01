@@ -1268,6 +1268,134 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 }
 .pers-widget-chk input { accent-color: var(--accent); margin: 0; }
 
+
+/* ===== v2.3: VISION BOARD CUSTOMIZATION (BACKDROPS, ANGLES, POLAROID/PIN/CLEAN, WIDE) ===== */
+.vision-board-wrap {
+  margin-top: 14px;
+  border-radius: var(--radius);
+  padding: 18px 16px 22px;
+  border: 1px solid var(--border);
+  transition: background .2s ease, border-color .2s ease;
+}
+.vision-board-wrap[data-backdrop="grid"] {
+  background-color: transparent;
+  border-color: transparent;
+  padding: 4px 0 12px;
+}
+.vision-board-wrap[data-backdrop="cork"] {
+  background-color: #D2B289;
+  background-image:
+    radial-gradient(rgba(110, 74, 38, 0.22) 1.1px, transparent 1.1px),
+    radial-gradient(rgba(255, 240, 214, 0.28) 1px, transparent 1px);
+  background-size: 14px 14px, 21px 21px;
+  background-position: 0 0, 7px 7px;
+  border-color: #B49063;
+  box-shadow: inset 0 2px 12px rgba(70, 44, 18, 0.16);
+}
+.vision-board-wrap[data-backdrop="linen"] {
+  background-color: #F3EDE2;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(140, 128, 110, 0.06) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(140, 128, 110, 0.06) 0 1px, transparent 1px 4px);
+  border-color: #D8CFC0;
+}
+.vision-board-wrap[data-backdrop="dark"] {
+  background-color: #1A1917;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-color: #34312C;
+}
+[data-mode="dark"] .vision-board-wrap[data-backdrop="cork"] {
+  background-color: #5C462E;
+  border-color: #463522;
+}
+[data-mode="dark"] .vision-board-wrap[data-backdrop="linen"] {
+  background-color: #24221E;
+  border-color: #3A362F;
+}
+
+.vision-grid {
+  margin-top: 0 !important;
+  gap: 20px 18px !important;
+}
+
+/* Custom Tilt & Wide Hero Card */
+.vision-card {
+  transform: rotate(var(--v-rot, 0deg));
+  will-change: transform;
+}
+.vision-card:hover {
+  transform: rotate(var(--v-rot, 0deg)) translateY(-3px) scale(1.01) !important;
+  z-index: 4;
+}
+@media (min-width: 640px) {
+  .vision-card.is-wide {
+    grid-column: span 2;
+  }
+  .vision-card.is-wide .vision-img-wrap {
+    aspect-ratio: 16/9;
+  }
+}
+
+/* Card Styles: tape (default), polaroid, pin, clean */
+.vision-card[data-vstyle="clean"]::before { display: none; }
+.vision-card[data-vstyle="pin"]::before {
+  width: 14px; height: 14px; border-radius: 50%; top: -7px;
+  background: radial-gradient(circle at 35% 35%, #F28B74, var(--accent) 62%, #7D2616 100%);
+  border: 1.5px solid rgba(255,255,255,.55);
+  box-shadow: 0 2px 5px rgba(0,0,0,.32);
+  transform: translateX(-50%);
+}
+.vision-card[data-vstyle="polaroid"] {
+  background: #FFFFFF !important;
+  border: 1px solid #DFDAD0 !important;
+  border-radius: 3px !important;
+  padding: 10px 10px 16px !important;
+  box-shadow: 0 6px 16px rgba(24, 21, 18, 0.14) !important;
+  color: #1F1E1C !important;
+}
+.vision-card[data-vstyle="polaroid"]::before {
+  width: 52px; height: 13px; top: -7px; opacity: 0.78;
+}
+.vision-card[data-vstyle="polaroid"] .vision-img-wrap {
+  border-radius: 1px;
+  border: 1px solid rgba(0,0,0,.08);
+}
+.vision-card[data-vstyle="polaroid"] .vision-note {
+  color: #6B655D !important;
+}
+.vision-card[data-vstyle="polaroid"] .vision-title {
+  font-family: var(--font-serif);
+}
+[data-mode="dark"] .vision-card[data-vstyle="polaroid"] {
+  background: #F6F3EC !important;
+  color: #1F1E1C !important;
+}
+[data-mode="dark"] .vision-card[data-vstyle="polaroid"] .tag-pill {
+  background: #ECE7DC; color: #5E584F; border-color: #D7D0C2;
+}
+[data-mode="dark"] .vision-card[data-vstyle="polaroid"] .vis-prog-wrap {
+  background: #FAF8F3; border-color: #DDD6C8; color: #1F1E1C;
+}
+[data-mode="dark"] .vision-card[data-vstyle="polaroid"] .vis-log-chip,
+[data-mode="dark"] .vision-card[data-vstyle="polaroid"] .vis-add-input {
+  background: #FFFFFF !important; color: #1F1E1C !important; border-color: #D6CFC2 !important;
+}
+
+.vision-board-controls {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.vis-angle-row {
+  display: flex; align-items: center; gap: 10px; margin-top: 5px;
+}
+.vis-angle-row input[type="range"] {
+  flex: 1; accent-color: var(--accent); cursor: pointer;
+}
+.vis-angle-val {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+  color: var(--accent); min-width: 34px; text-align: right;
+}
+
 /* ===== MODALS & UNDO TOAST ===== */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 90; background: rgba(24, 22, 19, .55);
@@ -1862,10 +1990,22 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
       <div class="vision-toolbar">
         <div class="chip-row" id="vision-cat-chips"></div>
+        <div class="vision-board-controls">
+          <select id="vision-backdrop-select" class="select" style="padding:4px 8px;font-size:11.5px;font-weight:600;" title="Board surface">
+            <option value="grid">Surface: Grid Paper</option>
+            <option value="cork">Surface: Corkboard</option>
+            <option value="linen">Surface: Soft Linen</option>
+            <option value="dark">Surface: Dark Desk</option>
+          </select>
+          <button type="button" class="btn xs sec" id="btn-vis-shuffle-angles" title="Give cards a natural hand-pinned tilt">&#9861; Tilt Board</button>
+          <button type="button" class="btn xs" id="btn-vis-straighten" title="Snap all cards straight (0°)">Straighten</button>
+        </div>
       </div>
     </div>
 
-    <div class="vision-grid" id="vision-board-grid"></div>
+    <div class="vision-board-wrap" id="vision-board-wrap" data-backdrop="grid">
+      <div class="vision-grid" id="vision-board-grid"></div>
+    </div>
   </section>
 
   <!-- ===== TAB 4: INDEX, PERSONALIZATION, OFFLINE PDF & BACKUP ===== -->
@@ -2312,6 +2452,36 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           <input type="text" id="vis-unit" class="input" style="width:100%;margin-top:4px;" maxlength="20" placeholder="e.g. countries, books">
         </div>
       </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-size:12px;font-weight:700;">Card Style</label>
+          <select id="vis-style" class="select" style="width:100%;margin-top:4px;">
+            <option value="tape">Washi Tape Top</option>
+            <option value="polaroid">Polaroid Frame</option>
+            <option value="pin">Pushpin Tack</option>
+            <option value="clean">Clean Hairline</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Card Width</label>
+          <select id="vis-size" class="select" style="width:100%;margin-top:4px;">
+            <option value="normal">Standard</option>
+            <option value="wide">Wide Hero (2-Col)</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label style="font-size:12px;font-weight:700;">Card Angle / Tilt</label>
+          <button type="button" class="btn xs" id="btn-vis-angle-zero">Reset 0&deg;</button>
+        </div>
+        <div class="vis-angle-row">
+          <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);">-6&deg;</span>
+          <input type="range" id="vis-angle" min="-6" max="6" step="1" value="0">
+          <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);">+6&deg;</span>
+          <span class="vis-angle-val" id="vis-angle-val">0&deg;</span>
+        </div>
+      </div>
       <div>
         <label style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Card Paper Tint</label>
         <div class="wtint-row" id="vis-tint-row"></div>
@@ -2342,7 +2512,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v2.2</h2>
+      <h2>Welcome to Hibi Techo v2.3</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -2650,7 +2820,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       days: {},
       journal: [],
       photos: { first: null, latest: null },
-      vision2027: { word: "Momentum", motto: "Show up daily, build things that last, and enjoy the ride.", items: [] },
+      vision2027: { word: "Momentum", motto: "Show up daily, build things that last, and enjoy the ride.", backdrop: "grid", items: [] },
       proteinHits: 0,
       iron: {
         unit: "lbs", week: 1,
@@ -3444,11 +3614,17 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   let visionCatFilter = "All";
 
   function renderVisionBoard() {
-    const v = state.vision2027 || { word: "", motto: "", items: [] };
+    const v = state.vision2027 || { word: "", motto: "", backdrop: "grid", items: [] };
     const wInp = document.getElementById("vision-word-input");
     const mInp = document.getElementById("vision-motto-input");
     if (document.activeElement !== wInp) wInp.value = v.word || "";
     if (document.activeElement !== mInp) mInp.value = v.motto || "";
+
+    const bd = v.backdrop || "grid";
+    const bdSel = document.getElementById("vision-backdrop-select");
+    if (bdSel) bdSel.value = bd;
+    const bdWrap = document.getElementById("vision-board-wrap");
+    if (bdWrap) bdWrap.setAttribute("data-backdrop", bd);
 
     const items = v.items || [];
     const doneCount = items.filter(x => x.achieved).length;
@@ -3476,6 +3652,9 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       const unitStr = (it.unit || "").trim();
       const pct = target > 0 ? Math.min(100, Math.round((curCount / target) * 100)) : 0;
       const placeholder = unitStr ? `Add ${unitStr.replace(/ies$/i, "y").replace(/s$/i, "")}...` : "Add milestone...";
+      const angle = Number(it.angle) || 0;
+      const vstyle = it.style || "tape";
+      const isWide = it.size === "wide";
 
       const progHtml = target > 0 ? `
         <div class="vis-prog-wrap">
@@ -3499,7 +3678,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         </div>` : "";
 
       return `
-      <div class="vision-card ${it.achieved ? "achieved" : ""}" data-vtint="${it.tint || "auto"}">
+      <div class="vision-card ${it.achieved ? "achieved" : ""} ${isWide ? "is-wide" : ""}" data-vtint="${it.tint || "auto"}" data-vstyle="${vstyle}" style="--v-rot:${angle}deg;">
         ${it.img ? `<div class="vision-img-wrap"><img src="${it.img}" alt="${it.title}">${it.achieved ? `<span class="vision-done-seal">ACHIEVED</span>` : ""}</div>`
                  : (it.achieved ? `<span class="tag-pill core" style="align-self:flex-start;">&#10003; ACHIEVED</span>` : "")}
         <h3 class="vision-title">${it.title}</h3>
@@ -3511,6 +3690,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <span class="tag-pill">${it.quarter || "2027"}</span>
           </div>
           <div class="vision-actions">
+            ${visionCatFilter === "All" ? `
+              <button class="btn xs" data-vis-move="${it.id}" data-dir="-1" title="Move left">&lsaquo;</button>
+              <button class="btn xs" data-vis-move="${it.id}" data-dir="1" title="Move right">&rsaquo;</button>
+            ` : ""}
+            <button class="btn xs" data-vis-tilt="${it.id}" title="Cycle angle (${angle}°)">&#8635;</button>
             <button class="btn xs ${it.achieved ? "primary" : "sec"}" data-vis-done="${it.id}" title="Toggle Achieved">${it.achieved ? "&#10003;" : "Done"}</button>
             <button class="btn xs" data-vis-edit="${it.id}" title="Edit">&#9998;</button>
             <button class="btn xs" style="color:var(--text-muted);" data-vis-del="${it.id}" title="Remove">&times;</button>
@@ -3634,80 +3818,272 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     buildSinglePagePDF(s, `hibi-techo-${state.targetDays}-day-stamps.pdf`);
   }
 
-  function exportVisionBoardPDF() {
-    const v = state.vision2027 || { word: "Momentum", motto: "", items: [] };
-    const items = (v.items || []).slice(0, 10);
-    let s = "";
-    // Cream stationery background & fine grid
-    s += `0.98 0.973 0.953 rg 0 0 612 792 re f\n`;
-    s += `0.90 0.88 0.84 RG 0.35 w\n`;
-    for (let x = 36; x <= 576; x += 18) s += `${x} 36 m ${x} 756 l S\n`;
-    for (let y = 36; y <= 756; y += 18) s += `36 ${y} m 576 ${y} l S\n`;
-    s += `0.45 0.43 0.40 RG 0.8 w 36 36 540 720 re S\n`;
-
-    // Masthead
-    s += `0.78 0.29 0.19 rg BT /F3 22 Tf 52 722 Td (2027 Vision Board) Tj ET\n`;
-    const wordStr = v.word ? `Word of 2027: ${v.word}` : (state.notebookTitle || "Hibi Techo");
-    s += `0.15 0.14 0.13 rg BT /F2 11 Tf 320 726 Td (${pdfEsc(wordStr.slice(0, 34))}) Tj ET\n`;
-    if (v.motto) {
-      s += `0.40 0.38 0.35 rg BT /F1 9.5 Tf 52 702 Td (${pdfEsc(v.motto.slice(0, 86))}) Tj ET\n`;
-    }
-    const doneCount = (v.items || []).filter(x => x.achieved).length;
-    s += `0.45 0.43 0.40 rg BT /F1 8.5 Tf 52 686 Td (${doneCount} / ${(v.items || []).length} Achieved) Tj ET\n`;
-    s += `0.35 0.33 0.30 RG 0.8 w 52 678 m 560 678 l S\n`;
-
-    // 2-Column Card Grid (up to 10 cards)
-    const colW = 246, cardH = 114, gapX = 16, gapY = 12, startX = 52, startY = 552;
-    if (!items.length) {
-      s += `0.45 0.43 0.40 rg BT /F1 11 Tf 52 640 Td (No 2027 vision cards pinned yet.) Tj ET\n`;
-    } else {
-      items.forEach((it, idx) => {
-        const col = idx % 2, row = Math.floor(idx / 2);
-        const x = startX + col * (colW + gapX);
-        const y = startY - row * (cardH + gapY);
-
-        // Card fill & border
-        s += `1 0.992 0.976 rg ${x} ${y} ${colW} ${cardH} re f\n`;
-        if (it.achieved) s += `0.78 0.29 0.19 RG 1.1 w ${x} ${y} ${colW} ${cardH} re S\n`;
-        else s += `0.72 0.69 0.64 RG 0.7 w ${x} ${y} ${colW} ${cardH} re S\n`;
-
-        // Category + Quarter + Status kicker
-        const meta = `${it.cat || "Goal"} | ${it.quarter || "2027"}${it.achieved ? " | ACHIEVED" : ""}`;
-        s += `0.78 0.29 0.19 rg BT /F2 7.5 Tf ${x + 10} ${y + cardH - 16} Td (${pdfEsc(meta)}) Tj ET\n`;
-
-        // Title
-        s += `0.12 0.11 0.10 rg BT /F2 11 Tf ${x + 10} ${y + cardH - 32} Td (${pdfEsc((it.title || "").slice(0, 34))}) Tj ET\n`;
-
-        // Note (up to 2 lines)
-        const note = (it.note || "").replace(/\s+/g, " ").trim();
-        if (note) {
-          s += `0.38 0.36 0.33 rg BT /F1 8.5 Tf ${x + 10} ${y + cardH - 47} Td (${pdfEsc(note.slice(0, 44))}) Tj ET\n`;
-          if (note.length > 44) {
-            s += `0.38 0.36 0.33 rg BT /F1 8.5 Tf ${x + 10} ${y + cardH - 59} Td (${pdfEsc(note.slice(44, 88))}) Tj ET\n`;
-          }
-        }
-
-        // Progress tracker bar & logged items
-        const target = Math.max(0, parseInt(it.target, 10) || 0);
-        const entries = Array.isArray(it.entries) ? it.entries : [];
-        if (target > 0) {
-          const pct = Math.min(1, entries.length / target);
-          const frac = `Progress: ${entries.length} / ${target}${it.unit ? " " + it.unit : ""}`;
-          s += `0.15 0.14 0.13 rg BT /F2 8 Tf ${x + 10} ${y + 34} Td (${pdfEsc(frac.slice(0, 38))}) Tj ET\n`;
-          // Bar track + fill
-          const bw = colW - 20;
-          s += `0.92 0.90 0.86 rg ${x + 10} ${y + 23} ${bw} 6 re f\n`;
-          if (pct > 0) s += `0.78 0.29 0.19 rg ${x + 10} ${y + 23} ${(bw * pct).toFixed(1)} 6 re f\n`;
-          if (entries.length) {
-            s += `0.42 0.40 0.37 rg BT /F1 7.5 Tf ${x + 10} ${y + 10} Td (${pdfEsc(entries.join(", ").slice(0, 48))}) Tj ET\n`;
-          }
-        }
-      });
-    }
-
-    buildSinglePagePDF(s, "hibi-techo-2027-vision-board.pdf");
+  function strToAsciiBytes(str) {
+    const arr = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) arr[i] = str.charCodeAt(i) & 0xFF;
+    return arr;
   }
 
+  function dataUrlToJpegBytes(dataUrl) {
+    const b64 = dataUrl.split(",")[1] || "";
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function cropImageToJpeg(dataUrl, outW, outH) {
+    return new Promise((resolve) => {
+      if (!dataUrl) { resolve(null); return; }
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = outW; c.height = outH;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, outW, outH);
+          const scale = Math.max(outW / img.width, outH / img.height);
+          const sw = outW / scale, sh = outH / scale;
+          const sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+          const jpegUrl = c.toDataURL("image/jpeg", 0.84);
+          resolve({ bytes: dataUrlToJpegBytes(jpegUrl), width: outW, height: outH });
+        } catch (err) { resolve(null); }
+      };
+      img.onerror = () => resolve(null);
+      img.src = dataUrl;
+    });
+  }
+
+  function buildMultiPageImagePDF(pages, filename) {
+    const chunks = [];
+    let byteLen = 0;
+    const pushStr = (s) => { const b = strToAsciiBytes(s); chunks.push(b); byteLen += b.length; };
+    const pushBytes = (b) => { chunks.push(b); byteLen += b.length; };
+
+    pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    const offsets = [0]; // 1-indexed object offsets
+    let nextId = 1;
+
+    const writeStrObj = (body) => {
+      const id = nextId++;
+      offsets.push(byteLen);
+      pushStr(`${id} 0 obj\n${body}\nendobj\n`);
+      return id;
+    };
+
+    const writeImgObj = (imgData) => {
+      const id = nextId++;
+      offsets.push(byteLen);
+      pushStr(`${id} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgData.width} /Height ${imgData.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgData.bytes.length} >>\nstream\n`);
+      pushBytes(imgData.bytes);
+      pushStr(`\nendstream\nendobj\n`);
+      return id;
+    };
+
+    const f1 = writeStrObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+    const f2 = writeStrObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+    const f3 = writeStrObj("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>");
+
+    // Reserve IDs: we'll write image & content objects first, then page objects after we know pagesId
+    const pageMeta = [];
+    pages.forEach(pg => {
+      const xobjs = [];
+      (pg.images || []).forEach(im => {
+        const imId = writeImgObj(im);
+        xobjs.push(`/${im.name} ${imId} 0 R`);
+      });
+      const streamBytes = strToAsciiBytes(pg.stream);
+      const cId = nextId++;
+      offsets.push(byteLen);
+      pushStr(`${cId} 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`);
+      pushBytes(streamBytes);
+      pushStr(`\nendstream\nendobj\n`);
+      pageMeta.push({ cId, xobjs });
+    });
+
+    const firstPageId = nextId;
+    const pagesId = firstPageId + pageMeta.length;
+    const pageIds = [];
+    pageMeta.forEach(pm => {
+      const xobjStr = pm.xobjs.length ? ` /XObject << ${pm.xobjs.join(" ")} >>` : "";
+      const pId = writeStrObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R /F3 ${f3} 0 R >>${xobjStr} >> /Contents ${pm.cId} 0 R >>`);
+      pageIds.push(pId);
+    });
+
+    const actualPagesId = writeStrObj(`<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`);
+    const catalogId = writeStrObj(`<< /Type /Catalog /Pages ${actualPagesId} 0 R >>`);
+
+    const xrefOffset = byteLen;
+    pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+    for (let i = 1; i < offsets.length; i++) {
+      pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+    }
+    pushStr(`trailer\n<< /Size ${offsets.length} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+    downloadBlob(new Blob(chunks, { type: "application/pdf" }), filename);
+    showToast("2027 Vision Board PDF downloaded!");
+  }
+
+  async function exportVisionBoardPDF() {
+    const v = state.vision2027 || { word: "Momentum", motto: "", backdrop: "grid", items: [] };
+    const allItems = v.items || [];
+    const doneCount = allItems.filter(x => x.achieved).length;
+
+    const TINT_RGB = {
+      auto:      { bg: "1 0.992 0.976",      stroke: "0.78 0.75 0.70", dark: false },
+      sky:       { bg: "0.933 0.965 0.992",  stroke: "0.545 0.714 0.875", dark: false },
+      cream:     { bg: "1 0.976 0.863",      stroke: "0.847 0.749 0.471", dark: false },
+      parchment: { bg: "0.957 0.922 0.843",  stroke: "0.722 0.608 0.431", dark: false },
+      sage:      { bg: "0.925 0.957 0.933",  stroke: "0.533 0.682 0.576", dark: false },
+      blush:     { bg: "0.992 0.941 0.933",  stroke: "0.851 0.608 0.573", dark: false },
+      obsidian:  { bg: "0.118 0.110 0.102",  stroke: "0.784 0.294 0.192", dark: true }
+    };
+    const BD_RGB = {
+      grid:  { bg: "0.98 0.973 0.953", grid: "0.90 0.88 0.84", dark: false },
+      cork:  { bg: "0.847 0.737 0.588", grid: "0.76 0.64 0.49", dark: false },
+      linen: { bg: "0.953 0.929 0.886", grid: "0.88 0.85 0.80", dark: false },
+      dark:  { bg: "0.118 0.114 0.106", grid: "0.20 0.19 0.18", dark: true }
+    };
+    const bd = BD_RGB[v.backdrop || "grid"] || BD_RGB.grid;
+
+    // Pre-crop all photos to crisp 2x JPEG bytes (452x192 for 226x96 pt box)
+    const preparedImgs = await Promise.all(allItems.map(it => it.img ? cropImageToJpeg(it.img, 452, 192) : Promise.resolve(null)));
+
+    const perPage = 6;
+    const totalPages = Math.max(1, Math.ceil(allItems.length / perPage));
+    const pages = [];
+
+    for (let pIdx = 0; pIdx < totalPages; pIdx++) {
+      let s = "";
+      const pageImages = [];
+
+      // Page background + subtle grid
+      s += `${bd.bg} rg 0 0 612 792 re f\n`;
+      s += `${bd.grid} RG 0.35 w\n`;
+      for (let gx = 36; gx <= 576; gx += 18) s += `${gx} 36 m ${gx} 756 l S\n`;
+      for (let gy = 36; gy <= 756; gy += 18) s += `36 ${gy} m 576 ${gy} l S\n`;
+      s += `${bd.dark ? "0.40 0.38 0.35" : "0.45 0.43 0.40"} RG 0.8 w 36 36 540 720 re S\n`;
+
+      // Masthead
+      const headMain = bd.dark ? "0.94 0.91 0.87" : "0.15 0.14 0.13";
+      const headMuted = bd.dark ? "0.70 0.67 0.62" : "0.40 0.38 0.35";
+      s += `0.78 0.29 0.19 rg BT /F3 22 Tf 52 722 Td (2027 Vision Board${totalPages > 1 ? ` - Page ${pIdx + 1}/${totalPages}` : ""}) Tj ET\n`;
+      const wordStr = v.word ? `Word of 2027: ${v.word}` : (state.notebookTitle || "Hibi Techo");
+      s += `${headMain} rg BT /F2 11 Tf 345 726 Td (${pdfEsc(wordStr.slice(0, 32))}) Tj ET\n`;
+      if (v.motto) {
+        s += `${headMuted} rg BT /F1 9.5 Tf 52 702 Td (${pdfEsc(v.motto.slice(0, 86))}) Tj ET\n`;
+      }
+      s += `${headMuted} rg BT /F1 8.5 Tf 52 686 Td (${doneCount} / ${allItems.length} Achieved) Tj ET\n`;
+      s += `${bd.dark ? "0.35 0.33 0.30" : "0.35 0.33 0.30"} RG 0.8 w 52 678 m 560 678 l S\n`;
+
+      const slice = allItems.slice(pIdx * perPage, (pIdx + 1) * perPage);
+      if (!slice.length) {
+        s += `${headMuted} rg BT /F1 11 Tf 52 640 Td (No 2027 vision cards pinned yet.) Tj ET\n`;
+      } else {
+        const colW = 246, cardH = 192, gapX = 16, gapY = 16, startX = 52, startY = 472;
+        slice.forEach((it, idx) => {
+          const globalIdx = pIdx * perPage + idx;
+          const col = idx % 2, row = Math.floor(idx / 2);
+          const x = startX + col * (colW + gapX);
+          const y = startY - row * (cardH + gapY);
+          const cx = x + colW / 2, cy = y + cardH / 2;
+
+          const vstyle = it.style || "tape";
+          const tint = vstyle === "polaroid" ? { bg: "1 1 1", stroke: "0.82 0.80 0.76", dark: false } : (TINT_RGB[it.tint || "auto"] || TINT_RGB.auto);
+          const txtCol = tint.dark ? "0.95 0.92 0.88" : "0.12 0.11 0.10";
+          const subCol = tint.dark ? "0.74 0.70 0.65" : "0.38 0.36 0.33";
+
+          // Subtle rotation matching board angle (clamped to [-4, 4] deg for clean margins)
+          const deg = Math.max(-4, Math.min(4, Number(it.angle) || 0));
+          const rad = -deg * Math.PI / 180; // PDF Y-axis points up, invert CSS clockwise angle
+          const cos = Math.cos(rad), sin = Math.sin(rad);
+
+          s += `q\n`;
+          if (deg !== 0) {
+            const tx = cx - cx * cos + cy * sin;
+            const ty = cy - cx * sin - cy * cos;
+            s += `${cos.toFixed(5)} ${sin.toFixed(5)} ${(-sin).toFixed(5)} ${cos.toFixed(5)} ${tx.toFixed(2)} ${ty.toFixed(2)} cm\n`;
+          }
+
+          // Subtle drop shadow + Card fill & border
+          s += `0.15 0.13 0.11 rg 0.12 w\n`;
+          s += `${tint.bg} rg ${x} ${y} ${colW} ${cardH} re f\n`;
+          if (it.achieved) s += `0.78 0.29 0.19 RG 1.3 w ${x} ${y} ${colW} ${cardH} re S\n`;
+          else s += `${tint.stroke} RG 0.8 w ${x} ${y} ${colW} ${cardH} re S\n`;
+
+          // Top decor (Washi tape or Pushpin)
+          if (vstyle === "tape" || vstyle === "polaroid") {
+            s += `0.89 0.73 0.68 rg ${(cx - 26).toFixed(1)} ${(y + cardH - 5).toFixed(1)} 52 10 re f\n`;
+            s += `0.78 0.29 0.19 RG 0.5 w ${(cx - 26).toFixed(1)} ${(y + cardH - 5).toFixed(1)} 52 10 re S\n`;
+          } else if (vstyle === "pin") {
+            const pr = 5.5, pk = pr * 0.55228, px = cx, py = y + cardH;
+            s += `0.78 0.29 0.19 rg 1 1 1 RG 0.6 w ` +
+              `${px.toFixed(1)} ${(py + pr).toFixed(1)} m ` +
+              `${(px + pk).toFixed(1)} ${(py + pr).toFixed(1)} ${(px + pr).toFixed(1)} ${(py + pk).toFixed(1)} ${(px + pr).toFixed(1)} ${py.toFixed(1)} c ` +
+              `${(px + pr).toFixed(1)} ${(py - pk).toFixed(1)} ${(px + pk).toFixed(1)} ${(py - pr).toFixed(1)} ${px.toFixed(1)} ${(py - pr).toFixed(1)} c ` +
+              `${(px - pk).toFixed(1)} ${(py - pr).toFixed(1)} ${(px - pr).toFixed(1)} ${(py - pk).toFixed(1)} ${(px - pr).toFixed(1)} ${py.toFixed(1)} c ` +
+              `${(px - pr).toFixed(1)} ${(py + pk).toFixed(1)} ${(px - pk).toFixed(1)} ${(py + pr).toFixed(1)} ${px.toFixed(1)} ${(py + pr).toFixed(1)} c h B\n`;
+          }
+
+          // Photo (if present)
+          const imgObj = preparedImgs[globalIdx];
+          let cursorY = y + cardH - 18;
+          if (imgObj) {
+            const imName = `Im${pageImages.length}`;
+            pageImages.push({ name: imName, bytes: imgObj.bytes, width: imgObj.width, height: imgObj.height });
+            const imgW = colW - 20, imgH = 92;
+            const imgX = x + 10, imgY = y + cardH - 10 - imgH;
+            s += `q ${imgW} 0 0 ${imgH} ${imgX} ${imgY} cm /${imName} Do Q\n`;
+            s += `${tint.stroke} RG 0.45 w ${imgX} ${imgY} ${imgW} ${imgH} re S\n`;
+            cursorY = imgY - 12;
+          }
+
+          // Category + Quarter + Status kicker
+          const meta = `${it.cat || "Goal"} | ${it.quarter || "2027"}${it.achieved ? " | ACHIEVED" : ""}`;
+          s += `0.78 0.29 0.19 rg BT /F2 7.5 Tf ${x + 10} ${cursorY} Td (${pdfEsc(meta)}) Tj ET\n`;
+
+          // Title
+          cursorY -= 14;
+          s += `${txtCol} rg BT /F2 10.5 Tf ${x + 10} ${cursorY} Td (${pdfEsc((it.title || "").slice(0, 34))}) Tj ET\n`;
+
+          // Note
+          const note = (it.note || "").replace(/\s+/g, " ").trim();
+          const maxNoteLines = imgObj ? 2 : 4;
+          if (note) {
+            for (let ln = 0; ln < maxNoteLines; ln++) {
+              const part = note.slice(ln * 44, (ln + 1) * 44).trim();
+              if (!part) break;
+              cursorY -= 12;
+              if (cursorY < y + 40) break;
+              s += `${subCol} rg BT /F1 8 Tf ${x + 10} ${cursorY} Td (${pdfEsc(part)}) Tj ET\n`;
+            }
+          }
+
+          // Progress tracker bar & logged items
+          const target = Math.max(0, parseInt(it.target, 10) || 0);
+          const entries = Array.isArray(it.entries) ? it.entries : [];
+          if (target > 0) {
+            const pct = Math.min(1, entries.length / target);
+            const frac = `Progress: ${entries.length} / ${target}${it.unit ? " " + it.unit : ""}`;
+            s += `${txtCol} rg BT /F2 7.8 Tf ${x + 10} ${y + 28} Td (${pdfEsc(frac.slice(0, 38))}) Tj ET\n`;
+            const bw = colW - 20;
+            s += `${tint.dark ? "0.24 0.22 0.20" : "0.90 0.88 0.84"} rg ${x + 10} ${y + 18} ${bw} 5.5 re f\n`;
+            if (pct > 0) s += `0.78 0.29 0.19 rg ${x + 10} ${y + 18} ${(bw * pct).toFixed(1)} 5.5 re f\n`;
+            if (entries.length) {
+              s += `${subCol} rg BT /F1 7.2 Tf ${x + 10} ${y + 7} Td (${pdfEsc(entries.join(", ").slice(0, 48))}) Tj ET\n`;
+            }
+          }
+
+          s += `Q\n`;
+        });
+      }
+
+      pages.push({ stream: s, images: pageImages });
+    }
+
+    buildMultiPageImagePDF(pages, "hibi-techo-2027-vision-board.pdf");
+  }
 
   // ===== MODALS: ADD/EDIT HABIT, REST DAYS, PERSONALIZE =====
   let editingTaskId = null;
@@ -3903,11 +4279,12 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     state.vision2027 = {
       word: "Momentum",
       motto: "Stay consistent, travel light, and ship what I build.",
+      backdrop: "cork",
       items: [
-        { id: "vis1", title: "Visit 6 Countries in 2027", note: "Pack personal-item only and maximize miles & points.", cat: "Travel", quarter: "2027", tint: "sky", img: null, target: 6, unit: "countries", entries: ["Japan"], achieved: false },
-        { id: "vis2", title: "Read 12 Books in 2027", note: "10 pages every night before sleep, zero doomscrolling.", cat: "Creative", quarter: "2027", tint: "parchment", img: null, target: 12, unit: "books", entries: ["Dungeon Crawler Carl"], achieved: false },
-        { id: "vis3", title: "Complete 4 Strength Cycles", note: "Stay consistent on the 8-week progressive overload plan.", cat: "Fitness", quarter: "2027", tint: "sage", img: null, target: 4, unit: "cycles", entries: [], achieved: false },
-        { id: "vis4", title: "Grow Offline App Portfolio", note: "Polish and launch new no-subscription tools with clean UX.", cat: "Career", quarter: "2027", tint: "cream", img: null, target: 0, unit: "", entries: [], achieved: false }
+        { id: "vis1", title: "Visit 6 Countries in 2027", note: "Pack personal-item only and maximize miles & points.", cat: "Travel", quarter: "2027", tint: "sky", style: "pin", size: "normal", angle: -2, img: null, target: 6, unit: "countries", entries: ["Japan"], achieved: false },
+        { id: "vis2", title: "Read 12 Books in 2027", note: "10 pages every night before sleep, zero doomscrolling.", cat: "Creative", quarter: "2027", tint: "parchment", style: "tape", size: "normal", angle: 2, img: null, target: 12, unit: "books", entries: ["Dungeon Crawler Carl"], achieved: false },
+        { id: "vis3", title: "Complete 4 Strength Cycles", note: "Stay consistent on the 8-week progressive overload plan.", cat: "Fitness", quarter: "2027", tint: "sage", style: "tape", size: "normal", angle: -1, img: null, target: 4, unit: "cycles", entries: [], achieved: false },
+        { id: "vis4", title: "Grow Offline App Portfolio", note: "Polish and launch new no-subscription tools with clean UX.", cat: "Career", quarter: "2027", tint: "cream", style: "pin", size: "normal", angle: 3, img: null, target: 0, unit: "", entries: [], achieved: false }
       ]
     };
     activeDateKey = tKey;
@@ -4677,6 +5054,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         document.getElementById("vis-quarter").value = item.quarter || "2027";
         document.getElementById("vis-target").value = item.target || 0;
         document.getElementById("vis-unit").value = item.unit || "";
+        document.getElementById("vis-style").value = item.style || "tape";
+        document.getElementById("vis-size").value = item.size || "normal";
+        const ang = Number(item.angle) || 0;
+        document.getElementById("vis-angle").value = String(ang);
+        document.getElementById("vis-angle-val").textContent = `${ang > 0 ? "+" : ""}${ang}°`;
         draftVisionTint = item.tint || "auto";
         draftVisionImg = item.img || null;
       } else {
@@ -4688,6 +5070,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         document.getElementById("vis-quarter").value = "2027";
         document.getElementById("vis-target").value = 0;
         document.getElementById("vis-unit").value = "";
+        document.getElementById("vis-style").value = "tape";
+        document.getElementById("vis-size").value = "normal";
+        document.getElementById("vis-angle").value = "0";
+        document.getElementById("vis-angle-val").textContent = "0°";
         draftVisionTint = "cream";
         draftVisionImg = null;
       }
@@ -4701,6 +5087,42 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     });
     document.getElementById("vision-motto-input").addEventListener("input", e => {
       state.vision2027.motto = e.target.value; saveState(false);
+    });
+    document.getElementById("vision-backdrop-select").addEventListener("change", e => {
+      state.vision2027.backdrop = e.target.value; saveState(true); renderVisionBoard();
+    });
+    document.getElementById("vis-angle").addEventListener("input", e => {
+      const a = parseInt(e.target.value, 10) || 0;
+      document.getElementById("vis-angle-val").textContent = `${a > 0 ? "+" : ""}${a}°`;
+    });
+    document.getElementById("btn-vis-angle-zero").addEventListener("click", () => {
+      document.getElementById("vis-angle").value = "0";
+      document.getElementById("vis-angle-val").textContent = "0°";
+    });
+    document.getElementById("btn-vis-shuffle-angles").addEventListener("click", () => {
+      const items = state.vision2027.items || [];
+      if (!items.length) return;
+      const prev = items.map(x => Number(x.angle) || 0);
+      const angles = [-4, -3, -2, -1, 1, 2, 3, 4];
+      items.forEach((it, idx) => {
+        it.angle = angles[(idx * 3 + Math.floor(Math.random() * angles.length)) % angles.length];
+      });
+      chime([523, 659], 0.07); saveState(true); renderVisionBoard();
+      showToast("Tilted vision board cards", "Undo", () => {
+        items.forEach((it, idx) => { it.angle = prev[idx]; });
+        saveState(false); renderVisionBoard();
+      });
+    });
+    document.getElementById("btn-vis-straighten").addEventListener("click", () => {
+      const items = state.vision2027.items || [];
+      if (!items.length) return;
+      const prev = items.map(x => Number(x.angle) || 0);
+      items.forEach(it => { it.angle = 0; });
+      saveState(true); renderVisionBoard();
+      showToast("Straightened all cards", "Undo", () => {
+        items.forEach((it, idx) => { it.angle = prev[idx]; });
+        saveState(false); renderVisionBoard();
+      });
     });
     document.getElementById("btn-add-vision").addEventListener("click", () => openVisionModal(null));
     document.getElementById("vision-cat-chips").addEventListener("click", e => {
@@ -4742,6 +5164,9 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         quarter: document.getElementById("vis-quarter").value,
         target: Math.max(0, parseInt(document.getElementById("vis-target").value, 10) || 0),
         unit: document.getElementById("vis-unit").value.trim(),
+        style: document.getElementById("vis-style").value || "tape",
+        size: document.getElementById("vis-size").value || "normal",
+        angle: parseInt(document.getElementById("vis-angle").value, 10) || 0,
         tint: draftVisionTint,
         img: draftVisionImg
       };
@@ -4794,6 +5219,30 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             if (it.target > 0 && it.entries.length >= it.target) it.achieved = true;
             saveState(false); renderVisionBoard();
           });
+        }
+        return;
+      }
+      const mv = e.target.closest("[data-vis-move]");
+      if (mv) {
+        const idx = state.vision2027.items.findIndex(x => x.id === mv.dataset.visMove);
+        const dir = parseInt(mv.dataset.dir, 10);
+        const targetIdx = idx + dir;
+        if (idx >= 0 && targetIdx >= 0 && targetIdx < state.vision2027.items.length) {
+          const [moved] = state.vision2027.items.splice(idx, 1);
+          state.vision2027.items.splice(targetIdx, 0, moved);
+          saveState(true); renderVisionBoard();
+        }
+        return;
+      }
+      const tl = e.target.closest("[data-vis-tilt]");
+      if (tl) {
+        const it = state.vision2027.items.find(x => x.id === tl.dataset.visTilt);
+        if (it) {
+          const cycle = [0, -3, 3, -5, 5];
+          const cur = Number(it.angle) || 0;
+          const nextIdx = (cycle.indexOf(cur) + 1) % cycle.length;
+          it.angle = cycle[nextIdx];
+          chime([500], 0.04); saveState(true); renderVisionBoard();
         }
         return;
       }
