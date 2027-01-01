@@ -1319,15 +1319,49 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   gap: 20px 18px !important;
 }
 
-/* Custom Tilt & Wide Hero Card */
+/* Crisp Tilt (no GPU layer blur, no hover scale) & Wide Hero Card */
 .vision-card {
   transform: rotate(var(--v-rot, 0deg));
-  will-change: transform;
+  backface-visibility: visible;
 }
 .vision-card:hover {
-  transform: rotate(var(--v-rot, 0deg)) translateY(-3px) scale(1.01) !important;
+  transform: rotate(var(--v-rot, 0deg)) translateY(-2px) !important;
   z-index: 4;
 }
+
+/* Board Column Density */
+@media (min-width: 680px) {
+  .vision-grid[data-cols="2"] { grid-template-columns: repeat(2, 1fr) !important; }
+  .vision-grid[data-cols="3"] { grid-template-columns: repeat(3, 1fr) !important; }
+}
+
+/* Custom Tape / Pin Accent Colors */
+.vision-card[data-vtape="kraft"]::before { background: rgba(199, 168, 130, 0.72); border-color: rgba(140, 90, 43, 0.45); }
+.vision-card[data-vtape="gold"]::before  { background: rgba(226, 178, 72, 0.65);  border-color: rgba(184, 115, 20, 0.45); }
+.vision-card[data-vtape="sage"]::before  { background: rgba(116, 165, 132, 0.55); border-color: rgba(63, 106, 78, 0.45); }
+.vision-card[data-vtape="slate"]::before { background: rgba(75, 105, 148, 0.55);  border-color: rgba(43, 76, 126, 0.45); }
+.vision-card[data-vtape="blush"]::before { background: rgba(224, 146, 138, 0.60); border-color: rgba(184, 75, 65, 0.45); }
+.vision-card[data-vstyle="pin"][data-vtape="kraft"]::before { background: radial-gradient(circle at 35% 35%, #E3C7A3, #8C5A2B 65%, #523214 100%); }
+.vision-card[data-vstyle="pin"][data-vtape="gold"]::before  { background: radial-gradient(circle at 35% 35%, #FCE29A, #B87314 65%, #6E4207 100%); }
+.vision-card[data-vstyle="pin"][data-vtape="sage"]::before  { background: radial-gradient(circle at 35% 35%, #A7D4B6, #3F6A4E 65%, #203A29 100%); }
+.vision-card[data-vstyle="pin"][data-vtape="slate"]::before { background: radial-gradient(circle at 35% 35%, #9BBCE8, #2B4C7E 65%, #162A4A 100%); }
+.vision-card[data-vstyle="pin"][data-vtape="blush"]::before { background: radial-gradient(circle at 35% 35%, #F7C2BC, #C46A61 65%, #75342E 100%); }
+
+/* Photo Aspect Ratios & Fit/Crop */
+.vision-img-wrap[data-ratio="1:1"]  { aspect-ratio: 1 / 1 !important; }
+.vision-img-wrap[data-ratio="3:4"]  { aspect-ratio: 3 / 4 !important; }
+.vision-img-wrap[data-ratio="16:9"] { aspect-ratio: 16 / 9 !important; }
+.vision-img-wrap[data-fit="top"] img     { object-position: center top; }
+.vision-img-wrap[data-fit="bottom"] img  { object-position: center bottom; }
+.vision-img-wrap[data-fit="contain"] img { object-fit: contain; background: var(--surface-2); }
+
+/* Card Title Font Styles */
+.vision-card[data-vfont="sans"] .vision-title   { font-family: var(--font-sans); }
+.vision-card[data-vfont="mono"] .vision-title   { font-family: var(--font-mono); font-size: 14px; }
+.vision-card[data-vfont="italic"] .vision-title { font-family: var(--font-serif); font-style: italic; }
+
+/* Minimal Photo-First Card Mode */
+.vision-card.is-minimal .vision-meta-tags { display: none; }
 @media (min-width: 640px) {
   .vision-card.is-wide {
     grid-column: span 2;
@@ -1997,6 +2031,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <option value="linen">Surface: Soft Linen</option>
             <option value="dark">Surface: Dark Desk</option>
           </select>
+          <select id="vision-cols-select" class="select" style="padding:4px 8px;font-size:11.5px;font-weight:600;" title="Board columns">
+            <option value="auto">Cols: Auto</option>
+            <option value="2">Cols: 2</option>
+            <option value="3">Cols: 3</option>
+          </select>
           <button type="button" class="btn xs sec" id="btn-vis-shuffle-angles" title="Give cards a natural hand-pinned tilt">&#9861; Tilt Board</button>
           <button type="button" class="btn xs" id="btn-vis-straighten" title="Snap all cards straight (0°)">Straighten</button>
         </div>
@@ -2470,6 +2509,51 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           </select>
         </div>
       </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-size:12px;font-weight:700;">Tape / Pin Color</label>
+          <select id="vis-tape-color" class="select" style="width:100%;margin-top:4px;">
+            <option value="accent">Theme Accent</option>
+            <option value="kraft">Kraft Paper</option>
+            <option value="gold">Warm Gold</option>
+            <option value="sage">Sage Green</option>
+            <option value="slate">Indigo Slate</option>
+            <option value="blush">Dusty Blush</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Title Font</label>
+          <select id="vis-font" class="select" style="width:100%;margin-top:4px;">
+            <option value="serif">Editorial Serif</option>
+            <option value="italic">Italic Serif</option>
+            <option value="sans">Clean Sans</option>
+            <option value="mono">Typewriter Mono</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-size:12px;font-weight:700;">Photo Shape</label>
+          <select id="vis-ratio" class="select" style="width:100%;margin-top:4px;">
+            <option value="4:3">4:3 Classic</option>
+            <option value="1:1">1:1 Square</option>
+            <option value="16:9">16:9 Wide</option>
+            <option value="3:4">3:4 Portrait</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Photo Crop / Fit</label>
+          <select id="vis-fit" class="select" style="width:100%;margin-top:4px;">
+            <option value="center">Fill (Center)</option>
+            <option value="top">Fill (Top / Faces)</option>
+            <option value="bottom">Fill (Bottom)</option>
+            <option value="contain">Fit Full Photo</option>
+          </select>
+        </div>
+      </div>
+      <label style="font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="vis-minimal"> Minimal Aesthetic Mode (hide category &amp; quarter tags)
+      </label>
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <label style="font-size:12px;font-weight:700;">Card Angle / Tilt</label>
@@ -2512,7 +2596,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v2.3</h2>
+      <h2>Welcome to Hibi Techo v2.4</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -3625,6 +3709,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     if (bdSel) bdSel.value = bd;
     const bdWrap = document.getElementById("vision-board-wrap");
     if (bdWrap) bdWrap.setAttribute("data-backdrop", bd);
+    const cols = v.cols || "auto";
+    const colsSel = document.getElementById("vision-cols-select");
+    if (colsSel) colsSel.value = cols;
+    const vGridEl = document.getElementById("vision-board-grid");
+    if (vGridEl) vGridEl.setAttribute("data-cols", cols);
 
     const items = v.items || [];
     const doneCount = items.filter(x => x.achieved).length;
@@ -3654,6 +3743,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       const placeholder = unitStr ? `Add ${unitStr.replace(/ies$/i, "y").replace(/s$/i, "")}...` : "Add milestone...";
       const angle = Number(it.angle) || 0;
       const vstyle = it.style || "tape";
+      const vtape = it.tapeColor || "accent";
+      const vfont = it.font || "serif";
+      const vratio = it.ratio || "4:3";
+      const vfit = it.fit || "center";
+      const isMin = Boolean(it.minimal);
       const isWide = it.size === "wide";
 
       const progHtml = target > 0 ? `
@@ -3678,14 +3772,14 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         </div>` : "";
 
       return `
-      <div class="vision-card ${it.achieved ? "achieved" : ""} ${isWide ? "is-wide" : ""}" data-vtint="${it.tint || "auto"}" data-vstyle="${vstyle}" style="--v-rot:${angle}deg;">
-        ${it.img ? `<div class="vision-img-wrap"><img src="${it.img}" alt="${it.title}">${it.achieved ? `<span class="vision-done-seal">ACHIEVED</span>` : ""}</div>`
+      <div class="vision-card ${it.achieved ? "achieved" : ""} ${isWide ? "is-wide" : ""} ${isMin ? "is-minimal" : ""}" data-vtint="${it.tint || "auto"}" data-vstyle="${vstyle}" data-vtape="${vtape}" data-vfont="${vfont}" style="--v-rot:${angle}deg;">
+        ${it.img ? `<div class="vision-img-wrap" data-ratio="${vratio}" data-fit="${vfit}"><img src="${it.img}" alt="${it.title}">${it.achieved ? `<span class="vision-done-seal">ACHIEVED</span>` : ""}</div>`
                  : (it.achieved ? `<span class="tag-pill core" style="align-self:flex-start;">&#10003; ACHIEVED</span>` : "")}
         <h3 class="vision-title">${it.title}</h3>
         ${it.note ? `<p class="vision-note">${it.note}</p>` : ""}
         ${progHtml}
         <div class="vision-meta">
-          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <div class="vision-meta-tags" style="display:flex;gap:4px;flex-wrap:wrap;">
             <span class="tag-pill">${it.cat}</span>
             <span class="tag-pill">${it.quarter || "2027"}</span>
           </div>
@@ -3832,7 +3926,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     return bytes;
   }
 
-  function cropImageToJpeg(dataUrl, outW, outH) {
+  function cropImageToJpeg(dataUrl, outW, outH, fitMode) {
     return new Promise((resolve) => {
       if (!dataUrl) { resolve(null); return; }
       const img = new Image();
@@ -3841,13 +3935,22 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           const c = document.createElement("canvas");
           c.width = outW; c.height = outH;
           const ctx = c.getContext("2d");
-          ctx.fillStyle = "#FFFFFF";
+          ctx.fillStyle = "#F7F4EE";
           ctx.fillRect(0, 0, outW, outH);
-          const scale = Math.max(outW / img.width, outH / img.height);
-          const sw = outW / scale, sh = outH / scale;
-          const sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
-          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
-          const jpegUrl = c.toDataURL("image/jpeg", 0.84);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          if (fitMode === "contain") {
+            const scale = Math.min(outW / img.width, outH / img.height);
+            const dw = img.width * scale, dh = img.height * scale;
+            ctx.drawImage(img, (outW - dw) / 2, (outH - dh) / 2, dw, dh);
+          } else {
+            const scale = Math.max(outW / img.width, outH / img.height);
+            const sw = outW / scale, sh = outH / scale;
+            const sx = (img.width - sw) / 2;
+            const sy = fitMode === "top" ? 0 : (fitMode === "bottom" ? (img.height - sh) : (img.height - sh) / 2);
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+          }
+          const jpegUrl = c.toDataURL("image/jpeg", 0.90);
           resolve({ bytes: dataUrlToJpegBytes(jpegUrl), width: outW, height: outH });
         } catch (err) { resolve(null); }
       };
@@ -3947,8 +4050,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     };
     const bd = BD_RGB[v.backdrop || "grid"] || BD_RGB.grid;
 
-    // Pre-crop all photos to crisp 2x JPEG bytes (452x192 for 226x96 pt box)
-    const preparedImgs = await Promise.all(allItems.map(it => it.img ? cropImageToJpeg(it.img, 452, 192) : Promise.resolve(null)));
+    // Pre-crop all photos at 300 DPI (940x384 px for 226x92 pt box) for razor-sharp printing
+    const preparedImgs = await Promise.all(allItems.map(it => it.img ? cropImageToJpeg(it.img, 940, 384, it.fit || "center") : Promise.resolve(null)));
 
     const perPage = 6;
     const totalPages = Math.max(1, Math.ceil(allItems.length / perPage));
@@ -3994,17 +4097,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           const txtCol = tint.dark ? "0.95 0.92 0.88" : "0.12 0.11 0.10";
           const subCol = tint.dark ? "0.74 0.70 0.65" : "0.38 0.36 0.33";
 
-          // Subtle rotation matching board angle (clamped to [-4, 4] deg for clean margins)
-          const deg = Math.max(-4, Math.min(4, Number(it.angle) || 0));
-          const rad = -deg * Math.PI / 180; // PDF Y-axis points up, invert CSS clockwise angle
-          const cos = Math.cos(rad), sin = Math.sin(rad);
-
+          // Keep printed cards straight (0 deg) so 300 DPI photos & text print razor-sharp
           s += `q\n`;
-          if (deg !== 0) {
-            const tx = cx - cx * cos + cy * sin;
-            const ty = cy - cx * sin - cy * cos;
-            s += `${cos.toFixed(5)} ${sin.toFixed(5)} ${(-sin).toFixed(5)} ${cos.toFixed(5)} ${tx.toFixed(2)} ${ty.toFixed(2)} cm\n`;
-          }
 
           // Subtle drop shadow + Card fill & border
           s += `0.15 0.13 0.11 rg 0.12 w\n`;
@@ -5056,6 +5150,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         document.getElementById("vis-unit").value = item.unit || "";
         document.getElementById("vis-style").value = item.style || "tape";
         document.getElementById("vis-size").value = item.size || "normal";
+        document.getElementById("vis-tape-color").value = item.tapeColor || "accent";
+        document.getElementById("vis-font").value = item.font || "serif";
+        document.getElementById("vis-ratio").value = item.ratio || "4:3";
+        document.getElementById("vis-fit").value = item.fit || "center";
+        document.getElementById("vis-minimal").checked = Boolean(item.minimal);
         const ang = Number(item.angle) || 0;
         document.getElementById("vis-angle").value = String(ang);
         document.getElementById("vis-angle-val").textContent = `${ang > 0 ? "+" : ""}${ang}°`;
@@ -5072,6 +5171,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         document.getElementById("vis-unit").value = "";
         document.getElementById("vis-style").value = "tape";
         document.getElementById("vis-size").value = "normal";
+        document.getElementById("vis-tape-color").value = "accent";
+        document.getElementById("vis-font").value = "serif";
+        document.getElementById("vis-ratio").value = "4:3";
+        document.getElementById("vis-fit").value = "center";
+        document.getElementById("vis-minimal").checked = false;
         document.getElementById("vis-angle").value = "0";
         document.getElementById("vis-angle-val").textContent = "0°";
         draftVisionTint = "cream";
@@ -5090,6 +5194,9 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     });
     document.getElementById("vision-backdrop-select").addEventListener("change", e => {
       state.vision2027.backdrop = e.target.value; saveState(true); renderVisionBoard();
+    });
+    document.getElementById("vision-cols-select").addEventListener("change", e => {
+      state.vision2027.cols = e.target.value; saveState(true); renderVisionBoard();
     });
     document.getElementById("vis-angle").addEventListener("input", e => {
       const a = parseInt(e.target.value, 10) || 0;
@@ -5140,11 +5247,14 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         const img = new Image();
         img.onload = () => {
           const c = document.createElement("canvas");
-          const scale = Math.min(640 / img.width, 480 / img.height, 1);
+          const scale = Math.min(1200 / img.width, 900 / img.height, 1);
           c.width = Math.max(1, Math.round(img.width * scale));
           c.height = Math.max(1, Math.round(img.height * scale));
-          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-          draftVisionImg = c.toDataURL("image/jpeg", 0.74);
+          const ctx = c.getContext("2d");
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          draftVisionImg = c.toDataURL("image/jpeg", 0.86);
           updateVisionPhotoUI();
         };
         img.src = r.result;
@@ -5166,6 +5276,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         unit: document.getElementById("vis-unit").value.trim(),
         style: document.getElementById("vis-style").value || "tape",
         size: document.getElementById("vis-size").value || "normal",
+        tapeColor: document.getElementById("vis-tape-color").value || "accent",
+        font: document.getElementById("vis-font").value || "serif",
+        ratio: document.getElementById("vis-ratio").value || "4:3",
+        fit: document.getElementById("vis-fit").value || "center",
+        minimal: document.getElementById("vis-minimal").checked,
         angle: parseInt(document.getElementById("vis-angle").value, 10) || 0,
         tint: draftVisionTint,
         img: draftVisionImg
