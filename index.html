@@ -1099,6 +1099,175 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   border-bottom-right-radius: 16px;
 }
 
+
+/* ===== v2.0: 2027 VISION BOARD ===== */
+.mob-nav-grid { grid-template-columns: repeat(5, 1fr) !important; }
+.vision-hero {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.vision-word-row {
+  display: grid; grid-template-columns: 180px 1fr; gap: 10px; margin-top: 12px;
+}
+@media (max-width: 600px) { .vision-word-row { grid-template-columns: 1fr; } }
+.vision-word-box {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 9px 11px; display: flex; flex-direction: column; gap: 3px;
+}
+.vision-word-box label {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.vision-word-input {
+  border: none; background: transparent; font-family: var(--font-heading); font-size: 18px;
+  font-weight: 700; color: var(--accent); outline: none; width: 100%; padding: 0;
+}
+.vision-motto-input {
+  border: none; background: transparent; font-family: var(--font-serif); font-size: 14.5px;
+  font-style: italic; color: var(--text); outline: none; width: 100%; padding: 2px 0 0;
+}
+
+.vision-toolbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 12px;
+}
+.vision-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px; margin-top: 16px; align-items: start;
+}
+@media (max-width: 520px) { .vision-grid { grid-template-columns: 1fr; } }
+
+.vision-card {
+  position: relative;
+  background: var(--v-bg, var(--surface));
+  border: 1.5px solid var(--v-stroke, var(--border));
+  border-radius: 6px;
+  padding: 16px 14px 12px;
+  box-shadow: 0 4px 12px rgba(31, 30, 28, 0.07);
+  display: flex; flex-direction: column; gap: 8px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.vision-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.vision-card::before {
+  content: "";
+  position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
+  width: 58px; height: 15px; border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  pointer-events: none;
+}
+.vision-card[data-vtint="sky"]       { --v-bg: #EEF6FD; --v-stroke: #8BB6DF; }
+.vision-card[data-vtint="cream"]     { --v-bg: #FFF9DC; --v-stroke: #D8BF78; }
+.vision-card[data-vtint="parchment"] { --v-bg: #F4EBD7; --v-stroke: #B89B6E; }
+.vision-card[data-vtint="sage"]      { --v-bg: #ECF4EE; --v-stroke: #88AE93; }
+.vision-card[data-vtint="blush"]     { --v-bg: #FDF0EE; --v-stroke: #D99B92; }
+.vision-card[data-vtint="obsidian"]  { --v-bg: #1E1C1A; --v-stroke: #C84B31; color: #F2ECE2; }
+
+[data-mode="dark"] .vision-card[data-vtint="sky"]       { --v-bg: #172331; --v-stroke: #4D79A6; }
+[data-mode="dark"] .vision-card[data-vtint="cream"]     { --v-bg: #292417; --v-stroke: #8C7338; }
+[data-mode="dark"] .vision-card[data-vtint="parchment"] { --v-bg: #28221A; --v-stroke: #8B714A; }
+[data-mode="dark"] .vision-card[data-vtint="sage"]      { --v-bg: #18251D; --v-stroke: #4B7A5A; }
+[data-mode="dark"] .vision-card[data-vtint="blush"]     { --v-bg: #2B1C1B; --v-stroke: #9C5B53; }
+[data-mode="dark"] .vision-card[data-vtint="obsidian"]  { --v-bg: #121110; --v-stroke: #E06D53; }
+
+.vision-card.achieved {
+  border-color: var(--accent);
+}
+.vision-img-wrap {
+  width: 100%; aspect-ratio: 4/3; border-radius: 4px; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  background: var(--surface-2); position: relative;
+}
+.vision-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vision-done-seal {
+  position: absolute; top: 8px; right: 8px;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-text);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 800; letter-spacing: .04em;
+  box-shadow: 0 2px 6px rgba(0,0,0,.22);
+}
+.vision-title {
+  margin: 0; font-family: var(--font-heading); font-size: 15.5px; font-weight: 700; line-height: 1.25;
+}
+.vision-note {
+  margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; white-space: pre-wrap;
+}
+.vision-card[data-vtint="obsidian"] .vision-note { color: #BDB4A7; }
+.vision-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  padding-top: 6px; border-top: 1px dashed color-mix(in srgb, var(--border) 80%, transparent);
+  margin-top: auto;
+}
+.vision-actions { display: flex; gap: 4px; align-items: center; }
+
+
+/* ===== v2.1: VISION PROGRESS TRACKER & EXACT MACRO INPUTS ===== */
+.macro-exact-row {
+  display: flex; gap: 4px; align-items: center; margin-top: 2px;
+}
+.macro-exact-input {
+  flex: 1; min-width: 0; padding: 4px 7px !important; font-size: 12px !important;
+  font-family: var(--font-mono); font-weight: 700; background: var(--surface) !important;
+}
+@media (max-width: 580px) {
+  .macro-exact-input { font-size: 14px !important; padding: 5px 7px !important; }
+}
+
+.vis-prog-wrap {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 8px 9px; border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+}
+.vision-card[data-vtint="obsidian"] .vis-prog-wrap {
+  background: rgba(255,255,255,.05); border-color: #463F39;
+}
+.vis-prog-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+}
+.vis-prog-frac { color: var(--accent); font-weight: 800; }
+.vis-log-chips {
+  display: flex; gap: 5px; flex-wrap: wrap; align-items: center;
+}
+.vis-log-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 11px; font-weight: 600; color: var(--text);
+}
+.vision-card[data-vtint="obsidian"] .vis-log-chip {
+  background: #2A2724; border-color: #4B443E; color: #F2ECE2;
+}
+.vis-log-chip button {
+  font-size: 12px; line-height: 1; color: var(--text-muted); padding: 0 1px;
+}
+.vis-log-chip button:hover { color: var(--danger); }
+.vis-add-row {
+  display: flex; gap: 4px; align-items: center; margin-top: 2px;
+}
+.vis-add-input {
+  flex: 1; min-width: 0; padding: 4px 8px !important; font-size: 12px !important;
+  background: var(--surface) !important;
+}
+.vision-card[data-vtint="obsidian"] .vis-add-input {
+  background: #2A2724 !important; border-color: #463F39 !important; color: #F2ECE2 !important;
+}
+
+
+/* ===== v2.2: HIDE/SHOW DAILY WIDGETS ===== */
+.daily-widget.w-hidden { display: none !important; }
+.pers-widget-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 5px;
+}
+@media (max-width: 440px) { .pers-widget-grid { grid-template-columns: 1fr; } }
+.pers-widget-chk {
+  display: flex; align-items: center; gap: 7px; padding: 6px 9px;
+  border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.pers-widget-chk input { accent-color: var(--accent); margin: 0; }
+
 /* ===== MODALS & UNDO TOAST ===== */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 90; background: rgba(24, 22, 19, .55);
@@ -1220,6 +1389,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   <button class="tab-btn active" data-tab="daily">Daily Page</button>
   <button class="tab-btn" data-tab="training">8-Week Training</button>
   <button class="tab-btn" data-tab="overview">Monthly &amp; 75-Day</button>
+  <button class="tab-btn" data-tab="vision">2027 Vision</button>
   <button class="tab-btn" data-tab="index">
     Index &amp; Print
     <span class="backup-dot" id="backup-dot-desk" title="Backup recommended"></span>
@@ -1388,6 +1558,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
                 <button class="btn xs primary" data-pro="40">+40g</button>
                 <button class="btn xs" data-pro="-10">&minus;10</button>
               </div>
+              <div class="macro-exact-row">
+                <input type="number" id="exact-pro-input" class="input macro-exact-input" min="0" max="1000" step="1" placeholder="Exact g">
+                <button type="button" class="btn xs primary" id="btn-exact-pro-add" title="Add exact grams">+ Add</button>
+                <button type="button" class="btn xs" id="btn-exact-pro-set" title="Set total grams to this number">Set</button>
+              </div>
             </div>
             <div class="macro-box">
               <div class="macro-head">
@@ -1400,6 +1575,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
                 <button class="btn xs sec" data-cal="250">+250</button>
                 <button class="btn xs sec" data-cal="500">+500</button>
                 <button class="btn xs" data-cal="-100">&minus;100</button>
+              </div>
+              <div class="macro-exact-row">
+                <input type="number" id="exact-cal-input" class="input macro-exact-input" min="0" max="15000" step="1" placeholder="Exact kcal">
+                <button type="button" class="btn xs sec" id="btn-exact-cal-add" title="Add exact calories">+ Add</button>
+                <button type="button" class="btn xs" id="btn-exact-cal-set" title="Set total calories to this number">Set</button>
               </div>
             </div>
           </div>
@@ -1653,6 +1833,41 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     </div>
   </section>
 
+  <!-- ===== TAB: 2027 VISION BOARD ===== -->
+  <section id="tab-vision" class="panel">
+    <div class="card">
+      <div class="vision-hero">
+        <div>
+          <div class="card-kicker">2027 NORTH STAR</div>
+          <h2 class="card-title">2027 Vision Board</h2>
+          <p class="card-sub">Pin photos, milestones, and focus notes for the year. Stored 100% offline on this device.</p>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <span class="tag-pill core" id="vision-progress-pill">0 / 0 Achieved</span>
+          <button class="btn sm sec" id="btn-pdf-vision" title="Download printable 2027 Vision Board PDF">PDF</button>
+          <button class="btn sm primary" id="btn-add-vision">+ Pin Vision</button>
+        </div>
+      </div>
+
+      <div class="vision-word-row">
+        <div class="vision-word-box">
+          <label for="vision-word-input">2027 Word of the Year</label>
+          <input type="text" id="vision-word-input" class="vision-word-input" maxlength="24" placeholder="Momentum">
+        </div>
+        <div class="vision-word-box">
+          <label for="vision-motto-input">2027 North Star Motto</label>
+          <input type="text" id="vision-motto-input" class="vision-motto-input" maxlength="100" placeholder="Write the theme or promise guiding your 2027...">
+        </div>
+      </div>
+
+      <div class="vision-toolbar">
+        <div class="chip-row" id="vision-cat-chips"></div>
+      </div>
+    </div>
+
+    <div class="vision-grid" id="vision-board-grid"></div>
+  </section>
+
   <!-- ===== TAB 4: INDEX, PERSONALIZATION, OFFLINE PDF & BACKUP ===== -->
   <section id="tab-index" class="panel">
     <div class="card">
@@ -1678,6 +1893,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
           <button class="btn sm primary" id="btn-pdf-daily">Download Daily Techo PDF</button>
           <button class="btn sm sec" id="btn-pdf-grid">Download Stamp Sheet PDF</button>
+          <button class="btn sm sec" id="btn-pdf-vision-idx">Download 2027 Vision PDF</button>
           <button class="btn sm" id="btn-exp-html">Printable HTML Sheet</button>
         </div>
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1781,6 +1997,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <option value="100">100 Days</option>
           </select>
         </div>
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:700;">Visible Daily Page Widgets</label>
+        <div class="pers-widget-grid" id="pers-widgets-grid"></div>
       </div>
     </div>
     <div class="modal-foot">
@@ -2043,11 +2263,86 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   </div>
 </div>
 
+<!-- Add / Edit 2027 Vision Modal -->
+<div class="modal-backdrop" id="modal-vision">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-head">
+      <h2 id="vision-modal-title">Pin to 2027 Vision Board</h2>
+      <button class="btn sm" data-close="modal-vision">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <label style="font-size:12px;font-weight:700;">Title / Milestone</label>
+        <input type="text" id="vis-title" class="input" style="width:100%;margin-top:4px;" maxlength="60" placeholder="e.g. Run a sub-25 5K or Spring trip abroad">
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:700;">Why it matters / Details (optional)</label>
+        <textarea id="vis-note" class="textarea" rows="3" style="width:100%;margin-top:4px;" placeholder="Add a short note, target metric, or reminder..."></textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-size:12px;font-weight:700;">Category</label>
+          <select id="vis-cat" class="select" style="width:100%;margin-top:4px;">
+            <option value="Fitness">Fitness &amp; Health</option>
+            <option value="Travel">Travel &amp; Adventure</option>
+            <option value="Career">Career &amp; Projects</option>
+            <option value="Finance">Finance</option>
+            <option value="Lifestyle">Lifestyle</option>
+            <option value="Creative">Creative &amp; Learning</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Target Quarter</label>
+          <select id="vis-quarter" class="select" style="width:100%;margin-top:4px;">
+            <option value="2027">All 2027</option>
+            <option value="Q1">Q1 (Jan–Mar)</option>
+            <option value="Q2">Q2 (Apr–Jun)</option>
+            <option value="Q3">Q3 (Jul–Sep)</option>
+            <option value="Q4">Q4 (Oct–Dec)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-size:12px;font-weight:700;">Progress Goal Target (0 = none)</label>
+          <input type="number" id="vis-target" class="input" style="width:100%;margin-top:4px;" min="0" max="999" value="0" placeholder="e.g. 6">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Unit Label (optional)</label>
+          <input type="text" id="vis-unit" class="input" style="width:100%;margin-top:4px;" maxlength="20" placeholder="e.g. countries, books">
+        </div>
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Card Paper Tint</label>
+        <div class="wtint-row" id="vis-tint-row"></div>
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Photo (optional, compressed locally)</label>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <label class="btn sm sec" style="cursor:pointer;">
+            Choose Photo
+            <input type="file" id="vis-photo-file" accept="image/*" style="display:none;">
+          </label>
+          <button type="button" class="btn sm" id="btn-vis-clear-img" style="display:none;">Remove Photo</button>
+          <span id="vis-photo-status" style="font-size:11.5px;color:var(--text-muted);">No photo selected</span>
+        </div>
+        <div id="vis-photo-preview" style="display:none;margin-top:8px;border-radius:5px;overflow:hidden;max-height:160px;border:1px solid var(--border);">
+          <img id="vis-photo-img" src="" alt="Preview" style="width:100%;height:150px;object-fit:cover;display:block;">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="modal-vision">Cancel</button>
+      <button class="btn primary" id="btn-save-vision">Save to Board</button>
+    </div>
+  </div>
+</div>
+
 <!-- Welcome Modal -->
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v1.9.1</h2>
+      <h2>Welcome to Hibi Techo v2.2</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -2082,6 +2377,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     <button class="mob-tab-btn" data-mob-tab="overview">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
       <span>Monthly</span>
+    </button>
+    <button class="mob-tab-btn" data-mob-tab="vision">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+      <span>2027</span>
     </button>
     <button class="mob-tab-btn" data-mob-tab="index">
       <span class="backup-dot" id="backup-dot-mob" style="top:4px;right:14px;"></span>
@@ -2345,11 +2644,13 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       customTemplates: [], // { id, name, schedule:{} }
       customStickers: [],  // { id, label, img }
       defaultWidgetShapes: {}, // widgetId -> { shape, tint }
+      hiddenWidgets: [],       // array of hidden daily widget IDs
       dailyLogs: {},       // dateKey -> { intention, highlight, todos, progress, macros, schedule }
       tasks: VAULT_TASKS.slice(0, 5).map(t => ({ ...t, days: [...t.days] })),
       days: {},
       journal: [],
       photos: { first: null, latest: null },
+      vision2027: { word: "Momentum", motto: "Show up daily, build things that last, and enjoy the ride.", items: [] },
       proteinHits: 0,
       iron: {
         unit: "lbs", week: 1,
@@ -2376,9 +2677,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         customTemplates: Array.isArray(p.customTemplates) ? p.customTemplates : [],
         customStickers: Array.isArray(p.customStickers) ? p.customStickers : [],
         defaultWidgetShapes: (p.defaultWidgetShapes && typeof p.defaultWidgetShapes === 'object') ? p.defaultWidgetShapes : {},
+        hiddenWidgets: Array.isArray(p.hiddenWidgets) ? p.hiddenWidgets : [],
         macroTargets: { ...b.macroTargets, ...(p.macroTargets || {}) },
         weeklyReview: { ...b.weeklyReview, ...(p.weeklyReview || {}) },
         photos: { ...b.photos, ...(p.photos || {}) },
+        vision2027: { ...b.vision2027, ...(p.vision2027 || {}), items: Array.isArray(p.vision2027 && p.vision2027.items) ? p.vision2027.items : [] },
         dailyLogs: p.dailyLogs || {},
         iron: {
           ...b.iron, ...(p.iron || {}),
@@ -3135,8 +3438,90 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     }).join("");
   }
 
+
+  // ===== RENDER TAB: 2027 VISION BOARD =====
+  const VISION_CATS = ["All", "Fitness", "Travel", "Career", "Finance", "Lifestyle", "Creative"];
+  let visionCatFilter = "All";
+
+  function renderVisionBoard() {
+    const v = state.vision2027 || { word: "", motto: "", items: [] };
+    const wInp = document.getElementById("vision-word-input");
+    const mInp = document.getElementById("vision-motto-input");
+    if (document.activeElement !== wInp) wInp.value = v.word || "";
+    if (document.activeElement !== mInp) mInp.value = v.motto || "";
+
+    const items = v.items || [];
+    const doneCount = items.filter(x => x.achieved).length;
+    document.getElementById("vision-progress-pill").textContent = `${doneCount} / ${items.length} Achieved`;
+
+    document.getElementById("vision-cat-chips").innerHTML = VISION_CATS.map(c =>
+      `<button class="chip ${visionCatFilter === c ? "active" : ""}" data-vis-cat="${c}">${c}</button>`
+    ).join("");
+
+    const filtered = items.filter(x => visionCatFilter === "All" || x.cat === visionCatFilter);
+    const grid = document.getElementById("vision-board-grid");
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div class="card" style="grid-column:1/-1;text-align:center;padding:30px 16px;">
+          <strong style="font-family:var(--font-heading);font-size:16px;">Your 2027 Vision Board is open</strong>
+          <p class="card-sub" style="margin-top:5px;">Tap <strong>+ Pin Vision</strong> above to add photos, milestones, or focus notes for 2027.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(it => {
+      const target = Math.max(0, parseInt(it.target, 10) || 0);
+      const entries = Array.isArray(it.entries) ? it.entries : [];
+      const curCount = entries.length;
+      const unitStr = (it.unit || "").trim();
+      const pct = target > 0 ? Math.min(100, Math.round((curCount / target) * 100)) : 0;
+      const placeholder = unitStr ? `Add ${unitStr.replace(/ies$/i, "y").replace(/s$/i, "")}...` : "Add milestone...";
+
+      const progHtml = target > 0 ? `
+        <div class="vis-prog-wrap">
+          <div class="vis-prog-head">
+            <span>Progress</span>
+            <span class="vis-prog-frac">${curCount} / ${target}${unitStr ? " " + unitStr : ""}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          ${entries.length ? `
+            <div class="vis-log-chips">
+              ${entries.map((entry, idx) => `
+                <span class="vis-log-chip">
+                  <span>${entry}</span>
+                  <button type="button" data-vis-rm-entry="${it.id}" data-entry-idx="${idx}" title="Remove">&times;</button>
+                </span>`).join("")}
+            </div>` : ""}
+          <div class="vis-add-row">
+            <input type="text" class="input vis-add-input" data-vis-entry-input="${it.id}" placeholder="${placeholder}" maxlength="32">
+            <button type="button" class="btn xs primary" data-vis-add-entry="${it.id}" title="Log item">+ Add</button>
+          </div>
+        </div>` : "";
+
+      return `
+      <div class="vision-card ${it.achieved ? "achieved" : ""}" data-vtint="${it.tint || "auto"}">
+        ${it.img ? `<div class="vision-img-wrap"><img src="${it.img}" alt="${it.title}">${it.achieved ? `<span class="vision-done-seal">ACHIEVED</span>` : ""}</div>`
+                 : (it.achieved ? `<span class="tag-pill core" style="align-self:flex-start;">&#10003; ACHIEVED</span>` : "")}
+        <h3 class="vision-title">${it.title}</h3>
+        ${it.note ? `<p class="vision-note">${it.note}</p>` : ""}
+        ${progHtml}
+        <div class="vision-meta">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <span class="tag-pill">${it.cat}</span>
+            <span class="tag-pill">${it.quarter || "2027"}</span>
+          </div>
+          <div class="vision-actions">
+            <button class="btn xs ${it.achieved ? "primary" : "sec"}" data-vis-done="${it.id}" title="Toggle Achieved">${it.achieved ? "&#10003;" : "Done"}</button>
+            <button class="btn xs" data-vis-edit="${it.id}" title="Edit">&#9998;</button>
+            <button class="btn xs" style="color:var(--text-muted);" data-vis-del="${it.id}" title="Remove">&times;</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
   function renderAll() {
-    renderDaily(); renderTraining(); renderOverview(); renderIndex(); updateBackupUI();
+    renderDaily(); renderTraining(); renderOverview(); renderVisionBoard(); renderIndex(); updateBackupUI();
   }
 
   // ===== 100% OFFLINE PURE-JS PDF GENERATOR =====
@@ -3249,6 +3634,81 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     buildSinglePagePDF(s, `hibi-techo-${state.targetDays}-day-stamps.pdf`);
   }
 
+  function exportVisionBoardPDF() {
+    const v = state.vision2027 || { word: "Momentum", motto: "", items: [] };
+    const items = (v.items || []).slice(0, 10);
+    let s = "";
+    // Cream stationery background & fine grid
+    s += `0.98 0.973 0.953 rg 0 0 612 792 re f\n`;
+    s += `0.90 0.88 0.84 RG 0.35 w\n`;
+    for (let x = 36; x <= 576; x += 18) s += `${x} 36 m ${x} 756 l S\n`;
+    for (let y = 36; y <= 756; y += 18) s += `36 ${y} m 576 ${y} l S\n`;
+    s += `0.45 0.43 0.40 RG 0.8 w 36 36 540 720 re S\n`;
+
+    // Masthead
+    s += `0.78 0.29 0.19 rg BT /F3 22 Tf 52 722 Td (2027 Vision Board) Tj ET\n`;
+    const wordStr = v.word ? `Word of 2027: ${v.word}` : (state.notebookTitle || "Hibi Techo");
+    s += `0.15 0.14 0.13 rg BT /F2 11 Tf 320 726 Td (${pdfEsc(wordStr.slice(0, 34))}) Tj ET\n`;
+    if (v.motto) {
+      s += `0.40 0.38 0.35 rg BT /F1 9.5 Tf 52 702 Td (${pdfEsc(v.motto.slice(0, 86))}) Tj ET\n`;
+    }
+    const doneCount = (v.items || []).filter(x => x.achieved).length;
+    s += `0.45 0.43 0.40 rg BT /F1 8.5 Tf 52 686 Td (${doneCount} / ${(v.items || []).length} Achieved) Tj ET\n`;
+    s += `0.35 0.33 0.30 RG 0.8 w 52 678 m 560 678 l S\n`;
+
+    // 2-Column Card Grid (up to 10 cards)
+    const colW = 246, cardH = 114, gapX = 16, gapY = 12, startX = 52, startY = 552;
+    if (!items.length) {
+      s += `0.45 0.43 0.40 rg BT /F1 11 Tf 52 640 Td (No 2027 vision cards pinned yet.) Tj ET\n`;
+    } else {
+      items.forEach((it, idx) => {
+        const col = idx % 2, row = Math.floor(idx / 2);
+        const x = startX + col * (colW + gapX);
+        const y = startY - row * (cardH + gapY);
+
+        // Card fill & border
+        s += `1 0.992 0.976 rg ${x} ${y} ${colW} ${cardH} re f\n`;
+        if (it.achieved) s += `0.78 0.29 0.19 RG 1.1 w ${x} ${y} ${colW} ${cardH} re S\n`;
+        else s += `0.72 0.69 0.64 RG 0.7 w ${x} ${y} ${colW} ${cardH} re S\n`;
+
+        // Category + Quarter + Status kicker
+        const meta = `${it.cat || "Goal"} | ${it.quarter || "2027"}${it.achieved ? " | ACHIEVED" : ""}`;
+        s += `0.78 0.29 0.19 rg BT /F2 7.5 Tf ${x + 10} ${y + cardH - 16} Td (${pdfEsc(meta)}) Tj ET\n`;
+
+        // Title
+        s += `0.12 0.11 0.10 rg BT /F2 11 Tf ${x + 10} ${y + cardH - 32} Td (${pdfEsc((it.title || "").slice(0, 34))}) Tj ET\n`;
+
+        // Note (up to 2 lines)
+        const note = (it.note || "").replace(/\s+/g, " ").trim();
+        if (note) {
+          s += `0.38 0.36 0.33 rg BT /F1 8.5 Tf ${x + 10} ${y + cardH - 47} Td (${pdfEsc(note.slice(0, 44))}) Tj ET\n`;
+          if (note.length > 44) {
+            s += `0.38 0.36 0.33 rg BT /F1 8.5 Tf ${x + 10} ${y + cardH - 59} Td (${pdfEsc(note.slice(44, 88))}) Tj ET\n`;
+          }
+        }
+
+        // Progress tracker bar & logged items
+        const target = Math.max(0, parseInt(it.target, 10) || 0);
+        const entries = Array.isArray(it.entries) ? it.entries : [];
+        if (target > 0) {
+          const pct = Math.min(1, entries.length / target);
+          const frac = `Progress: ${entries.length} / ${target}${it.unit ? " " + it.unit : ""}`;
+          s += `0.15 0.14 0.13 rg BT /F2 8 Tf ${x + 10} ${y + 34} Td (${pdfEsc(frac.slice(0, 38))}) Tj ET\n`;
+          // Bar track + fill
+          const bw = colW - 20;
+          s += `0.92 0.90 0.86 rg ${x + 10} ${y + 23} ${bw} 6 re f\n`;
+          if (pct > 0) s += `0.78 0.29 0.19 rg ${x + 10} ${y + 23} ${(bw * pct).toFixed(1)} 6 re f\n`;
+          if (entries.length) {
+            s += `0.42 0.40 0.37 rg BT /F1 7.5 Tf ${x + 10} ${y + 10} Td (${pdfEsc(entries.join(", ").slice(0, 48))}) Tj ET\n`;
+          }
+        }
+      });
+    }
+
+    buildSinglePagePDF(s, "hibi-techo-2027-vision-board.pdf");
+  }
+
+
   // ===== MODALS: ADD/EDIT HABIT, REST DAYS, PERSONALIZE =====
   let editingTaskId = null;
   let draftDays = [...ALL_DOWS];
@@ -3308,8 +3768,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
   function applyDailyWidgetShapes() {
     const log = getDayLog(activeDateKey);
+    const hiddenSet = new Set(state.hiddenWidgets || []);
     document.querySelectorAll('#tab-daily .daily-widget').forEach(el => {
       const wid = el.dataset.widget;
+      el.classList.toggle("w-hidden", hiddenSet.has(wid));
       const cfg = getWidgetStyleForDay(wid, log);
       const spec = WIDGET_SHAPES.find(s => s.id === cfg.shape) || WIDGET_SHAPES[0];
       el.setAttribute("data-wshape", spec.id);
@@ -3378,12 +3840,18 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.getElementById("pers-font").value = state.font || "serif";
     document.getElementById("pers-clock").value = state.clockFormat || "12";
     document.getElementById("pers-days").value = String(state.targetDays || 75);
+    const hiddenSet = new Set(state.hiddenWidgets || []);
+    document.getElementById("pers-widgets-grid").innerHTML = Object.entries(WIDGET_META).map(([wid, label]) => `
+      <label class="pers-widget-chk">
+        <input type="checkbox" data-pers-widget="${wid}" ${hiddenSet.has(wid) ? "" : "checked"}>
+        <span>${label}</span>
+      </label>`).join("");
     openModal("modal-personalize");
   }
 
   // ===== SAMPLE PLANNER & EXPORTS =====
   function loadSamplePlanner() {
-    const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
+    const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar, hiddenWidgets: [...(state.hiddenWidgets || [])] };
     state = { ...defaultState(), ...keep, seenWelcome: true };
     state.currentDay = 14; state.streak = 11; state.bestStreak = 11; state.graceLeft = 2; state.proteinHits = 10;
     for (let d = 1; d <= 13; d++) state.days[d] = d === 7 ? "grace" : "won";
@@ -3432,6 +3900,16 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       { date: tKey, mood: "Focused", text: "Week 2 squats moved cleanly. Morning routine felt calm and unhurried." },
       { date: shiftDateKey(tKey, -1), mood: "Calm", text: "Kept things simple—cooked at home and slept 8 hours." }
     ];
+    state.vision2027 = {
+      word: "Momentum",
+      motto: "Stay consistent, travel light, and ship what I build.",
+      items: [
+        { id: "vis1", title: "Visit 6 Countries in 2027", note: "Pack personal-item only and maximize miles & points.", cat: "Travel", quarter: "2027", tint: "sky", img: null, target: 6, unit: "countries", entries: ["Japan"], achieved: false },
+        { id: "vis2", title: "Read 12 Books in 2027", note: "10 pages every night before sleep, zero doomscrolling.", cat: "Creative", quarter: "2027", tint: "parchment", img: null, target: 12, unit: "books", entries: ["Dungeon Crawler Carl"], achieved: false },
+        { id: "vis3", title: "Complete 4 Strength Cycles", note: "Stay consistent on the 8-week progressive overload plan.", cat: "Fitness", quarter: "2027", tint: "sage", img: null, target: 4, unit: "cycles", entries: [], achieved: false },
+        { id: "vis4", title: "Grow Offline App Portfolio", note: "Polish and launch new no-subscription tools with clean UX.", cat: "Career", quarter: "2027", tint: "cream", img: null, target: 0, unit: "", entries: [], achieved: false }
+      ]
+    };
     activeDateKey = tKey;
     saveState(false); applyAppearance(); renderAll();
     showToast("Sample planner loaded");
@@ -3681,6 +4159,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       state.font = document.getElementById("pers-font").value;
       state.clockFormat = document.getElementById("pers-clock").value;
       state.targetDays = parseInt(document.getElementById("pers-days").value, 10) || 75;
+      const hidden = [];
+      document.querySelectorAll("[data-pers-widget]").forEach(cb => {
+        if (!cb.checked) hidden.push(cb.dataset.persWidget);
+      });
+      state.hiddenWidgets = hidden;
       saveState(true); applyAppearance(); renderAll(); closeModal("modal-personalize");
       showToast("Personalization saved");
     });
@@ -3688,7 +4171,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     // Modals
     document.getElementById("btn-open-welcome").addEventListener("click", () => openModal("modal-welcome"));
     document.getElementById("btn-welcome-fresh").addEventListener("click", () => {
-      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
+      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar, hiddenWidgets: [...(state.hiddenWidgets || [])] };
       state = { ...defaultState(), ...keep, seenWelcome: true };
       activeDateKey = todayKey();
       saveState(false); applyAppearance(); renderAll(); closeModal("modal-welcome");
@@ -3835,6 +4318,34 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       log.macros.cals = Math.max(0, log.macros.cals + parseInt(b.dataset.cal, 10));
       chime([415], 0.04); saveState(true); renderDaily();
     }));
+    function applyExactProtein(mode) {
+      const inp = document.getElementById("exact-pro-input");
+      const val = parseInt(inp.value, 10);
+      if (isNaN(val) || val < 0) { showToast("Enter a valid protein number"); return; }
+      const log = getDayLog(activeDateKey);
+      log.macros.protein = mode === "set" ? val : Math.max(0, log.macros.protein + val);
+      inp.value = "";
+      if (log.macros.protein >= state.macroTargets.protein && !log.macros.proHit) {
+        log.macros.proHit = true; state.proteinHits = (state.proteinHits || 0) + 1;
+        chime([587, 784], 0.12); showToast("Daily protein goal reached");
+      } else chime([440], 0.05);
+      saveState(true); renderAll();
+    }
+    function applyExactCals(mode) {
+      const inp = document.getElementById("exact-cal-input");
+      const val = parseInt(inp.value, 10);
+      if (isNaN(val) || val < 0) { showToast("Enter a valid calorie number"); return; }
+      const log = getDayLog(activeDateKey);
+      log.macros.cals = mode === "set" ? val : Math.max(0, log.macros.cals + val);
+      inp.value = "";
+      chime([415], 0.04); saveState(true); renderDaily();
+    }
+    document.getElementById("btn-exact-pro-add").addEventListener("click", () => applyExactProtein("add"));
+    document.getElementById("btn-exact-pro-set").addEventListener("click", () => applyExactProtein("set"));
+    document.getElementById("exact-pro-input").addEventListener("keydown", e => { if (e.key === "Enter") applyExactProtein("add"); });
+    document.getElementById("btn-exact-cal-add").addEventListener("click", () => applyExactCals("add"));
+    document.getElementById("btn-exact-cal-set").addEventListener("click", () => applyExactCals("set"));
+    document.getElementById("exact-cal-input").addEventListener("keydown", e => { if (e.key === "Enter") applyExactCals("add"); });
     document.getElementById("btn-macro-reset").addEventListener("click", () => {
       const log = getDayLog(activeDateKey), prev = { ...log.macros };
       log.macros = { protein: 0, cals: 0, proHit: false };
@@ -4131,6 +4642,189 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       showToast("Photos cleared", "Undo", () => { state.photos = prev; saveState(false); renderOverview(); });
     });
 
+
+    // ===== 2027 VISION BOARD EVENTS =====
+    let editingVisionId = null;
+    let draftVisionTint = "auto";
+    let draftVisionImg = null;
+
+    function renderVisionTintPicker() {
+      document.getElementById("vis-tint-row").innerHTML = WIDGET_TINTS.map(wt => `
+        <button type="button" class="wtint-btn ${draftVisionTint === wt.id ? "active" : ""}" data-vis-tint="${wt.id}">
+          <span class="wtint-dot" style="background:${wt.color};"></span><span>${wt.label}</span>
+        </button>`).join("");
+    }
+
+    function updateVisionPhotoUI() {
+      const prev = document.getElementById("vis-photo-preview");
+      const img = document.getElementById("vis-photo-img");
+      const clr = document.getElementById("btn-vis-clear-img");
+      const st = document.getElementById("vis-photo-status");
+      if (draftVisionImg) {
+        img.src = draftVisionImg; prev.style.display = "block"; clr.style.display = "inline-flex"; st.textContent = "Photo ready";
+      } else {
+        img.src = ""; prev.style.display = "none"; clr.style.display = "none"; st.textContent = "No photo selected";
+      }
+    }
+
+    function openVisionModal(item) {
+      if (item) {
+        editingVisionId = item.id;
+        document.getElementById("vision-modal-title").textContent = "Edit 2027 Vision";
+        document.getElementById("vis-title").value = item.title || "";
+        document.getElementById("vis-note").value = item.note || "";
+        document.getElementById("vis-cat").value = item.cat || "Fitness";
+        document.getElementById("vis-quarter").value = item.quarter || "2027";
+        document.getElementById("vis-target").value = item.target || 0;
+        document.getElementById("vis-unit").value = item.unit || "";
+        draftVisionTint = item.tint || "auto";
+        draftVisionImg = item.img || null;
+      } else {
+        editingVisionId = null;
+        document.getElementById("vision-modal-title").textContent = "Pin to 2027 Vision Board";
+        document.getElementById("vis-title").value = "";
+        document.getElementById("vis-note").value = "";
+        document.getElementById("vis-cat").value = "Fitness";
+        document.getElementById("vis-quarter").value = "2027";
+        document.getElementById("vis-target").value = 0;
+        document.getElementById("vis-unit").value = "";
+        draftVisionTint = "cream";
+        draftVisionImg = null;
+      }
+      renderVisionTintPicker();
+      updateVisionPhotoUI();
+      openModal("modal-vision");
+    }
+
+    document.getElementById("vision-word-input").addEventListener("input", e => {
+      state.vision2027.word = e.target.value; saveState(false);
+    });
+    document.getElementById("vision-motto-input").addEventListener("input", e => {
+      state.vision2027.motto = e.target.value; saveState(false);
+    });
+    document.getElementById("btn-add-vision").addEventListener("click", () => openVisionModal(null));
+    document.getElementById("vision-cat-chips").addEventListener("click", e => {
+      const b = e.target.closest("[data-vis-cat]"); if (!b) return;
+      visionCatFilter = b.dataset.visCat; renderVisionBoard();
+    });
+    document.getElementById("vis-tint-row").addEventListener("click", e => {
+      const b = e.target.closest("[data-vis-tint]"); if (!b) return;
+      draftVisionTint = b.dataset.visTint; renderVisionTintPicker();
+    });
+    document.getElementById("vis-photo-file").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          const scale = Math.min(640 / img.width, 480 / img.height, 1);
+          c.width = Math.max(1, Math.round(img.width * scale));
+          c.height = Math.max(1, Math.round(img.height * scale));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          draftVisionImg = c.toDataURL("image/jpeg", 0.74);
+          updateVisionPhotoUI();
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f); e.target.value = "";
+    });
+    document.getElementById("btn-vis-clear-img").addEventListener("click", () => {
+      draftVisionImg = null; updateVisionPhotoUI();
+    });
+    document.getElementById("btn-save-vision").addEventListener("click", () => {
+      const title = document.getElementById("vis-title").value.trim();
+      if (!title) { showToast("Enter a title for your vision card"); return; }
+      const payload = {
+        title,
+        note: document.getElementById("vis-note").value.trim(),
+        cat: document.getElementById("vis-cat").value,
+        quarter: document.getElementById("vis-quarter").value,
+        target: Math.max(0, parseInt(document.getElementById("vis-target").value, 10) || 0),
+        unit: document.getElementById("vis-unit").value.trim(),
+        tint: draftVisionTint,
+        img: draftVisionImg
+      };
+      if (editingVisionId) {
+        const idx = state.vision2027.items.findIndex(x => x.id === editingVisionId);
+        if (idx >= 0) state.vision2027.items[idx] = { ...state.vision2027.items[idx], ...payload };
+        showToast("Vision card updated");
+      } else {
+        state.vision2027.items.unshift({ id: "vis" + Date.now(), achieved: false, entries: [], ...payload });
+        chime([523, 659], 0.09);
+        showToast("Pinned to 2027 Vision Board");
+      }
+      saveState(true); renderVisionBoard(); closeModal("modal-vision");
+    });
+    function addVisionEntry(vid) {
+      const it = state.vision2027.items.find(x => x.id === vid);
+      if (!it) return;
+      if (!Array.isArray(it.entries)) it.entries = [];
+      const inp = document.querySelector(`[data-vis-entry-input="${vid}"]`);
+      const txt = inp ? inp.value.trim() : "";
+      const label = txt || `#${it.entries.length + 1}`;
+      it.entries.push(label);
+      if (it.target > 0 && it.entries.length >= it.target && !it.achieved) {
+        it.achieved = true;
+        chime([523, 659, 784], 0.14);
+        showToast(`Goal achieved: "${it.title}"!`);
+      } else {
+        chime([523], 0.06);
+      }
+      saveState(true); renderVisionBoard();
+    }
+    document.getElementById("vision-board-grid").addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      const inp = e.target.closest("[data-vis-entry-input]");
+      if (inp) { e.preventDefault(); addVisionEntry(inp.dataset.visEntryInput); }
+    });
+    document.getElementById("vision-board-grid").addEventListener("click", e => {
+      const addE = e.target.closest("[data-vis-add-entry]");
+      if (addE) { addVisionEntry(addE.dataset.visAddEntry); return; }
+      const rmE = e.target.closest("[data-vis-rm-entry]");
+      if (rmE) {
+        const it = state.vision2027.items.find(x => x.id === rmE.dataset.visRmEntry);
+        const idx = parseInt(rmE.dataset.entryIdx, 10);
+        if (it && Array.isArray(it.entries) && idx >= 0 && idx < it.entries.length) {
+          const removed = it.entries.splice(idx, 1)[0];
+          if (it.target > 0 && it.entries.length < it.target) it.achieved = false;
+          saveState(true); renderVisionBoard();
+          showToast(`Removed "${removed}"`, "Undo", () => {
+            it.entries.splice(idx, 0, removed);
+            if (it.target > 0 && it.entries.length >= it.target) it.achieved = true;
+            saveState(false); renderVisionBoard();
+          });
+        }
+        return;
+      }
+      const dn = e.target.closest("[data-vis-done]");
+      if (dn) {
+        const it = state.vision2027.items.find(x => x.id === dn.dataset.visDone);
+        if (it) {
+          it.achieved = !it.achieved;
+          if (it.achieved) chime([523, 659, 784], 0.12);
+          saveState(true); renderVisionBoard();
+        }
+        return;
+      }
+      const ed = e.target.closest("[data-vis-edit]");
+      if (ed) {
+        const it = state.vision2027.items.find(x => x.id === ed.dataset.visEdit);
+        if (it) openVisionModal(it);
+        return;
+      }
+      const dl = e.target.closest("[data-vis-del]");
+      if (dl) {
+        const idx = state.vision2027.items.findIndex(x => x.id === dl.dataset.visDel);
+        if (idx < 0) return;
+        const removed = state.vision2027.items.splice(idx, 1)[0];
+        saveState(true); renderVisionBoard();
+        showToast("Vision card removed", "Undo", () => {
+          state.vision2027.items.splice(idx, 0, removed); saveState(false); renderVisionBoard();
+        });
+      }
+    });
+
     // Index, Offline PDFs & Backup
     document.getElementById("vault-cat-chips").addEventListener("click", e => { const b = e.target.closest("[data-vcat]"); if (b) { vaultCat = b.dataset.vcat; renderIndex(); } });
     document.getElementById("vault-grid").addEventListener("click", e => {
@@ -4142,6 +4836,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     });
     document.getElementById("btn-pdf-daily").addEventListener("click", exportDailyTechoPDF);
     document.getElementById("btn-pdf-grid").addEventListener("click", exportStampGridPDF);
+    document.getElementById("btn-pdf-vision").addEventListener("click", exportVisionBoardPDF);
+    document.getElementById("btn-pdf-vision-idx").addEventListener("click", exportVisionBoardPDF);
 
     document.getElementById("btn-pwa-install").addEventListener("click", async () => {
       if (!deferredPrompt) return;
@@ -4185,7 +4881,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.getElementById("btn-load-sample").addEventListener("click", loadSamplePlanner);
     document.getElementById("btn-reset-all").addEventListener("click", () => {
       if (!confirm("Reset all Hibi Techo pages, training logs, and macros?")) return;
-      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
+      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar, hiddenWidgets: [...(state.hiddenWidgets || [])] };
       state = { ...defaultState(), ...keep, seenWelcome: true };
       activeDateKey = todayKey();
       saveState(false); applyAppearance(); renderAll(); showToast("Planner reset to blank");
