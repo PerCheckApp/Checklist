@@ -2164,9 +2164,9 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         <div>
           <label style="font-size:12px;font-weight:700;">Gemini Vision Model</label>
           <select id="mt-api-model" class="select" style="width:100%;margin-top:4px;">
-            <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
-            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fastest)</option>
-            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Free · Recommended)</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash (Latest Flash)</option>
+            <option value="gemini-3.6-flash">gemini-3.6-flash</option>
           </select>
         </div>
       </div>
@@ -2675,7 +2675,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       restDays: [0],
       macroTargets: { protein: 180, cals: 2000, carbs: 200, fat: 65 },
       geminiApiKey: "",
-      geminiModel: "gemini-2.5-flash",
+      geminiModel: "gemini-3.5-flash-lite",
       weeklyReview: { win: "", next: "" },
       customTemplates: [], // { id, name, schedule:{} }
       customStickers: [],  // { id, label, img }
@@ -2708,6 +2708,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         frame: "classic",
         font: ["serif","sans","mono"].includes(p.font) ? p.font : "serif",
         clockFormat: p.clockFormat === "24" ? "24" : "12",
+        geminiModel: ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"].includes(p.geminiModel) ? p.geminiModel : "gemini-3.5-flash-lite",
         customTemplates: Array.isArray(p.customTemplates) ? p.customTemplates : [],
         customStickers: Array.isArray(p.customStickers) ? p.customStickers : [],
         defaultWidgetShapes: (p.defaultWidgetShapes && typeof p.defaultWidgetShapes === 'object') ? p.defaultWidgetShapes : {},
@@ -4337,7 +4338,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       keyInp.value = state.geminiApiKey || "";
       keyInp.type = "password";
       document.getElementById("btn-toggle-key-vis").textContent = "Show";
-      document.getElementById("mt-api-model").value = state.geminiModel || "gemini-2.5-flash";
+      document.getElementById("mt-api-model").value = state.geminiModel || "gemini-3.5-flash-lite";
       openModal("modal-macros");
       if (focusKey) setTimeout(() => keyInp.focus(), 80);
     }
@@ -4354,7 +4355,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       state.macroTargets.carbs = Math.max(0, parseInt(document.getElementById("mt-carb").value, 10) || 200);
       state.macroTargets.fat = Math.max(20, parseInt(document.getElementById("mt-fat").value, 10) || 65);
       state.geminiApiKey = document.getElementById("mt-api-key").value.trim();
-      state.geminiModel = document.getElementById("mt-api-model").value || "gemini-2.5-flash";
+      state.geminiModel = document.getElementById("mt-api-model").value || "gemini-3.5-flash-lite";
       saveState(true); renderDaily(); closeModal("modal-macros"); showToast("Nutrition & AI settings saved");
     });
 
@@ -4557,7 +4558,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         const err = new Error("NO_API_KEY");
         throw err;
       }
-      const model = state.geminiModel || "gemini-2.5-flash";
+      const model = state.geminiModel || "gemini-3.5-flash-lite";
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const parts = [{ text: promptText }];
       if (includeImage && scanState.imageB64) {
@@ -4569,7 +4570,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         body: JSON.stringify({
           contents: [{ parts }],
           generationConfig: {
-            temperature: 0.2,
             responseMimeType: "application/json"
           }
         })
