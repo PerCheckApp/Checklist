@@ -882,8 +882,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   border-color: var(--w-stroke);
 }
 
-/* Shared wrapper for ALL literal non-paper shapes */
-.daily-widget:not([data-wshape="paper"]) {
+/* Shared wrapper ONLY for torn-top sticky note */
+.daily-widget[data-wshape="sticky"] {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -892,13 +892,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   margin-bottom: 18px;
   filter: drop-shadow(0 5px 11px rgba(28, 25, 22, 0.10));
 }
-[data-mode="dark"] .daily-widget:not([data-wshape="paper"]) {
+[data-mode="dark"] .daily-widget[data-wshape="sticky"] {
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
-}
-/* Suppress v1.4 card::before/after flourishes when a literal shape is active */
-.daily-widget:not([data-wshape="paper"])::before,
-.daily-widget:not([data-wshape="paper"])::after {
-  display: none !important;
 }
 
 .w-cap-top, .w-cap-bot {
@@ -913,8 +908,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   width: 100%;
   display: block;
 }
-.daily-widget:not([data-wshape="paper"]) > .w-cap-top,
-.daily-widget:not([data-wshape="paper"]) > .w-cap-bot {
+.daily-widget[data-wshape="sticky"] > .w-cap-top {
   display: block;
 }
 
@@ -1069,15 +1063,18 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 }
 
 
-/* ===== v1.9: CLEAN STATIONERY (CLASSIC PAPER, STICKY NOTE & PAPER TINTS) ===== */
-.daily-widget > .w-inner {
-  padding-top: 34px !important;
-}
-.daily-widget[data-wshape="paper"] {
+/* ===== v2.6: CLEAN STATIONERY DAILY WIDGET STYLES ===== */
+.daily-widget:not([data-wshape="sticky"]) {
+  background: var(--w-bg);
+  border: 1.5px solid var(--w-stroke);
   padding: 12px 16px 15px !important;
+  overflow: visible !important;
 }
-.daily-widget[data-wshape="paper"] > .w-inner {
+.daily-widget:not([data-wshape="sticky"]) > .w-inner {
   padding-top: 24px !important;
+}
+.daily-widget[data-wshape="sticky"] > .w-inner {
+  padding-top: 34px !important;
 }
 .w-shape-btn {
   position: absolute !important;
@@ -1085,13 +1082,30 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   right: 10px !important;
   z-index: 12 !important;
 }
-.daily-widget[data-wshape="paper"] .w-shape-btn {
+.daily-widget:not([data-wshape="sticky"]) .w-shape-btn {
   top: -2px !important;
   right: 0px !important;
 }
 
-/* Clean 2-column picker for Classic Paper & Sticky Note */
+/* Clean 2x2 picker for Classic Paper, Sticky Note, Pushpin Tack & Postage Stamp */
 .wshape-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+/* Daily Widget Stationery Styles */
+.daily-widget[data-wshape="pin"]::before {
+  content: "";
+  position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 14px; border-radius: 50%; z-index: 5;
+  background: radial-gradient(circle at 35% 35%, #F28B74, var(--accent) 62%, #7D2616 100%);
+  border: 1.5px solid rgba(255,255,255,.55);
+  box-shadow: 0 2px 5px rgba(0,0,0,.32);
+  pointer-events: none;
+}
+
+.daily-widget[data-wshape="stamp"] {
+  border-radius: 2px;
+  border: 3px dotted var(--w-stroke) !important;
+  box-shadow: inset 0 0 0 4px var(--w-bg), inset 0 0 0 5px color-mix(in srgb, var(--accent) 38%, transparent), var(--shadow-sm);
+}
 
 /* Clean Sticky Note (zero clipping on bottom-right buttons) */
 .daily-widget[data-wshape="sticky"] > .w-inner {
@@ -2581,7 +2595,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v2.5</h2>
+      <h2>Welcome to Hibi Techo v2.6.1</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -2755,6 +2769,16 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       preview: `<svg viewBox="0 0 64 42"><path d="M10 8 L54 8 L54 29 L45 37 L10 37 Z" fill="#FFF7D6" stroke="currentColor" stroke-width="1.8"/><rect x="23" y="4" width="18" height="6" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.2"/></svg>`,
       top: `<svg viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M1 28 L1 12 L16 16 L32 11 L50 16 L68 11 L86 15 L104 11 L122 16 L142 11 L160 15 L180 11 L200 16 L220 11 L240 15 L260 11 L280 16 L300 11 L320 15 L340 11 L360 16 L380 11 L399 15 L399 28 Z" fill="var(--w-bg)"/><path d="M1 28 L1 12 L16 16 L32 11 L50 16 L68 11 L86 15 L104 11 L122 16 L142 11 L160 15 L180 11 L200 16 L220 11 L240 15 L260 11 L280 16 L300 11 L320 15 L340 11 L360 16 L380 11 L399 15 L399 28" fill="none" stroke="var(--w-stroke)" stroke-width="1.6" vector-effect="non-scaling-stroke"/><rect x="155" y="2" width="90" height="16" rx="2" fill="color-mix(in srgb, var(--accent) 26%, transparent)" stroke="color-mix(in srgb, var(--accent) 55%, transparent)" stroke-width="1.2" transform="rotate(-1.8 200 10)"/></svg>`,
       bot: ""
+    },
+    {
+      id: "pin", label: "Pushpin Tack",
+      preview: `<svg viewBox="0 0 64 42"><rect x="8" y="8" width="48" height="29" rx="3" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><circle cx="32" cy="8" r="4.5" fill="var(--accent)" stroke="#fff" stroke-width="1.2"/></svg>`,
+      top: "", bot: ""
+    },
+    {
+      id: "stamp", label: "Postage Stamp",
+      preview: `<svg viewBox="0 0 64 42"><rect x="7" y="5" width="50" height="32" rx="1" fill="var(--surface)" stroke="currentColor" stroke-width="2.4" stroke-dasharray="2.5 2.5"/><rect x="12" y="10" width="40" height="22" fill="none" stroke="var(--accent)" stroke-width="1"/></svg>`,
+      top: "", bot: ""
     }
   ];
 
@@ -4345,11 +4369,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     tLog.stickers = ["st-iron", "st-coffee", "st-peak"];
     tLog.widgetShapes = {
       priorities: { shape: "sticky", tint: "cream" },
-      habits:     { shape: "paper",  tint: "auto" },
+      habits:     { shape: "pin",    tint: "auto" },
       timeline:   { shape: "paper",  tint: "parchment" },
       macros:     { shape: "paper",  tint: "sage" },
-      timer:      { shape: "paper",  tint: "sky" },
-      stamp:      { shape: "paper",  tint: "blush" },
+      timer:      { shape: "pin",    tint: "sky" },
+      stamp:      { shape: "stamp",  tint: "blush" },
       memo:       { shape: "sticky", tint: "cream" }
     };
     tLog.todos = [
@@ -4530,13 +4554,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       const prev = JSON.parse(JSON.stringify(log.widgetShapes || {}));
       const pool = [
         { shape: "paper",  tint: "auto" },
-        { shape: "paper",  tint: "sky" },
-        { shape: "paper",  tint: "parchment" },
-        { shape: "paper",  tint: "sage" },
-        { shape: "paper",  tint: "blush" },
         { shape: "sticky", tint: "cream" },
-        { shape: "sticky", tint: "sky" },
-        { shape: "sticky", tint: "blush" }
+        { shape: "pin",    tint: "sky" },
+        { shape: "stamp",  tint: "parchment" },
+        { shape: "pin",    tint: "sage" },
+        { shape: "stamp",  tint: "blush" }
       ];
       Object.keys(WIDGET_META).forEach((wid, idx) => {
         const pick = pool[Math.floor(Math.random() * pool.length)];
