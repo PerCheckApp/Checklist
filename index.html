@@ -1170,30 +1170,38 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 .micro-item span:first-child { color: var(--text-muted); }
 .micro-item strong { font-family: var(--font-mono); font-size: 11px; color: var(--text); }
 
-.meal-log-section { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border); }
-.meal-log-list { display: grid; gap: 6px; margin-top: 6px; }
+.meal-log-section { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border); width: 100%; min-width: 0; }
+.meal-log-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; width: 100%; min-width: 0; }
 .meal-card {
-  display: flex; align-items: center; gap: 9px; padding: 7px 9px;
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px;
   border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);
+  width: 100%; max-width: 100%; min-width: 0; overflow: hidden; box-sizing: border-box;
 }
 .meal-thumb {
-  width: 40px; height: 40px; border-radius: 4px; object-fit: cover; flex-shrink: 0;
+  width: 48px; height: 48px; border-radius: 5px; object-fit: cover; flex-shrink: 0;
   border: 1px solid var(--border); background: var(--surface);
 }
 .meal-thumb-ph {
-  width: 40px; height: 40px; border-radius: 4px; flex-shrink: 0;
+  width: 48px; height: 48px; border-radius: 5px; flex-shrink: 0;
   border: 1px solid var(--border); background: var(--surface);
-  display: grid; place-items: center; font-size: 16px; color: var(--text-muted);
+  display: grid; place-items: center; font-size: 18px; color: var(--text-muted);
 }
-.meal-info { flex: 1; min-width: 0; }
+.meal-info { flex: 1; min-width: 0; overflow: hidden; }
+.meal-top-row {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0;
+}
 .meal-name {
-  font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 13px; font-weight: 700; line-height: 1.3;
+  word-break: break-word; overflow-wrap: anywhere; flex: 1; min-width: 0;
 }
 .meal-meta {
-  font-size: 10.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 2px;
-  display: flex; flex-wrap: wrap; gap: 6px;
+  font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px;
+  display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center;
 }
-.meal-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.meal-actions { display: flex; gap: 5px; flex-shrink: 0; margin-top: 7px; justify-content: flex-end; }
+.nut-header-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
 
 /* AI Scan Modal */
 .scan-drop {
@@ -1274,6 +1282,90 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   background: #2A2724; border-color: #463F39; color: #F2ECE2;
 }
 
+
+/* ===== v2.2: REMAINING BAR, FAVORITE MEALS, LABEL SCAN & 7-DAY CHART ===== */
+.nut-rem-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+}
+.nut-rem-pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px;
+  border-radius: 999px; font-size: 11.5px; font-weight: 700; font-family: var(--font-mono);
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+}
+.nut-rem-pill.good { background: var(--secondary-soft); color: var(--secondary); border-color: color-mix(in srgb, var(--secondary) 45%, transparent); }
+.nut-rem-pill.over { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.nut-rem-pill.accent { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+
+.scan-mode-bar {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  padding: 3px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);
+}
+.scan-mode-btn {
+  padding: 6px 8px; border-radius: 4px; font-size: 12px; font-weight: 700;
+  color: var(--text-muted); text-align: center; transition: background .15s, color .15s;
+}
+.scan-mode-btn.active {
+  background: var(--accent); color: var(--accent-text);
+}
+
+.fav-meals-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 8px;
+}
+.fav-meal-card {
+  display: flex; align-items: center; gap: 8px; padding: 8px 9px;
+  border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);
+  min-width: 0;
+}
+.fav-meal-info { flex: 1; min-width: 0; }
+.fav-meal-title {
+  font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fav-meal-sub {
+  font-size: 10.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 2px;
+}
+
+.nut-chart-wrap {
+  position: relative; margin-top: 12px; padding-top: 18px;
+}
+.nut-chart-target-line {
+  position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--accent);
+  pointer-events: none; z-index: 2; opacity: 0.65;
+}
+.nut-chart-target-tag {
+  position: absolute; right: 0; top: -15px; font-size: 9.5px; font-family: var(--font-mono);
+  font-weight: 700; color: var(--accent); background: var(--surface); padding: 0 4px; border-radius: 3px;
+}
+.nut-chart-bars {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end;
+  height: 132px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+}
+.nut-bar-col {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  height: 100%; gap: 4px; cursor: pointer; min-width: 0;
+}
+.nut-bar-val {
+  font-size: 9.5px; font-family: var(--font-mono); font-weight: 700; color: var(--text-muted);
+  white-space: nowrap;
+}
+.nut-bar-track {
+  width: 100%; max-width: 34px; flex: 1; display: flex; align-items: flex-end; justify-content: center;
+}
+.nut-bar-fill {
+  width: 100%; min-height: 3px; border-radius: 4px 4px 0 0;
+  background: var(--secondary); transition: height .25s ease;
+}
+.nut-bar-fill.pro { background: var(--accent); }
+.nut-bar-fill.empty { background: var(--border); opacity: 0.45; }
+.nut-bar-col.is-sel .nut-bar-fill { outline: 2px solid var(--text); outline-offset: 1px; }
+.nut-chart-labels {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 5px;
+}
+.nut-chart-lbl {
+  text-align: center; font-size: 10px; font-family: var(--font-mono); color: var(--text-muted);
+  cursor: pointer; padding: 2px 0; border-radius: 3px;
+}
+.nut-chart-lbl.is-sel { color: var(--accent); font-weight: 800; background: var(--accent-soft); }
+
 /* ===== MOBILE BOTTOM NAV & RESPONSIVE FIXES ===== */
 .mobile-bottom-nav {
   display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
@@ -1281,7 +1373,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-.mob-nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 560px; margin: 0 auto; padding: 6px; }
+.mob-nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; max-width: 560px; margin: 0 auto; padding: 6px 4px; }
 .mob-tab-btn {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   padding: 6px 2px; border-radius: var(--radius-sm); color: var(--text-muted); font-size: 10.5px; font-weight: 600;
@@ -1365,6 +1457,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
 <nav class="nav-bar" aria-label="Planner sections">
   <button class="tab-btn active" data-tab="daily">Daily Page</button>
+  <button class="tab-btn" data-tab="nutrition">Nutrition</button>
   <button class="tab-btn" data-tab="training">8-Week Training</button>
   <button class="tab-btn" data-tab="overview">Monthly &amp; 75-Day</button>
   <button class="tab-btn" data-tab="index">
@@ -1511,75 +1604,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
       <!-- Right Column: Macros, Desk Timer, Stamp Day, Highlight & Ruled Memo -->
       <div>
-        <div class="card daily-widget" data-widget="macros" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="macros" title="Change Protein & Calories shape for this day" aria-label="Shape Protein & Calories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div>
-              <div class="card-kicker">NUTRITION LOG <span id="macro-date-lbl">(Today)</span></div>
-              <h2 class="card-title">Calories &amp; Macros</h2>
-            </div>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button class="btn xs primary" id="btn-open-meal-scan">+ Scan Meal</button>
-              <button class="btn xs" id="btn-macro-targets">Targets / AI</button>
-              <button class="btn xs" id="btn-macro-reset">Reset</button>
-            </div>
-          </div>
-          <div class="macro-grid">
-            <div class="macro-box">
-              <div class="macro-head">
-                <span style="color:var(--accent);">Protein</span>
-                <span id="macro-pro-val">0 / 180g</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" id="macro-pro-bar" style="width:0%"></div></div>
-              <div class="macro-btns">
-                <button class="btn xs primary" data-pro="10">+10g</button>
-                <button class="btn xs primary" data-pro="25">+25g</button>
-                <button class="btn xs primary" data-pro="40">+40g</button>
-                <button class="btn xs" data-pro="-10">&minus;10</button>
-              </div>
-            </div>
-            <div class="macro-box">
-              <div class="macro-head">
-                <span style="color:var(--secondary);">Calories</span>
-                <span id="macro-cal-val">0 / 2000</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill sec" id="macro-cal-bar" style="width:0%"></div></div>
-              <div class="macro-btns">
-                <button class="btn xs sec" data-cal="100">+100</button>
-                <button class="btn xs sec" data-cal="250">+250</button>
-                <button class="btn xs sec" data-cal="500">+500</button>
-                <button class="btn xs" data-cal="-100">&minus;100</button>
-              </div>
-            </div>
-          </div>
-          <div class="macro-sub-grid">
-            <div class="macro-sub-box">
-              <div class="macro-sub-head">
-                <span style="color:var(--warn);">Carbs</span>
-                <span id="macro-carb-val">0 / 200g</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill carbs" id="macro-carb-bar" style="width:0%"></div></div>
-            </div>
-            <div class="macro-sub-box">
-              <div class="macro-sub-head">
-                <span style="color:#6B7FA6;">Fat</span>
-                <span id="macro-fat-val">0 / 65g</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill fat" id="macro-fat-bar" style="width:0%"></div></div>
-            </div>
-          </div>
-          <div class="micro-drawer" id="micro-drawer">
-            <button type="button" class="micro-toggle" id="btn-micro-toggle">
-              <span>Micronutrients &amp; Details</span>
-              <span class="micro-chev">&#9662;</span>
-            </button>
-            <div class="micro-grid" id="micro-grid"></div>
-          </div>
-          <div class="meal-log-section" id="meal-log-section" style="display:none;">
-            <div class="card-kicker">LOGGED MEALS</div>
-            <div class="meal-log-list" id="meal-log-list"></div>
-          </div>
-        </div><div class="w-cap-bot"></div></div>
-
         <div class="card daily-widget" data-widget="timer" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="timer" title="Change Focus & Workout Timer shape for this day" aria-label="Shape Focus & Workout Timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <div>
@@ -1628,6 +1652,128 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           <textarea id="journal-text" class="ruled-memo" rows="4" placeholder="Write a few lines about this day..."></textarea>
           <button class="btn sm primary" id="btn-save-journal" style="margin-top:9px;">Save Memo to Archive</button>
         </div><div class="w-cap-bot"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAB 1B: DEDICATED NUTRITION & AI MEAL SCANNER ===== -->
+  <section id="tab-nutrition" class="panel">
+    <div class="card">
+      <div class="nut-header-bar">
+        <div>
+          <div class="card-kicker">NUTRITION LOG <span id="macro-date-lbl">(Today)</span></div>
+          <h2 class="card-title">Calories &amp; Macros</h2>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <div class="date-nav" role="group" aria-label="Flip nutrition date">
+            <button class="date-nav-btn" id="btn-nut-prev" title="Previous day">&lsaquo;</button>
+            <button class="date-nav-btn is-today" id="btn-nut-today">Today</button>
+            <button class="date-nav-btn" id="btn-nut-next" title="Next day">&rsaquo;</button>
+          </div>
+          <button class="btn sm primary" id="btn-open-meal-scan">+ Scan Meal</button>
+          <button class="btn sm" id="btn-macro-targets">Targets / AI</button>
+          <button class="btn sm" id="btn-macro-reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="nut-rem-bar" id="nut-remaining-bar"></div>
+
+      <div class="macro-grid" style="margin-top:10px;">
+        <div class="macro-box">
+          <div class="macro-head">
+            <span style="color:var(--accent);">Protein</span>
+            <span id="macro-pro-val">0 / 180g</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="macro-pro-bar" style="width:0%"></div></div>
+          <div class="macro-btns">
+            <button class="btn xs primary" data-pro="10">+10g</button>
+            <button class="btn xs primary" data-pro="25">+25g</button>
+            <button class="btn xs primary" data-pro="40">+40g</button>
+            <button class="btn xs" data-pro="-10">&minus;10</button>
+          </div>
+        </div>
+        <div class="macro-box">
+          <div class="macro-head">
+            <span style="color:var(--secondary);">Calories</span>
+            <span id="macro-cal-val">0 / 2000</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill sec" id="macro-cal-bar" style="width:0%"></div></div>
+          <div class="macro-btns">
+            <button class="btn xs sec" data-cal="100">+100</button>
+            <button class="btn xs sec" data-cal="250">+250</button>
+            <button class="btn xs sec" data-cal="500">+500</button>
+            <button class="btn xs" data-cal="-100">&minus;100</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="macro-sub-grid">
+        <div class="macro-sub-box">
+          <div class="macro-sub-head">
+            <span style="color:var(--warn);">Carbs</span>
+            <span id="macro-carb-val">0 / 200g</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill carbs" id="macro-carb-bar" style="width:0%"></div></div>
+        </div>
+        <div class="macro-sub-box">
+          <div class="macro-sub-head">
+            <span style="color:#6B7FA6;">Fat</span>
+            <span id="macro-fat-val">0 / 65g</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill fat" id="macro-fat-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="micro-drawer" id="micro-drawer">
+        <button type="button" class="micro-toggle" id="btn-micro-toggle">
+          <span>Micronutrients &amp; Details</span>
+          <span class="micro-chev">&#9662;</span>
+        </button>
+        <div class="micro-grid" id="micro-grid"></div>
+      </div>
+    </div>
+
+    <div class="card" id="meal-log-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <div class="card-kicker">FOOD LOG</div>
+          <h2 class="card-title">Logged Meals</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn xs sec" id="btn-copy-prev-meals" title="Copy all meals from the previous day">&#8617; Copy Prev Day</button>
+          <span style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);" id="meal-count-lbl">0 meals</span>
+        </div>
+      </div>
+      <div class="meal-log-list" id="meal-log-list"></div>
+    </div>
+
+    <div class="card" id="fav-meals-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <div class="card-kicker">1-TAP RE-LOG (ZERO API CALLS)</div>
+          <h2 class="card-title">Favorite Meals</h2>
+        </div>
+        <span style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);" id="fav-count-lbl">0 saved</span>
+      </div>
+      <div id="fav-meals-list" class="fav-meals-list"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <div class="card-kicker">WEEKLY TREND</div>
+          <h2 class="card-title">7-Day Intake</h2>
+          <div style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-muted);margin-top:2px;" id="nut-chart-avg">Avg: 0 kcal · 0g P</div>
+        </div>
+        <div class="chip-row" id="nut-chart-mode-chips">
+          <button type="button" class="chip active" data-nchart="cals">Calories</button>
+          <button type="button" class="chip" data-nchart="protein">Protein</button>
+        </div>
+      </div>
+      <div class="nut-chart-wrap" id="nut-chart-wrap">
+        <div class="nut-chart-target-line" id="nut-chart-target-line"><span class="nut-chart-target-tag" id="nut-chart-target-tag"></span></div>
+        <div class="nut-chart-bars" id="nut-chart-bars"></div>
+        <div class="nut-chart-labels" id="nut-chart-labels"></div>
       </div>
     </div>
   </section>
@@ -2198,9 +2344,14 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           <button type="button" class="btn xs" id="btn-scan-open-key">API Key</button>
         </div>
 
+        <div class="scan-mode-bar" id="scan-mode-bar" role="group" aria-label="Scan mode">
+          <button type="button" class="scan-mode-btn active" data-scanmode="plate">Plate Photo</button>
+          <button type="button" class="scan-mode-btn" data-scanmode="label">Nutrition Label</button>
+        </div>
+
         <div class="scan-drop" id="scan-drop-zone">
           <div id="scan-empty-prompt">
-            <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Snap a plate photo or upload from gallery</div>
+            <div id="scan-prompt-title" style="font-size:13px;font-weight:700;margin-bottom:8px;">Snap a plate photo or upload from gallery</div>
             <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
               <label for="meal-cam-input" class="btn sm primary" style="cursor:pointer;">Take Photo</label>
               <label for="meal-gal-input" class="btn sm" style="cursor:pointer;">Upload Photo</label>
@@ -2408,6 +2559,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
       <span>Daily</span>
     </button>
+    <button class="mob-tab-btn" data-mob-tab="nutrition">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 3v7a3 3 0 006 0V3M7 3v7m0 3v8M16 3v18m0-18c2.5 0 4 2.5 4 6s-1.5 5-4 5"/></svg>
+      <span>Nutrition</span>
+    </button>
     <button class="mob-tab-btn" data-mob-tab="training">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg>
       <span>Training</span>
@@ -2533,7 +2688,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     priorities: "Daily Priorities",
     habits:     "Daily Habits",
     timeline:   "Hourly Schedule",
-    macros:     "Protein & Calories",
     timer:      "Focus & Workout Timer",
     stamp:      "Stamp Cycle",
     memo:       "Reflection & Memo"
@@ -2676,6 +2830,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       macroTargets: { protein: 180, cals: 2000, carbs: 200, fat: 65 },
       geminiApiKey: "",
       geminiModel: "gemini-3.5-flash-lite",
+      favoriteMeals: [],
       weeklyReview: { win: "", next: "" },
       customTemplates: [], // { id, name, schedule:{} }
       customStickers: [],  // { id, label, img }
@@ -2711,6 +2866,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         geminiModel: ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"].includes(p.geminiModel) ? p.geminiModel : "gemini-3.5-flash-lite",
         customTemplates: Array.isArray(p.customTemplates) ? p.customTemplates : [],
         customStickers: Array.isArray(p.customStickers) ? p.customStickers : [],
+        favoriteMeals: Array.isArray(p.favoriteMeals) ? p.favoriteMeals : [],
         defaultWidgetShapes: (p.defaultWidgetShapes && typeof p.defaultWidgetShapes === 'object') ? p.defaultWidgetShapes : {},
         macroTargets: { ...b.macroTargets, ...(p.macroTargets || {}) },
         weeklyReview: { ...b.weeklyReview, ...(p.weeklyReview || {}) },
@@ -3079,6 +3235,70 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     gridEl.innerHTML = htmlStr;
   }
 
+  let nutChartMode = "cals";
+
+  function renderNutritionChart() {
+    const barsEl = document.getElementById("nut-chart-bars");
+    const lblsEl = document.getElementById("nut-chart-labels");
+    const avgEl = document.getElementById("nut-chart-avg");
+    const lineEl = document.getElementById("nut-chart-target-line");
+    const tagEl = document.getElementById("nut-chart-target-tag");
+    if (!barsEl || !lblsEl) return;
+
+    const mt = state.macroTargets || { protein: 180, cals: 2000 };
+    const isPro = nutChartMode === "protein";
+    const targetVal = isPro ? (mt.protein || 180) : (mt.cals || 2000);
+
+    const days = [];
+    let sumCal = 0, sumPro = 0, loggedDays = 0;
+    for (let i = -6; i <= 0; i++) {
+      const k = shiftDateKey(activeDateKey, i);
+      const d = parseDateKey(k);
+      const rawLog = state.dailyLogs[k];
+      let cals = 0, pro = 0;
+      if (rawLog) {
+        syncDayMacros(rawLog);
+        cals = rawLog.macros.cals || 0;
+        pro = rawLog.macros.protein || 0;
+      }
+      if (cals > 0 || pro > 0) { sumCal += cals; sumPro += pro; loggedDays++; }
+      days.push({ key: k, dow: DOW_SHORT[d.getDay()], dayNum: d.getDate(), cals, pro });
+    }
+
+    const avgCal = loggedDays ? Math.round(sumCal / loggedDays) : 0;
+    const avgPro = loggedDays ? Math.round(sumPro / loggedDays) : 0;
+    avgEl.textContent = loggedDays
+      ? `7-Day Avg (${loggedDays}d logged): ${avgCal.toLocaleString()} kcal · ${avgPro}g P`
+      : `7-Day Avg: No days logged yet`;
+
+    const maxData = Math.max(targetVal * 1.15, ...days.map(d => isPro ? d.pro : d.cals), 10);
+    const targetPct = Math.min(96, Math.max(8, Math.round((targetVal / maxData) * 100)));
+    // Position dashed line relative to the 132px bar area (plus 18px top padding, minus ~18px value label space)
+    const barMaxPx = 104;
+    const bottomOffsetPx = 4 + Math.round((targetPct / 100) * barMaxPx);
+    lineEl.style.bottom = (bottomOffsetPx + 24) + "px";
+    tagEl.textContent = isPro ? `Goal ${targetVal}g` : `Goal ${targetVal}`;
+
+    barsEl.innerHTML = days.map(d => {
+      const val = isPro ? d.pro : d.cals;
+      const hPx = val > 0 ? Math.max(5, Math.round((val / maxData) * barMaxPx)) : 3;
+      const sel = d.key === activeDateKey ? "is-sel" : "";
+      const vTxt = val > 0 ? (isPro ? `${val}g` : `${val}`) : "";
+      return `
+        <div class="nut-bar-col ${sel}" data-nut-jump="${d.key}" title="${d.key}: ${d.cals} kcal · ${d.pro}g P">
+          <span class="nut-bar-val">${vTxt}</span>
+          <div class="nut-bar-track">
+            <div class="nut-bar-fill ${isPro ? "pro" : ""} ${val === 0 ? "empty" : ""}" style="height:${hPx}px;"></div>
+          </div>
+        </div>`;
+    }).join("");
+
+    lblsEl.innerHTML = days.map(d => {
+      const sel = d.key === activeDateKey ? "is-sel" : "";
+      return `<div class="nut-chart-lbl ${sel}" data-nut-jump="${d.key}">${d.dow}<br>${d.dayNum}</div>`;
+    }).join("");
+  }
+
   // ===== RENDER TAB 1: DAILY PAGE =====
   let activeStackFilter = "all";
 
@@ -3181,31 +3401,82 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       return `<div class="micro-item"><span>${d.label}</span><strong>${val}${d.unit} <span style="font-weight:500;color:var(--text-muted);">(${pct}%)</span></strong></div>`;
     }).join("");
 
+    const nutTodayBtn = document.getElementById("btn-nut-today");
+    if (nutTodayBtn) nutTodayBtn.classList.toggle("is-today", isToday);
+
+    // Daily Remaining Counter
+    const remCal = (mt.cals || 2000) - (m.cals || 0);
+    const remPro = (mt.protein || 180) - (m.protein || 0);
+    const remCarb = tCarb - (m.carbs || 0);
+    const remFat = tFat - (m.fat || 0);
+    const calPillCls = remCal < 0 ? "over" : (remCal <= 150 ? "good" : "");
+    const calPillTxt = remCal >= 0 ? `${remCal.toLocaleString()} kcal left` : `${Math.abs(remCal).toLocaleString()} kcal over`;
+    const proPillCls = remPro <= 0 ? "good" : "accent";
+    const proPillTxt = remPro > 0 ? `${remPro}g P left` : `Protein goal hit ✓`;
+    document.getElementById("nut-remaining-bar").innerHTML = `
+      <span class="nut-rem-pill ${calPillCls}">${calPillTxt}</span>
+      <span class="nut-rem-pill ${proPillCls}">${proPillTxt}</span>
+      <span class="nut-rem-pill">${remCarb >= 0 ? remCarb + "g C" : "+" + Math.abs(remCarb) + "g C"} &middot; ${remFat >= 0 ? remFat + "g F" : "+" + Math.abs(remFat) + "g F"}</span>
+    `;
+
+    const favTitles = new Set((state.favoriteMeals || []).map(f => (f.title || "").toLowerCase()));
     const meals = log.meals || [];
-    const mSec = document.getElementById("meal-log-section");
-    mSec.style.display = meals.length ? "block" : "none";
-    document.getElementById("meal-log-list").innerHTML = meals.map(ml => {
-      const t = ml.totals || sumMealItems(ml.items);
-      const thumb = ml.imageThumb
-        ? `<img src="${ml.imageThumb}" class="meal-thumb" alt="">`
-        : `<div class="meal-thumb-ph">&#127869;</div>`;
-      return `
-        <div class="meal-card">
-          ${thumb}
-          <div class="meal-info">
-            <div class="meal-name">${escHtml(ml.title || "Meal")}</div>
-            <div class="meal-meta">
-              <span>${escHtml(ml.mealType || "Meal")}</span>
-              <span style="color:var(--accent);font-weight:700;">${t.cals} kcal</span>
-              <span>P ${t.protein}g · C ${t.carbs}g · F ${t.fat}g</span>
+    document.getElementById("meal-count-lbl").textContent = `${meals.length} meal${meals.length === 1 ? "" : "s"}`;
+    const mList = document.getElementById("meal-log-list");
+    if (!meals.length) {
+      mList.innerHTML = `<div style="text-align:center;padding:18px 10px;color:var(--text-muted);font-size:12.5px;">No meals scanned or logged for this date yet. Tap <strong>+ Scan Meal</strong> above to snap a plate, scan a nutrition label, or type what you ate.</div>`;
+    } else {
+      mList.innerHTML = meals.map(ml => {
+        const t = ml.totals || sumMealItems(ml.items);
+        const isFav = favTitles.has((ml.title || "").toLowerCase());
+        const thumb = ml.imageThumb
+          ? `<img src="${ml.imageThumb}" class="meal-thumb" alt="">`
+          : `<div class="meal-thumb-ph">&#127869;</div>`;
+        return `
+          <div class="meal-card">
+            ${thumb}
+            <div class="meal-info">
+              <div class="meal-top-row">
+                <div class="meal-name">${escHtml(ml.title || "Meal")}</div>
+                <button type="button" class="btn xs" style="color:var(--text-muted);padding:2px 6px;" data-meal-del="${ml.id}" title="Delete">&times;</button>
+              </div>
+              <div class="meal-meta">
+                <span>${escHtml(ml.mealType || "Meal")}</span>
+                <span style="color:var(--accent);font-weight:700;">${t.cals} kcal</span>
+                <span>P ${t.protein}g &middot; C ${t.carbs}g &middot; F ${t.fat}g</span>
+              </div>
+              <div class="meal-actions">
+                <button type="button" class="btn xs ${isFav ? "warn" : ""}" data-meal-fav="${ml.id}" title="Save as 1-tap favorite">${isFav ? "&#9733; Saved" : "&#9734; Favorite"}</button>
+                <button type="button" class="btn xs sec" data-meal-refine="${ml.id}">Refine with AI</button>
+              </div>
             </div>
-          </div>
-          <div class="meal-actions">
-            <button type="button" class="btn xs sec" data-meal-refine="${ml.id}">Refine</button>
-            <button type="button" class="btn xs" style="color:var(--text-muted);" data-meal-del="${ml.id}" title="Delete">&times;</button>
-          </div>
-        </div>`;
-    }).join("");
+          </div>`;
+      }).join("");
+    }
+
+    // Favorite Meals (1-Tap Re-Log)
+    const favs = state.favoriteMeals || [];
+    document.getElementById("fav-count-lbl").textContent = `${favs.length} saved`;
+    const fList = document.getElementById("fav-meals-list");
+    if (!favs.length) {
+      fList.innerHTML = `<div style="grid-column:1/-1;font-size:12px;color:var(--text-muted);font-style:italic;padding:6px 0;">Tap <strong>&#9734; Favorite</strong> on any logged meal to save it here for instant 1-tap re-logging.</div>`;
+    } else {
+      fList.innerHTML = favs.map(fv => {
+        const t = fv.totals || sumMealItems(fv.items);
+        return `
+          <div class="fav-meal-card">
+            <div class="fav-meal-info">
+              <div class="fav-meal-title" title="${escHtml(fv.title)}">${escHtml(fv.title)}</div>
+              <div class="fav-meal-sub">${t.cals} kcal &middot; P ${t.protein}g &middot; C ${t.carbs}g &middot; F ${t.fat}g</div>
+            </div>
+            <button type="button" class="btn xs primary" data-fav-log="${fv.id}">+ Log</button>
+            <button type="button" class="btn xs" style="color:var(--text-muted);padding:3px 5px;" data-fav-del="${fv.id}" title="Remove favorite">&times;</button>
+          </div>`;
+      }).join("");
+    }
+
+    // 7-Day Nutrition Chart
+    renderNutritionChart();
 
     // Recurring Habits
     document.getElementById("checkin-date-banner").textContent =
@@ -4169,6 +4440,9 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.getElementById("btn-day-prev").addEventListener("click", () => { activeDateKey = shiftDateKey(activeDateKey, -1); renderDaily(); });
     document.getElementById("btn-day-today").addEventListener("click", () => { activeDateKey = todayKey(); renderDaily(); });
     document.getElementById("btn-day-next").addEventListener("click", () => { activeDateKey = shiftDateKey(activeDateKey, 1); renderDaily(); });
+    document.getElementById("btn-nut-prev").addEventListener("click", () => { activeDateKey = shiftDateKey(activeDateKey, -1); renderDaily(); });
+    document.getElementById("btn-nut-today").addEventListener("click", () => { activeDateKey = todayKey(); renderDaily(); });
+    document.getElementById("btn-nut-next").addEventListener("click", () => { activeDateKey = shiftDateKey(activeDateKey, 1); renderDaily(); });
 
     function openDatePicker() {
       const cur = parseDateKey(activeDateKey);
@@ -4362,6 +4636,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     // ---- AI Meal Photo Scanner & Refine Engine ----
     let scanState = {
       editingMealId: null,
+      scanMode: "plate",
       mealType: "Lunch",
       imageB64: null,
       imageMime: "image/jpeg",
@@ -4400,6 +4675,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     function resetScanModal() {
       scanState = {
         editingMealId: null,
+        scanMode: "plate",
         mealType: guessMealType(),
         imageB64: null,
         imageMime: "image/jpeg",
@@ -4412,6 +4688,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       document.querySelectorAll("#scan-mealtype-chips [data-mtype]").forEach(c => {
         c.classList.toggle("active", c.dataset.mtype === scanState.mealType);
       });
+      applyScanModeUI("plate");
       document.getElementById("scan-empty-prompt").style.display = "block";
       document.getElementById("scan-preview-wrap").style.display = "none";
       document.getElementById("scan-preview-img").src = "";
@@ -4515,7 +4792,28 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       document.getElementById("scan-empty-prompt").style.display = "block";
     });
 
-    document.getElementById("scan-mealtype-chips").addEventListener("click", e => {
+    function applyScanModeUI(mode) {
+      scanState.scanMode = mode === "label" ? "label" : "plate";
+      document.querySelectorAll("#scan-mode-bar [data-scanmode]").forEach(b => {
+        b.classList.toggle("active", b.dataset.scanmode === scanState.scanMode);
+      });
+      const titleEl = document.getElementById("scan-prompt-title");
+      const noteEl = document.getElementById("scan-note-input");
+      if (scanState.scanMode === "label") {
+        if (titleEl) titleEl.textContent = "Snap a Nutrition Facts label photo";
+        if (noteEl) noteEl.placeholder = "Optional: specify servings eaten (e.g. 2 servings, half package, or 1.5 scoops)";
+      } else {
+        if (titleEl) titleEl.textContent = "Snap a plate photo or upload from gallery";
+        if (noteEl) noteEl.placeholder = "e.g. All air fried with dry rub, no oil — or type: 2 eggs, 1 cup white rice, 6oz chicken tenderloins";
+      }
+    }
+
+    document.getElementById("scan-mode-bar").addEventListener("click", e => {
+      const b = e.target.closest("[data-scanmode]"); if (!b) return;
+      applyScanModeUI(b.dataset.scanmode);
+    });
+
+        document.getElementById("scan-mealtype-chips").addEventListener("click", e => {
       const b = e.target.closest("[data-mtype]"); if (!b) return;
       scanState.mealType = b.dataset.mtype;
       document.querySelectorAll("#scan-mealtype-chips [data-mtype]").forEach(x => x.classList.toggle("active", x === b));
@@ -4552,38 +4850,75 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       };
     }
 
-    async function callGeminiNutrition(promptText, includeImage) {
+    const GEMINI_FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"];
+    const sleepMs = ms => new Promise(res => setTimeout(res, ms));
+
+    async function callGeminiNutrition(promptText, includeImage, onStatus) {
       const apiKey = (state.geminiApiKey || "").trim();
       if (!apiKey) {
-        const err = new Error("NO_API_KEY");
-        throw err;
+        throw new Error("NO_API_KEY");
       }
-      const model = state.geminiModel || "gemini-3.5-flash-lite";
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const primary = state.geminiModel || "gemini-3.5-flash-lite";
+      const modelsToTry = [primary, ...GEMINI_FALLBACK_MODELS.filter(m => m !== primary)];
       const parts = [{ text: promptText }];
       if (includeImage && scanState.imageB64) {
         parts.push({ inline_data: { mime_type: scanState.imageMime || "image/jpeg", data: scanState.imageB64 } });
       }
-      const resp = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: {
-            responseMimeType: "application/json"
-          }
-        })
+      const reqBody = JSON.stringify({
+        contents: [{ parts }],
+        generationConfig: { responseMimeType: "application/json" }
       });
-      const data = await resp.json().catch(() => ({}));
-      if (!resp.ok) {
-        throw new Error((data.error && data.error.message) || `Gemini API error (${resp.status})`);
+
+      let lastErr = new Error("Gemini is currently busy. Please try again in a moment.");
+      for (let mIdx = 0; mIdx < modelsToTry.length; mIdx++) {
+        const model = modelsToTry[mIdx];
+        const maxAttempts = mIdx === 0 ? 2 : 1;
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          if (onStatus) {
+            if (mIdx === 0 && attempt === 1) onStatus(`Analyzing with ${model}...`);
+            else if (mIdx === 0 && attempt > 1) onStatus(`High demand on ${model} — retrying...`);
+            else onStatus(`Busy — switching to ${model}...`);
+          }
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          let resp, data;
+          try {
+            resp = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: reqBody
+            });
+            data = await resp.json().catch(() => ({}));
+          } catch (netErr) {
+            lastErr = new Error("Network error reaching Gemini API. Check your connection.");
+            if (attempt < maxAttempts) { await sleepMs(1500); continue; }
+            break;
+          }
+
+          if (resp.ok) {
+            const txt = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+              ? data.candidates[0].content.parts.map(p => p.text || "").join("")
+              : "";
+            if (!txt) throw new Error("Empty response from Gemini.");
+            const cleaned = txt.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+            return JSON.parse(cleaned);
+          }
+
+          const errMsg = (data.error && data.error.message) || `Gemini API error (${resp.status})`;
+          lastErr = new Error(errMsg);
+          const isAuthOrBad = resp.status === 400 || resp.status === 401 || resp.status === 403;
+          if (isAuthOrBad) throw lastErr;
+
+          const isRetryable = resp.status === 503 || resp.status === 429 || resp.status === 500 || resp.status === 404 || /high demand|overload|unavailable|try again/i.test(errMsg);
+          if (!isRetryable) throw lastErr;
+
+          if (attempt < maxAttempts) {
+            await sleepMs(2000);
+          } else if (mIdx < modelsToTry.length - 1) {
+            await sleepMs(900);
+          }
+        }
       }
-      const txt = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
-        ? data.candidates[0].content.parts.map(p => p.text || "").join("")
-        : "";
-      if (!txt) throw new Error("Empty response from Gemini.");
-      const cleaned = txt.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-      return JSON.parse(cleaned);
+      throw lastErr;
     }
 
     const JSON_SCHEMA_HINT = `Return ONLY valid JSON with this exact shape:
@@ -4665,11 +5000,17 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       setScanStatus("scan-capture-status", "loading", `<span class="scan-spinner"></span><span>Analyzing meal nutrients with Gemini...</span>`);
       document.getElementById("btn-scan-analyze").disabled = true;
       try {
-        const prompt = `You are a precise nutritionist. Analyze the ${scanState.imageB64 ? "attached meal photo" : "described meal"} and estimate calories, macros (protein, carbs, fat), and micronutrients for each distinct food item.
+        const prompt = scanState.scanMode === "label"
+          ? `You are a precise nutrition label OCR reader. Transcribe the exact printed Nutrition Facts values from the attached label image${note ? ` and apply the user's serving note: "${note}"` : " for 1 serving"}.
+Read serving size, calories, protein, total carbs, total fat, fiber, total sugars, saturated fat, sodium, potassium, cholesterol, calcium, iron, vitamin C, and vitamin D directly from the label (use 0 if listed as 0g/0mg or omitted). State the exact serving size read and multiplier used in "assumptions".
+${JSON_SCHEMA_HINT}`
+          : `You are a precise nutritionist. Analyze the ${scanState.imageB64 ? "attached meal photo" : "described meal"} and estimate calories, macros (protein, carbs, fat), and micronutrients for each distinct food item.
 ${note ? `User note / context: "${note}"` : ""}
 Be realistic about cooking oils/methods and state them clearly in "assumptions".
 ${JSON_SCHEMA_HINT}`;
-        const parsed = await callGeminiNutrition(prompt, Boolean(scanState.imageB64));
+        const parsed = await callGeminiNutrition(prompt, Boolean(scanState.imageB64), msg => {
+          setScanStatus("scan-capture-status", "loading", `<span class="scan-spinner"></span><span>${escHtml(msg)}</span>`);
+        });
         scanState.title = parsed.title || "Logged Meal";
         scanState.assumptions = parsed.assumptions || "";
         scanState.refinements = note ? [note] : [];
@@ -4746,7 +5087,9 @@ User corrections to apply (all of them):
 
 Adjust calories, fat, protein, carbs, and micronutrients accurately (for example, switching from baked/pan-fried with oil to air-fried with no oil reduces fat and calories; changing cut of meat or portion size adjusts all macros/micros). Update "assumptions" to reflect the corrections.
 ${JSON_SCHEMA_HINT}`;
-        const parsed = await callGeminiNutrition(prompt, Boolean(scanState.imageB64));
+        const parsed = await callGeminiNutrition(prompt, Boolean(scanState.imageB64), msg => {
+          setScanStatus("scan-refine-status", "loading", `<span class="scan-spinner"></span><span>${escHtml(msg)}</span>`);
+        });
         scanState.title = parsed.title || scanState.title;
         scanState.assumptions = parsed.assumptions || scanState.assumptions;
         scanState.refinements = nextRefs;
@@ -4886,6 +5229,33 @@ ${JSON_SCHEMA_HINT}`;
         openModal("modal-meal-scan");
         return;
       }
+      const favBtn = e.target.closest("[data-meal-fav]");
+      if (favBtn) {
+        const ml = log.meals.find(x => x.id === favBtn.dataset.mealFav);
+        if (!ml) return;
+        if (!Array.isArray(state.favoriteMeals)) state.favoriteMeals = [];
+        const existingIdx = state.favoriteMeals.findIndex(f => (f.title || "").toLowerCase() === (ml.title || "").toLowerCase());
+        if (existingIdx >= 0) {
+          state.favoriteMeals.splice(existingIdx, 1);
+          saveState(true); renderDaily();
+          showToast(`Removed "${ml.title}" from Favorites`);
+        } else {
+          state.favoriteMeals.unshift({
+            id: "fav-" + Date.now(),
+            title: ml.title || "Saved Meal",
+            mealType: ml.mealType || "Lunch",
+            imageThumb: ml.imageThumb || null,
+            assumptions: ml.assumptions || "",
+            refinements: Array.isArray(ml.refinements) ? [...ml.refinements] : [],
+            items: JSON.parse(JSON.stringify(ml.items || [])),
+            totals: JSON.parse(JSON.stringify(ml.totals || sumMealItems(ml.items)))
+          });
+          chime([587, 784], 0.09);
+          saveState(true); renderDaily();
+          showToast(`Saved "${ml.title}" to Favorites`);
+        }
+        return;
+      }
       const delBtn = e.target.closest("[data-meal-del]");
       if (delBtn) {
         const idx = log.meals.findIndex(x => x.id === delBtn.dataset.mealDel);
@@ -4897,6 +5267,88 @@ ${JSON_SCHEMA_HINT}`;
           log.meals.splice(idx, 0, removed); syncDayMacros(log); saveState(false); renderAll();
         });
       }
+    });
+
+    // Favorite Meals 1-tap Re-Log & Delete
+    document.getElementById("fav-meals-list").addEventListener("click", e => {
+      const logBtn = e.target.closest("[data-fav-log]");
+      if (logBtn) {
+        const fv = (state.favoriteMeals || []).find(f => f.id === logBtn.dataset.favLog);
+        if (!fv) return;
+        const log = getDayLog(activeDateKey);
+        const clone = {
+          id: "ml-" + Date.now(),
+          title: fv.title,
+          mealType: fv.mealType || guessMealType(),
+          imageThumb: fv.imageThumb || null,
+          assumptions: fv.assumptions || "",
+          refinements: Array.isArray(fv.refinements) ? [...fv.refinements] : [],
+          items: JSON.parse(JSON.stringify(fv.items || [])),
+          totals: JSON.parse(JSON.stringify(fv.totals || sumMealItems(fv.items)))
+        };
+        log.meals.unshift(clone);
+        syncDayMacros(log);
+        chime([523, 659], 0.09);
+        saveState(true); renderAll();
+        showToast(`Logged "${clone.title}"`, "Undo", () => {
+          log.meals = log.meals.filter(x => x.id !== clone.id);
+          syncDayMacros(log); saveState(false); renderAll();
+        });
+        return;
+      }
+      const delBtn = e.target.closest("[data-fav-del]");
+      if (delBtn) {
+        const idx = (state.favoriteMeals || []).findIndex(f => f.id === delBtn.dataset.favDel);
+        if (idx < 0) return;
+        const removed = state.favoriteMeals.splice(idx, 1)[0];
+        saveState(true); renderDaily();
+        showToast(`Removed "${removed.title}"`, "Undo", () => {
+          state.favoriteMeals.splice(idx, 0, removed); saveState(false); renderDaily();
+        });
+      }
+    });
+
+    // Copy Previous Day's Meals
+    document.getElementById("btn-copy-prev-meals").addEventListener("click", () => {
+      const prevLog = getDayLog(shiftDateKey(activeDateKey, -1));
+      const prevMeals = prevLog.meals || [];
+      if (!prevMeals.length) {
+        showToast("No logged meals found on the previous day");
+        return;
+      }
+      const curLog = getDayLog(activeDateKey);
+      const prevSnapshot = JSON.parse(JSON.stringify(curLog.meals || []));
+      const nowBase = Date.now();
+      const clones = prevMeals.map((ml, i) => ({
+        id: "ml-" + (nowBase + i),
+        title: ml.title,
+        mealType: ml.mealType,
+        imageThumb: ml.imageThumb || null,
+        assumptions: ml.assumptions || "",
+        refinements: Array.isArray(ml.refinements) ? [...ml.refinements] : [],
+        items: JSON.parse(JSON.stringify(ml.items || [])),
+        totals: JSON.parse(JSON.stringify(ml.totals || sumMealItems(ml.items)))
+      }));
+      curLog.meals = clones.concat(curLog.meals || []);
+      syncDayMacros(curLog);
+      chime([523, 659], 0.09);
+      saveState(true); renderAll();
+      showToast(`Copied ${clones.length} meal${clones.length === 1 ? "" : "s"} from previous day`, "Undo", () => {
+        curLog.meals = prevSnapshot; syncDayMacros(curLog); saveState(false); renderAll();
+      });
+    });
+
+    // 7-Day Nutrition Chart toggle & date jump
+    document.getElementById("nut-chart-mode-chips").addEventListener("click", e => {
+      const b = e.target.closest("[data-nchart]"); if (!b) return;
+      nutChartMode = b.dataset.nchart;
+      document.querySelectorAll("#nut-chart-mode-chips [data-nchart]").forEach(x => x.classList.toggle("active", x === b));
+      renderNutritionChart();
+    });
+    document.getElementById("nut-chart-wrap").addEventListener("click", e => {
+      const col = e.target.closest("[data-nut-jump]"); if (!col) return;
+      activeDateKey = col.dataset.nutJump;
+      renderAll();
     });
 
     // Rest Days & Presets
