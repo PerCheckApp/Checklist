@@ -882,8 +882,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   border-color: var(--w-stroke);
 }
 
-/* Shared wrapper ONLY for torn-top sticky note */
-.daily-widget[data-wshape="sticky"] {
+/* Shared wrapper for ALL literal non-paper shapes */
+.daily-widget:not([data-wshape="paper"]) {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -892,8 +892,13 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   margin-bottom: 18px;
   filter: drop-shadow(0 5px 11px rgba(28, 25, 22, 0.10));
 }
-[data-mode="dark"] .daily-widget[data-wshape="sticky"] {
+[data-mode="dark"] .daily-widget:not([data-wshape="paper"]) {
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
+}
+/* Suppress v1.4 card::before/after flourishes when a literal shape is active */
+.daily-widget:not([data-wshape="paper"])::before,
+.daily-widget:not([data-wshape="paper"])::after {
+  display: none !important;
 }
 
 .w-cap-top, .w-cap-bot {
@@ -908,7 +913,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   width: 100%;
   display: block;
 }
-.daily-widget[data-wshape="sticky"] > .w-cap-top {
+.daily-widget:not([data-wshape="paper"]) > .w-cap-top,
+.daily-widget:not([data-wshape="paper"]) > .w-cap-bot {
   display: block;
 }
 
@@ -1063,18 +1069,15 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 }
 
 
-/* ===== v2.6: CLEAN STATIONERY DAILY WIDGET STYLES ===== */
-.daily-widget:not([data-wshape="sticky"]) {
-  background: var(--w-bg);
-  border: 1.5px solid var(--w-stroke);
-  padding: 12px 16px 15px !important;
-  overflow: visible !important;
-}
-.daily-widget:not([data-wshape="sticky"]) > .w-inner {
-  padding-top: 24px !important;
-}
-.daily-widget[data-wshape="sticky"] > .w-inner {
+/* ===== v1.9: CLEAN STATIONERY (CLASSIC PAPER, STICKY NOTE & PAPER TINTS) ===== */
+.daily-widget > .w-inner {
   padding-top: 34px !important;
+}
+.daily-widget[data-wshape="paper"] {
+  padding: 12px 16px 15px !important;
+}
+.daily-widget[data-wshape="paper"] > .w-inner {
+  padding-top: 24px !important;
 }
 .w-shape-btn {
   position: absolute !important;
@@ -1082,395 +1085,18 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   right: 10px !important;
   z-index: 12 !important;
 }
-.daily-widget:not([data-wshape="sticky"]) .w-shape-btn {
+.daily-widget[data-wshape="paper"] .w-shape-btn {
   top: -2px !important;
   right: 0px !important;
 }
 
-/* Clean 2x2 picker for Classic Paper, Sticky Note, Pushpin Tack & Postage Stamp */
+/* Clean 2-column picker for Classic Paper & Sticky Note */
 .wshape-grid { grid-template-columns: repeat(2, 1fr) !important; }
-
-/* Daily Widget Stationery Styles */
-.daily-widget[data-wshape="pin"]::before {
-  content: "";
-  position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
-  width: 14px; height: 14px; border-radius: 50%; z-index: 5;
-  background: radial-gradient(circle at 35% 35%, #F28B74, var(--accent) 62%, #7D2616 100%);
-  border: 1.5px solid rgba(255,255,255,.55);
-  box-shadow: 0 2px 5px rgba(0,0,0,.32);
-  pointer-events: none;
-}
-
-.daily-widget[data-wshape="stamp"] {
-  border-radius: 2px;
-  border: 3px dotted var(--w-stroke) !important;
-  box-shadow: inset 0 0 0 4px var(--w-bg), inset 0 0 0 5px color-mix(in srgb, var(--accent) 38%, transparent), var(--shadow-sm);
-}
 
 /* Clean Sticky Note (zero clipping on bottom-right buttons) */
 .daily-widget[data-wshape="sticky"] > .w-inner {
   clip-path: none !important;
   border-bottom-right-radius: 16px;
-}
-
-
-/* ===== v2.0: 2027 VISION BOARD ===== */
-.mob-nav-grid { grid-template-columns: repeat(5, 1fr) !important; }
-.vision-hero {
-  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
-  padding-bottom: 12px; border-bottom: 1px solid var(--border);
-}
-.vision-word-row {
-  display: grid; grid-template-columns: 180px 1fr; gap: 10px; margin-top: 12px;
-}
-@media (max-width: 600px) { .vision-word-row { grid-template-columns: 1fr; } }
-.vision-word-box {
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
-  padding: 9px 11px; display: flex; flex-direction: column; gap: 3px;
-}
-.vision-word-box label {
-  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: .07em;
-  text-transform: uppercase; color: var(--text-muted);
-}
-.vision-word-input {
-  border: none; background: transparent; font-family: var(--font-heading); font-size: 18px;
-  font-weight: 700; color: var(--accent); outline: none; width: 100%; padding: 0;
-}
-.vision-motto-input {
-  border: none; background: transparent; font-family: var(--font-serif); font-size: 14.5px;
-  font-style: italic; color: var(--text); outline: none; width: 100%; padding: 2px 0 0;
-}
-
-.vision-toolbar {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-  margin-top: 12px;
-}
-.vision-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 16px; margin-top: 16px; align-items: start;
-}
-@media (max-width: 520px) { .vision-grid { grid-template-columns: 1fr; } }
-
-.vision-card {
-  position: relative;
-  background: var(--v-bg, var(--surface));
-  border: 1.5px solid var(--v-stroke, var(--border));
-  border-radius: 6px;
-  padding: 16px 14px 12px;
-  box-shadow: 0 4px 12px rgba(31, 30, 28, 0.07);
-  display: flex; flex-direction: column; gap: 8px;
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.vision-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.vision-card::before {
-  content: "";
-  position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
-  width: 58px; height: 15px; border-radius: 2px;
-  background: color-mix(in srgb, var(--accent) 26%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  pointer-events: none;
-}
-.vision-card[data-vtint="sky"]       { --v-bg: #EEF6FD; --v-stroke: #8BB6DF; }
-.vision-card[data-vtint="cream"]     { --v-bg: #FFF9DC; --v-stroke: #D8BF78; }
-.vision-card[data-vtint="parchment"] { --v-bg: #F4EBD7; --v-stroke: #B89B6E; }
-.vision-card[data-vtint="sage"]      { --v-bg: #ECF4EE; --v-stroke: #88AE93; }
-.vision-card[data-vtint="blush"]     { --v-bg: #FDF0EE; --v-stroke: #D99B92; }
-.vision-card[data-vtint="obsidian"]  { --v-bg: #1E1C1A; --v-stroke: #C84B31; color: #F2ECE2; }
-
-[data-mode="dark"] .vision-card[data-vtint="sky"]       { --v-bg: #172331; --v-stroke: #4D79A6; }
-[data-mode="dark"] .vision-card[data-vtint="cream"]     { --v-bg: #292417; --v-stroke: #8C7338; }
-[data-mode="dark"] .vision-card[data-vtint="parchment"] { --v-bg: #28221A; --v-stroke: #8B714A; }
-[data-mode="dark"] .vision-card[data-vtint="sage"]      { --v-bg: #18251D; --v-stroke: #4B7A5A; }
-[data-mode="dark"] .vision-card[data-vtint="blush"]     { --v-bg: #2B1C1B; --v-stroke: #9C5B53; }
-[data-mode="dark"] .vision-card[data-vtint="obsidian"]  { --v-bg: #121110; --v-stroke: #E06D53; }
-
-.vision-card.achieved {
-  border-color: var(--accent);
-}
-.vision-img-wrap {
-  width: 100%; aspect-ratio: 4/3; border-radius: 4px; overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-  background: var(--surface-2); position: relative;
-}
-.vision-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.vision-done-seal {
-  position: absolute; top: 8px; right: 8px;
-  padding: 2px 7px; border-radius: 999px;
-  background: var(--accent); color: var(--accent-text);
-  font-family: var(--font-mono); font-size: 10px; font-weight: 800; letter-spacing: .04em;
-  box-shadow: 0 2px 6px rgba(0,0,0,.22);
-}
-.vision-title {
-  margin: 0; font-family: var(--font-heading); font-size: 15.5px; font-weight: 700; line-height: 1.25;
-}
-.vision-note {
-  margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; white-space: pre-wrap;
-}
-.vision-card[data-vtint="obsidian"] .vision-note { color: #BDB4A7; }
-.vision-meta {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
-  padding-top: 6px; border-top: 1px dashed color-mix(in srgb, var(--border) 80%, transparent);
-  margin-top: auto;
-}
-.vision-actions { display: flex; gap: 4px; align-items: center; }
-
-
-/* ===== v2.1: VISION PROGRESS TRACKER & EXACT MACRO INPUTS ===== */
-.macro-exact-row {
-  display: flex; gap: 4px; align-items: center; margin-top: 2px;
-}
-.macro-exact-input {
-  flex: 1; min-width: 0; padding: 4px 7px !important; font-size: 12px !important;
-  font-family: var(--font-mono); font-weight: 700; background: var(--surface) !important;
-}
-@media (max-width: 580px) {
-  .macro-exact-input { font-size: 14px !important; padding: 5px 7px !important; }
-}
-
-.vis-prog-wrap {
-  display: flex; flex-direction: column; gap: 6px;
-  padding: 8px 9px; border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--surface) 65%, transparent);
-  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
-}
-.vision-card[data-vtint="obsidian"] .vis-prog-wrap {
-  background: rgba(255,255,255,.05); border-color: #463F39;
-}
-.vis-prog-head {
-  display: flex; justify-content: space-between; align-items: center;
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-}
-.vis-prog-frac { color: var(--accent); font-weight: 800; }
-.vis-log-chips {
-  display: flex; gap: 5px; flex-wrap: wrap; align-items: center;
-}
-.vis-log-chip {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 2px 7px; border-radius: 999px;
-  background: var(--surface); border: 1px solid var(--border);
-  font-size: 11px; font-weight: 600; color: var(--text);
-}
-.vision-card[data-vtint="obsidian"] .vis-log-chip {
-  background: #2A2724; border-color: #4B443E; color: #F2ECE2;
-}
-.vis-log-chip button {
-  font-size: 12px; line-height: 1; color: var(--text-muted); padding: 0 1px;
-}
-.vis-log-chip button:hover { color: var(--danger); }
-.vis-add-row {
-  display: flex; gap: 4px; align-items: center; margin-top: 2px;
-}
-.vis-add-input {
-  flex: 1; min-width: 0; padding: 4px 8px !important; font-size: 12px !important;
-  background: var(--surface) !important;
-}
-.vision-card[data-vtint="obsidian"] .vis-add-input {
-  background: #2A2724 !important; border-color: #463F39 !important; color: #F2ECE2 !important;
-}
-
-
-/* ===== v2.2: HIDE/SHOW DAILY WIDGETS ===== */
-.daily-widget.w-hidden { display: none !important; }
-.pers-widget-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 5px;
-}
-@media (max-width: 440px) { .pers-widget-grid { grid-template-columns: 1fr; } }
-.pers-widget-chk {
-  display: flex; align-items: center; gap: 7px; padding: 6px 9px;
-  border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);
-  font-size: 12px; font-weight: 600; cursor: pointer;
-}
-.pers-widget-chk input { accent-color: var(--accent); margin: 0; }
-
-
-/* ===== v2.3: VISION BOARD CUSTOMIZATION (BACKDROPS, ANGLES, POLAROID/PIN/CLEAN, WIDE) ===== */
-.vision-board-wrap {
-  margin-top: 14px;
-  border-radius: var(--radius);
-  padding: 18px 16px 22px;
-  border: 1px solid var(--border);
-  transition: background .2s ease, border-color .2s ease;
-}
-.vision-board-wrap[data-backdrop="grid"] {
-  background-color: transparent;
-  border-color: transparent;
-  padding: 4px 0 12px;
-}
-.vision-board-wrap[data-backdrop="cork"] {
-  background-color: #D2B289;
-  background-image:
-    radial-gradient(rgba(110, 74, 38, 0.22) 1.1px, transparent 1.1px),
-    radial-gradient(rgba(255, 240, 214, 0.28) 1px, transparent 1px);
-  background-size: 14px 14px, 21px 21px;
-  background-position: 0 0, 7px 7px;
-  border-color: #B49063;
-  box-shadow: inset 0 2px 12px rgba(70, 44, 18, 0.16);
-}
-.vision-board-wrap[data-backdrop="linen"] {
-  background-color: #F3EDE2;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(140, 128, 110, 0.06) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg, rgba(140, 128, 110, 0.06) 0 1px, transparent 1px 4px);
-  border-color: #D8CFC0;
-}
-.vision-board-wrap[data-backdrop="dark"] {
-  background-color: #1A1917;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 18px 18px;
-  border-color: #34312C;
-}
-[data-mode="dark"] .vision-board-wrap[data-backdrop="cork"] {
-  background-color: #5C462E;
-  border-color: #463522;
-}
-[data-mode="dark"] .vision-board-wrap[data-backdrop="linen"] {
-  background-color: #24221E;
-  border-color: #3A362F;
-}
-
-.vision-grid {
-  margin-top: 0 !important;
-  gap: 20px 18px !important;
-}
-
-/* Crisp Tilt (no GPU layer blur, no hover scale) & Wide Hero Card */
-.vision-card {
-  transform: rotate(var(--v-rot, 0deg));
-  backface-visibility: visible;
-}
-.vision-card:hover {
-  transform: rotate(var(--v-rot, 0deg)) translateY(-2px) !important;
-  z-index: 4;
-}
-
-/* Expanded Card Styles (v2.5) */
-/* 1. Corner Mounts (Photo Album Tabs) */
-.vision-card[data-vstyle="corners"]::before { display: none; }
-.vision-card[data-vstyle="corners"] {
-  border-radius: 2px;
-  box-shadow: 0 3px 10px rgba(31, 30, 28, 0.08);
-  background-image:
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 78%, transparent) 12px, transparent 12.5px),
-    linear-gradient(225deg, color-mix(in srgb, var(--accent) 78%, transparent) 12px, transparent 12.5px),
-    linear-gradient(45deg,  color-mix(in srgb, var(--accent) 78%, transparent) 12px, transparent 12.5px),
-    linear-gradient(315deg, color-mix(in srgb, var(--accent) 78%, transparent) 12px, transparent 12.5px);
-  background-position: top left, top right, bottom left, bottom right;
-  background-size: 20px 20px;
-  background-repeat: no-repeat;
-}
-
-/* 2. Binder Clip / Metal Tab */
-.vision-card[data-vstyle="clip"]::before {
-  width: 34px; height: 14px; top: -10px;
-  border-radius: 6px 6px 2px 2px;
-  background: linear-gradient(180deg, #524E49 0%, #2C2926 100%);
-  border: 1.5px solid #8A847C;
-  box-shadow: 0 2px 4px rgba(0,0,0,.28), inset 0 2px 0 rgba(255,255,255,.25);
-  transform: translateX(-50%);
-}
-
-/* 3. Index Card (Ruled + Top Red/Accent Margin Line) */
-.vision-card[data-vstyle="index"]::before { display: none; }
-.vision-card[data-vstyle="index"] {
-  border-radius: 3px;
-  border-top: 3px solid var(--accent);
-  background-image:
-    linear-gradient(to bottom, transparent 22px, color-mix(in srgb, var(--accent) 32%, transparent) 22px, color-mix(in srgb, var(--accent) 32%, transparent) 23.5px, transparent 23.5px),
-    repeating-linear-gradient(to bottom, transparent 0, transparent 23px, color-mix(in srgb, var(--border) 55%, transparent) 23px, color-mix(in srgb, var(--border) 55%, transparent) 24px);
-}
-
-/* 4. Postage Stamp (Perforated Border + Inner Dashed Rule) */
-.vision-card[data-vstyle="stamp"]::before { display: none; }
-.vision-card[data-vstyle="stamp"] {
-  border-radius: 2px;
-  border: 3px dotted var(--v-stroke, var(--border));
-  box-shadow: inset 0 0 0 4px var(--v-bg, var(--surface)), inset 0 0 0 5px color-mix(in srgb, var(--accent) 38%, transparent), 0 4px 12px rgba(31,30,28,.08);
-  padding: 16px 15px 14px;
-}
-
-/* 5. Gallery Mat (Museum Double-Line Frame) */
-.vision-card[data-vstyle="gallery"]::before { display: none; }
-.vision-card[data-vstyle="gallery"] {
-  border-radius: 2px;
-  border: 1.5px solid var(--text);
-  box-shadow: inset 0 0 0 4px var(--v-bg, var(--surface)), inset 0 0 0 5px color-mix(in srgb, var(--text) 35%, transparent), 0 5px 14px rgba(31,30,28,.09);
-  padding: 17px 16px 15px;
-}
-
-/* 6. Diagonal Corner Tape (Scrapbook) */
-.vision-card[data-vstyle="corner-tape"]::before {
-  left: 16px; top: -6px; width: 46px; height: 14px;
-  transform: rotate(-28deg);
-  background: color-mix(in srgb, var(--accent) 28%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
-}
-
-@media (min-width: 640px) {
-  .vision-card.is-wide {
-    grid-column: span 2;
-  }
-  .vision-card.is-wide .vision-img-wrap {
-    aspect-ratio: 16/9;
-  }
-}
-
-/* Card Styles: tape (default), polaroid, pin, clean */
-.vision-card[data-vstyle="clean"]::before { display: none; }
-.vision-card[data-vstyle="pin"]::before {
-  width: 14px; height: 14px; border-radius: 50%; top: -7px;
-  background: radial-gradient(circle at 35% 35%, #F28B74, var(--accent) 62%, #7D2616 100%);
-  border: 1.5px solid rgba(255,255,255,.55);
-  box-shadow: 0 2px 5px rgba(0,0,0,.32);
-  transform: translateX(-50%);
-}
-.vision-card[data-vstyle="polaroid"] {
-  background: #FFFFFF !important;
-  border: 1px solid #DFDAD0 !important;
-  border-radius: 3px !important;
-  padding: 10px 10px 16px !important;
-  box-shadow: 0 6px 16px rgba(24, 21, 18, 0.14) !important;
-  color: #1F1E1C !important;
-}
-.vision-card[data-vstyle="polaroid"]::before {
-  width: 52px; height: 13px; top: -7px; opacity: 0.78;
-}
-.vision-card[data-vstyle="polaroid"] .vision-img-wrap {
-  border-radius: 1px;
-  border: 1px solid rgba(0,0,0,.08);
-}
-.vision-card[data-vstyle="polaroid"] .vision-note {
-  color: #6B655D !important;
-}
-.vision-card[data-vstyle="polaroid"] .vision-title {
-  font-family: var(--font-serif);
-}
-[data-mode="dark"] .vision-card[data-vstyle="polaroid"] {
-  background: #F6F3EC !important;
-  color: #1F1E1C !important;
-}
-[data-mode="dark"] .vision-card[data-vstyle="polaroid"] .tag-pill {
-  background: #ECE7DC; color: #5E584F; border-color: #D7D0C2;
-}
-[data-mode="dark"] .vision-card[data-vstyle="polaroid"] .vis-prog-wrap {
-  background: #FAF8F3; border-color: #DDD6C8; color: #1F1E1C;
-}
-[data-mode="dark"] .vision-card[data-vstyle="polaroid"] .vis-log-chip,
-[data-mode="dark"] .vision-card[data-vstyle="polaroid"] .vis-add-input {
-  background: #FFFFFF !important; color: #1F1E1C !important; border-color: #D6CFC2 !important;
-}
-
-.vision-board-controls {
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-}
-.vis-angle-row {
-  display: flex; align-items: center; gap: 10px; margin-top: 5px;
-}
-.vis-angle-row input[type="range"] {
-  flex: 1; accent-color: var(--accent); cursor: pointer;
-}
-.vis-angle-val {
-  font-family: var(--font-mono); font-size: 12px; font-weight: 800;
-  color: var(--accent); min-width: 34px; text-align: right;
 }
 
 /* ===== MODALS & UNDO TOAST ===== */
@@ -1499,6 +1125,153 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
 .toast-undo {
   color: var(--accent); font-weight: 800; text-decoration: underline; padding: 0 2px; font-size: 12.5px;
+}
+
+
+/* ===== AI MEAL SCANNER, FULL MACROS & MICRONUTRIENTS (v2.0) ===== */
+.sr-only-input {
+  position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none;
+}
+.macro-sub-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+}
+.macro-sub-box {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 7px 9px; display: flex; flex-direction: column; gap: 5px;
+}
+.macro-sub-head {
+  display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; font-family: var(--font-mono);
+}
+.bar-fill.carbs { background: var(--warn); }
+.bar-fill.fat { background: #6B7FA6; }
+
+.micro-drawer {
+  margin-top: 9px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface-2); overflow: hidden;
+}
+.micro-toggle {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 10px; font-size: 11.5px; font-weight: 700; font-family: var(--font-mono);
+  color: var(--text-muted); text-align: left;
+}
+.micro-toggle:hover { color: var(--text); }
+.micro-grid {
+  display: none; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  padding: 8px 10px 10px; border-top: 1px dashed var(--border);
+}
+.micro-drawer.open .micro-grid { display: grid; }
+.micro-drawer.open .micro-chev { transform: rotate(180deg); }
+.micro-chev { transition: transform .15s; display: inline-block; }
+.micro-item {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+  font-size: 11px; padding: 3px 6px; border-radius: 4px; background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+.micro-item span:first-child { color: var(--text-muted); }
+.micro-item strong { font-family: var(--font-mono); font-size: 11px; color: var(--text); }
+
+.meal-log-section { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border); }
+.meal-log-list { display: grid; gap: 6px; margin-top: 6px; }
+.meal-card {
+  display: flex; align-items: center; gap: 9px; padding: 7px 9px;
+  border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);
+}
+.meal-thumb {
+  width: 40px; height: 40px; border-radius: 4px; object-fit: cover; flex-shrink: 0;
+  border: 1px solid var(--border); background: var(--surface);
+}
+.meal-thumb-ph {
+  width: 40px; height: 40px; border-radius: 4px; flex-shrink: 0;
+  border: 1px solid var(--border); background: var(--surface);
+  display: grid; place-items: center; font-size: 16px; color: var(--text-muted);
+}
+.meal-info { flex: 1; min-width: 0; }
+.meal-name {
+  font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.meal-meta {
+  font-size: 10.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 2px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.meal-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
+/* AI Scan Modal */
+.scan-drop {
+  border: 1.5px dashed var(--border); border-radius: var(--radius-sm);
+  background: var(--surface-2); padding: 14px; text-align: center;
+  transition: border-color .15s, background .15s;
+}
+.scan-drop.dragover { border-color: var(--accent); background: var(--accent-soft); }
+.scan-preview-wrap {
+  position: relative; display: inline-block; max-width: 100%;
+}
+.scan-preview-img {
+  max-height: 200px; max-width: 100%; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); display: block; margin: 0 auto;
+}
+.scan-clear-img {
+  position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(20, 19, 17, .82); color: #fff; font-weight: 700; font-size: 14px;
+  display: grid; place-items: center;
+}
+.scan-status {
+  display: none; align-items: center; gap: 8px; padding: 9px 11px; border-radius: var(--radius-sm);
+  font-size: 12.5px; font-weight: 600;
+}
+.scan-status.loading { display: flex; background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+.scan-status.error { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent); }
+.scan-spinner {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-top-color: var(--accent); animation: spinAi .7s linear infinite; flex-shrink: 0;
+}
+@keyframes spinAi { to { transform: rotate(360deg); } }
+
+.ai-assump-box {
+  padding: 9px 11px; border-radius: var(--radius-sm); background: var(--surface-2);
+  border-left: 3px solid var(--accent); font-size: 12px; color: var(--text);
+}
+.ai-refine-box {
+  padding: 10px 11px; border-radius: var(--radius-sm); background: var(--surface-2);
+  border: 1px solid var(--border); display: grid; gap: 8px;
+}
+.ai-delta-banner {
+  display: none; padding: 7px 10px; border-radius: var(--radius-sm);
+  background: var(--secondary-soft); color: var(--secondary);
+  border: 1px solid color-mix(in srgb, var(--secondary) 45%, transparent);
+  font-size: 12px; font-weight: 700; font-family: var(--font-mono);
+}
+.ai-delta-banner.show { display: block; }
+.refine-pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; background: var(--accent-soft); color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.ai-item-card {
+  padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-2);
+  border: 1px solid var(--border); display: grid; gap: 7px;
+}
+.ai-item-nums {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+}
+.ai-item-nums label {
+  display: flex; flex-direction: column; gap: 2px; font-size: 10px; font-family: var(--font-mono); color: var(--text-muted);
+}
+.ai-item-nums input {
+  width: 100%; padding: 4px 6px; font-size: 12px; font-family: var(--font-mono); font-weight: 700;
+}
+.ai-totals-bar {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  padding: 9px 10px; border-radius: var(--radius-sm); background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); text-align: center;
+}
+.ai-totals-bar div span { display: block; font-size: 10px; font-family: var(--font-mono); color: var(--text-muted); }
+.ai-totals-bar div strong { font-size: 14px; font-family: var(--font-mono); color: var(--accent); }
+.daily-widget[data-wtint="obsidian"] .macro-sub-box,
+.daily-widget[data-wtint="obsidian"] .micro-drawer,
+.daily-widget[data-wtint="obsidian"] .micro-item,
+.daily-widget[data-wtint="obsidian"] .meal-card {
+  background: #2A2724; border-color: #463F39; color: #F2ECE2;
 }
 
 /* ===== MOBILE BOTTOM NAV & RESPONSIVE FIXES ===== */
@@ -1594,7 +1367,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   <button class="tab-btn active" data-tab="daily">Daily Page</button>
   <button class="tab-btn" data-tab="training">8-Week Training</button>
   <button class="tab-btn" data-tab="overview">Monthly &amp; 75-Day</button>
-  <button class="tab-btn" data-tab="vision">2027 Vision</button>
   <button class="tab-btn" data-tab="index">
     Index &amp; Print
     <span class="backup-dot" id="backup-dot-desk" title="Backup recommended"></span>
@@ -1740,13 +1512,14 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       <!-- Right Column: Macros, Desk Timer, Stamp Day, Highlight & Ruled Memo -->
       <div>
         <div class="card daily-widget" data-widget="macros" data-wshape="paper" data-wtint="auto"><div class="w-cap-top"></div><div class="w-inner"><button type="button" class="w-shape-btn" data-open-wshape="macros" title="Change Protein & Calories shape for this day" aria-label="Shape Protein & Calories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg><span>Shape</span></button>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div>
               <div class="card-kicker">NUTRITION LOG <span id="macro-date-lbl">(Today)</span></div>
-              <h2 class="card-title">Protein &amp; Calories</h2>
+              <h2 class="card-title">Calories &amp; Macros</h2>
             </div>
-            <div style="display:flex;gap:5px;">
-              <button class="btn xs" id="btn-macro-targets">Targets</button>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="btn xs primary" id="btn-open-meal-scan">+ Scan Meal</button>
+              <button class="btn xs" id="btn-macro-targets">Targets / AI</button>
               <button class="btn xs" id="btn-macro-reset">Reset</button>
             </div>
           </div>
@@ -1763,11 +1536,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
                 <button class="btn xs primary" data-pro="40">+40g</button>
                 <button class="btn xs" data-pro="-10">&minus;10</button>
               </div>
-              <div class="macro-exact-row">
-                <input type="number" id="exact-pro-input" class="input macro-exact-input" min="0" max="1000" step="1" placeholder="Exact g">
-                <button type="button" class="btn xs primary" id="btn-exact-pro-add" title="Add exact grams">+ Add</button>
-                <button type="button" class="btn xs" id="btn-exact-pro-set" title="Set total grams to this number">Set</button>
-              </div>
             </div>
             <div class="macro-box">
               <div class="macro-head">
@@ -1781,12 +1549,34 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
                 <button class="btn xs sec" data-cal="500">+500</button>
                 <button class="btn xs" data-cal="-100">&minus;100</button>
               </div>
-              <div class="macro-exact-row">
-                <input type="number" id="exact-cal-input" class="input macro-exact-input" min="0" max="15000" step="1" placeholder="Exact kcal">
-                <button type="button" class="btn xs sec" id="btn-exact-cal-add" title="Add exact calories">+ Add</button>
-                <button type="button" class="btn xs" id="btn-exact-cal-set" title="Set total calories to this number">Set</button>
-              </div>
             </div>
+          </div>
+          <div class="macro-sub-grid">
+            <div class="macro-sub-box">
+              <div class="macro-sub-head">
+                <span style="color:var(--warn);">Carbs</span>
+                <span id="macro-carb-val">0 / 200g</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill carbs" id="macro-carb-bar" style="width:0%"></div></div>
+            </div>
+            <div class="macro-sub-box">
+              <div class="macro-sub-head">
+                <span style="color:#6B7FA6;">Fat</span>
+                <span id="macro-fat-val">0 / 65g</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fat" id="macro-fat-bar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="micro-drawer" id="micro-drawer">
+            <button type="button" class="micro-toggle" id="btn-micro-toggle">
+              <span>Micronutrients &amp; Details</span>
+              <span class="micro-chev">&#9662;</span>
+            </button>
+            <div class="micro-grid" id="micro-grid"></div>
+          </div>
+          <div class="meal-log-section" id="meal-log-section" style="display:none;">
+            <div class="card-kicker">LOGGED MEALS</div>
+            <div class="meal-log-list" id="meal-log-list"></div>
           </div>
         </div><div class="w-cap-bot"></div></div>
 
@@ -2038,53 +1828,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     </div>
   </section>
 
-  <!-- ===== TAB: 2027 VISION BOARD ===== -->
-  <section id="tab-vision" class="panel">
-    <div class="card">
-      <div class="vision-hero">
-        <div>
-          <div class="card-kicker">2027 NORTH STAR</div>
-          <h2 class="card-title">2027 Vision Board</h2>
-          <p class="card-sub">Pin photos, milestones, and focus notes for the year. Stored 100% offline on this device.</p>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <span class="tag-pill core" id="vision-progress-pill">0 / 0 Achieved</span>
-          <button class="btn sm sec" id="btn-pdf-vision" title="Download printable 2027 Vision Board PDF">PDF</button>
-          <button class="btn sm primary" id="btn-add-vision">+ Pin Vision</button>
-        </div>
-      </div>
-
-      <div class="vision-word-row">
-        <div class="vision-word-box">
-          <label for="vision-word-input">2027 Word of the Year</label>
-          <input type="text" id="vision-word-input" class="vision-word-input" maxlength="24" placeholder="Momentum">
-        </div>
-        <div class="vision-word-box">
-          <label for="vision-motto-input">2027 North Star Motto</label>
-          <input type="text" id="vision-motto-input" class="vision-motto-input" maxlength="100" placeholder="Write the theme or promise guiding your 2027...">
-        </div>
-      </div>
-
-      <div class="vision-toolbar">
-        <div class="chip-row" id="vision-cat-chips"></div>
-        <div class="vision-board-controls">
-          <select id="vision-backdrop-select" class="select" style="padding:4px 8px;font-size:11.5px;font-weight:600;" title="Board surface">
-            <option value="grid">Surface: Grid Paper</option>
-            <option value="cork">Surface: Corkboard</option>
-            <option value="linen">Surface: Soft Linen</option>
-            <option value="dark">Surface: Dark Desk</option>
-          </select>
-          <button type="button" class="btn xs sec" id="btn-vis-shuffle-angles" title="Give cards a natural hand-pinned tilt">&#9861; Tilt Board</button>
-          <button type="button" class="btn xs" id="btn-vis-straighten" title="Snap all cards straight (0°)">Straighten</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="vision-board-wrap" id="vision-board-wrap" data-backdrop="grid">
-      <div class="vision-grid" id="vision-board-grid"></div>
-    </div>
-  </section>
-
   <!-- ===== TAB 4: INDEX, PERSONALIZATION, OFFLINE PDF & BACKUP ===== -->
   <section id="tab-index" class="panel">
     <div class="card">
@@ -2110,7 +1853,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
           <button class="btn sm primary" id="btn-pdf-daily">Download Daily Techo PDF</button>
           <button class="btn sm sec" id="btn-pdf-grid">Download Stamp Sheet PDF</button>
-          <button class="btn sm sec" id="btn-pdf-vision-idx">Download 2027 Vision PDF</button>
           <button class="btn sm" id="btn-exp-html">Printable HTML Sheet</button>
         </div>
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2214,10 +1956,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <option value="100">100 Days</option>
           </select>
         </div>
-      </div>
-      <div>
-        <label style="font-size:12px;font-weight:700;">Visible Daily Page Widgets</label>
-        <div class="pers-widget-grid" id="pers-widgets-grid"></div>
       </div>
     </div>
     <div class="modal-foot">
@@ -2385,26 +2123,184 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   </div>
 </div>
 
-<!-- Macro Targets Modal -->
+<!-- Macro Targets & AI Key Modal -->
 <div class="modal-backdrop" id="modal-macros">
-  <div class="modal" style="max-width:400px;">
+  <div class="modal" style="max-width:440px;">
     <div class="modal-head">
-      <h2>Daily Nutrition Targets</h2>
+      <h2>Nutrition Targets &amp; AI Setup</h2>
       <button class="btn sm" data-close="modal-macros">&times;</button>
     </div>
     <div class="modal-body">
-      <div>
-        <label style="font-size:12px;font-weight:700;">Protein Target (grams)</label>
-        <input type="number" id="mt-pro" class="input" style="width:100%;margin-top:4px;" min="40" max="400" step="5">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-size:12px;font-weight:700;">Protein (g)</label>
+          <input type="number" id="mt-pro" class="input" style="width:100%;margin-top:4px;" min="40" max="400" step="5">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Calories (kcal)</label>
+          <input type="number" id="mt-cal" class="input" style="width:100%;margin-top:4px;" min="1000" max="6000" step="50">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Carbs (g)</label>
+          <input type="number" id="mt-carb" class="input" style="width:100%;margin-top:4px;" min="0" max="800" step="5">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Fat (g)</label>
+          <input type="number" id="mt-fat" class="input" style="width:100%;margin-top:4px;" min="20" max="250" step="5">
+        </div>
       </div>
-      <div>
-        <label style="font-size:12px;font-weight:700;">Calorie Target (kcal)</label>
-        <input type="number" id="mt-cal" class="input" style="width:100%;margin-top:4px;" min="1000" max="6000" step="50">
+      <div style="padding-top:10px;border-top:1px dashed var(--border);display:grid;gap:8px;">
+        <div class="card-kicker">AI MEAL SCANNER (FREE GEMINI API)</div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Gemini API Key</label>
+          <div style="display:flex;gap:6px;margin-top:4px;">
+            <input type="password" id="mt-api-key" class="input" style="flex:1;" placeholder="AIzaSy..." autocomplete="off">
+            <button type="button" class="btn xs" id="btn-toggle-key-vis">Show</button>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">
+            Stored locally on this device only. Get a free key at <strong>aistudio.google.com/apikey</strong>.
+          </div>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;">Gemini Vision Model</label>
+          <select id="mt-api-model" class="select" style="width:100%;margin-top:4px;">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fastest)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
       </div>
     </div>
     <div class="modal-foot">
       <button class="btn" data-close="modal-macros">Cancel</button>
       <button class="btn primary" id="btn-save-macros">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI Meal Photo Scanner & Refine Modal -->
+<div class="modal-backdrop" id="modal-meal-scan">
+  <div class="modal" style="max-width:540px;">
+    <div class="modal-head">
+      <h2 id="meal-scan-title">Scan or Log Meal</h2>
+      <button class="btn sm" data-close="modal-meal-scan">&times;</button>
+    </div>
+    <div class="modal-body" id="meal-scan-body">
+      <!-- STEP 1: CAPTURE / TEXT -->
+      <div id="scan-step-capture" style="display:grid;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="chip-row" id="scan-mealtype-chips">
+            <button type="button" class="chip" data-mtype="Breakfast">Breakfast</button>
+            <button type="button" class="chip active" data-mtype="Lunch">Lunch</button>
+            <button type="button" class="chip" data-mtype="Dinner">Dinner</button>
+            <button type="button" class="chip" data-mtype="Snack">Snack</button>
+          </div>
+          <button type="button" class="btn xs" id="btn-scan-open-key">API Key</button>
+        </div>
+
+        <div class="scan-drop" id="scan-drop-zone">
+          <div id="scan-empty-prompt">
+            <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Snap a plate photo or upload from gallery</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <label for="meal-cam-input" class="btn sm primary" style="cursor:pointer;">Take Photo</label>
+              <label for="meal-gal-input" class="btn sm" style="cursor:pointer;">Upload Photo</label>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:8px;">
+              You can also drag &amp; drop, paste an image, or skip the photo and type your meal below.
+            </div>
+          </div>
+          <div id="scan-preview-wrap" class="scan-preview-wrap" style="display:none;">
+            <img id="scan-preview-img" class="scan-preview-img" alt="Meal preview">
+            <button type="button" class="scan-clear-img" id="btn-scan-clear-img" title="Remove photo">&times;</button>
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size:12px;font-weight:700;">Optional Context or Text-Only Meal</label>
+          <textarea id="scan-note-input" class="textarea" rows="2" style="width:100%;margin-top:4px;" placeholder="e.g. All air fried with dry rub, no oil — or type: 2 eggs, 1 cup white rice, 6oz chicken tenderloins"></textarea>
+        </div>
+
+        <div class="scan-status" id="scan-capture-status"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn primary" id="btn-scan-analyze" style="flex:1;">Analyze with AI</button>
+          <button type="button" class="btn" id="btn-scan-manual-entry">Manual Entry</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: REVIEW & REFINE -->
+      <div id="scan-step-review" style="display:none;gap:10px;">
+        <div style="display:grid;grid-template-columns:1fr 120px;gap:8px;">
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--text-muted);">MEAL NAME</label>
+            <input type="text" id="rev-meal-title" class="input" style="width:100%;margin-top:3px;" placeholder="Meal name">
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--text-muted);">TYPE</label>
+            <select id="rev-meal-type" class="select" style="width:100%;margin-top:3px;">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snack">Snack</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ai-assump-box" id="rev-assumptions-box" style="display:none;">
+          <strong style="font-size:11px;font-family:var(--font-mono);color:var(--accent);display:block;margin-bottom:2px;">AI ASSUMPTIONS</strong>
+          <span id="rev-assumptions-text"></span>
+        </div>
+
+        <div class="ai-refine-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="card-kicker" style="color:var(--accent);">REFINE / CORRECT AI</span>
+            <span style="font-size:10.5px;color:var(--text-muted);">Adjusts macros &amp; micros</span>
+          </div>
+          <div class="chip-row" id="rev-refine-chips">
+            <button type="button" class="chip" data-rchip="All air-fried, no oil">+ All air-fried (no oil)</button>
+            <button type="button" class="chip" data-rchip="Light oil spray only">+ Light oil spray</button>
+            <button type="button" class="chip" data-rchip="Dry rub, no sauce">+ Dry rub / no sauce</button>
+            <button type="button" class="chip" data-rchip="Grilled, no butter">+ Grilled</button>
+            <button type="button" class="chip" data-rchip="Only ate half">+ Ate half</button>
+            <button type="button" class="chip" data-rchip="Chicken thigh, not breast">+ Chicken thigh</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="rev-refine-input" class="input" style="flex:1;padding:6px 9px;font-size:12.5px;" placeholder="e.g. air fried with no oil, 8oz chicken instead of 5oz...">
+            <button type="button" class="btn sm primary" id="btn-rev-reanalyze">Re-analyze</button>
+          </div>
+          <div class="chip-row" id="rev-applied-pills" style="display:none;"></div>
+          <div class="ai-delta-banner" id="rev-delta-banner"></div>
+          <div class="scan-status" id="scan-refine-status"></div>
+        </div>
+
+        <div class="ai-totals-bar">
+          <div><span>Calories</span><strong id="rev-tot-cal">0</strong></div>
+          <div><span>Protein</span><strong id="rev-tot-pro">0g</strong></div>
+          <div><span>Carbs</span><strong id="rev-tot-carb">0g</strong></div>
+          <div><span>Fat</span><strong id="rev-tot-fat">0g</strong></div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="card-kicker">ITEMS BREAKDOWN</span>
+            <button type="button" class="btn xs" id="btn-rev-add-item">+ Add Item</button>
+          </div>
+          <div id="rev-items-list" style="display:grid;gap:7px;"></div>
+        </div>
+
+        <div class="micro-drawer" id="rev-micro-drawer">
+          <button type="button" class="micro-toggle" id="btn-rev-micro-toggle">
+            <span>Meal Micronutrients</span>
+            <span class="micro-chev">&#9662;</span>
+          </button>
+          <div class="micro-grid" id="rev-micro-grid"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot" id="meal-scan-foot">
+      <button type="button" class="btn" id="btn-rev-back" style="display:none;margin-right:auto;">&lsaquo; Back</button>
+      <button type="button" class="btn" data-close="modal-meal-scan">Cancel</button>
+      <button type="button" class="btn primary" id="btn-rev-save" style="display:none;">Save Meal</button>
     </div>
   </div>
 </div>
@@ -2480,122 +2376,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   </div>
 </div>
 
-<!-- Add / Edit 2027 Vision Modal -->
-<div class="modal-backdrop" id="modal-vision">
-  <div class="modal" style="max-width:480px;">
-    <div class="modal-head">
-      <h2 id="vision-modal-title">Pin to 2027 Vision Board</h2>
-      <button class="btn sm" data-close="modal-vision">&times;</button>
-    </div>
-    <div class="modal-body">
-      <div>
-        <label style="font-size:12px;font-weight:700;">Title / Milestone</label>
-        <input type="text" id="vis-title" class="input" style="width:100%;margin-top:4px;" maxlength="60" placeholder="e.g. Run a sub-25 5K or Spring trip abroad">
-      </div>
-      <div>
-        <label style="font-size:12px;font-weight:700;">Why it matters / Details (optional)</label>
-        <textarea id="vis-note" class="textarea" rows="3" style="width:100%;margin-top:4px;" placeholder="Add a short note, target metric, or reminder..."></textarea>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div>
-          <label style="font-size:12px;font-weight:700;">Category</label>
-          <select id="vis-cat" class="select" style="width:100%;margin-top:4px;">
-            <option value="Fitness">Fitness &amp; Health</option>
-            <option value="Travel">Travel &amp; Adventure</option>
-            <option value="Career">Career &amp; Projects</option>
-            <option value="Finance">Finance</option>
-            <option value="Lifestyle">Lifestyle</option>
-            <option value="Creative">Creative &amp; Learning</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:700;">Target Quarter</label>
-          <select id="vis-quarter" class="select" style="width:100%;margin-top:4px;">
-            <option value="2027">All 2027</option>
-            <option value="Q1">Q1 (Jan–Mar)</option>
-            <option value="Q2">Q2 (Apr–Jun)</option>
-            <option value="Q3">Q3 (Jul–Sep)</option>
-            <option value="Q4">Q4 (Oct–Dec)</option>
-          </select>
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div>
-          <label style="font-size:12px;font-weight:700;">Progress Goal Target (0 = none)</label>
-          <input type="number" id="vis-target" class="input" style="width:100%;margin-top:4px;" min="0" max="999" value="0" placeholder="e.g. 6">
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:700;">Unit Label (optional)</label>
-          <input type="text" id="vis-unit" class="input" style="width:100%;margin-top:4px;" maxlength="20" placeholder="e.g. countries, books">
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div>
-          <label style="font-size:12px;font-weight:700;">Card Style</label>
-          <select id="vis-style" class="select" style="width:100%;margin-top:4px;">
-            <option value="tape">Washi Tape Top</option>
-            <option value="polaroid">Polaroid Frame</option>
-            <option value="pin">Pushpin Tack</option>
-            <option value="corners">Photo Corner Mounts</option>
-            <option value="clip">Binder Clip</option>
-            <option value="index">Ruled Index Card</option>
-            <option value="stamp">Postage Stamp</option>
-            <option value="gallery">Gallery Double Frame</option>
-            <option value="corner-tape">Diagonal Corner Tape</option>
-            <option value="clean">Clean Hairline</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:700;">Card Width</label>
-          <select id="vis-size" class="select" style="width:100%;margin-top:4px;">
-            <option value="normal">Standard</option>
-            <option value="wide">Wide Hero (2-Col)</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <label style="font-size:12px;font-weight:700;">Card Angle / Tilt</label>
-          <button type="button" class="btn xs" id="btn-vis-angle-zero">Reset 0&deg;</button>
-        </div>
-        <div class="vis-angle-row">
-          <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);">-6&deg;</span>
-          <input type="range" id="vis-angle" min="-6" max="6" step="1" value="0">
-          <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);">+6&deg;</span>
-          <span class="vis-angle-val" id="vis-angle-val">0&deg;</span>
-        </div>
-      </div>
-      <div>
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Card Paper Tint</label>
-        <div class="wtint-row" id="vis-tint-row"></div>
-      </div>
-      <div>
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Photo (optional, compressed locally)</label>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <label class="btn sm sec" style="cursor:pointer;">
-            Choose Photo
-            <input type="file" id="vis-photo-file" accept="image/*" style="display:none;">
-          </label>
-          <button type="button" class="btn sm" id="btn-vis-clear-img" style="display:none;">Remove Photo</button>
-          <span id="vis-photo-status" style="font-size:11.5px;color:var(--text-muted);">No photo selected</span>
-        </div>
-        <div id="vis-photo-preview" style="display:none;margin-top:8px;border-radius:5px;overflow:hidden;max-height:160px;border:1px solid var(--border);">
-          <img id="vis-photo-img" src="" alt="Preview" style="width:100%;height:150px;object-fit:cover;display:block;">
-        </div>
-      </div>
-    </div>
-    <div class="modal-foot">
-      <button class="btn" data-close="modal-vision">Cancel</button>
-      <button class="btn primary" id="btn-save-vision">Save to Board</button>
-    </div>
-  </div>
-</div>
-
 <!-- Welcome Modal -->
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v2.6.1</h2>
+      <h2>Welcome to Hibi Techo v1.9.1</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -2630,10 +2415,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     <button class="mob-tab-btn" data-mob-tab="overview">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
       <span>Monthly</span>
-    </button>
-    <button class="mob-tab-btn" data-mob-tab="vision">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-      <span>2027</span>
     </button>
     <button class="mob-tab-btn" data-mob-tab="index">
       <span class="backup-dot" id="backup-dot-mob" style="top:4px;right:14px;"></span>
@@ -2769,16 +2550,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       preview: `<svg viewBox="0 0 64 42"><path d="M10 8 L54 8 L54 29 L45 37 L10 37 Z" fill="#FFF7D6" stroke="currentColor" stroke-width="1.8"/><rect x="23" y="4" width="18" height="6" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.2"/></svg>`,
       top: `<svg viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M1 28 L1 12 L16 16 L32 11 L50 16 L68 11 L86 15 L104 11 L122 16 L142 11 L160 15 L180 11 L200 16 L220 11 L240 15 L260 11 L280 16 L300 11 L320 15 L340 11 L360 16 L380 11 L399 15 L399 28 Z" fill="var(--w-bg)"/><path d="M1 28 L1 12 L16 16 L32 11 L50 16 L68 11 L86 15 L104 11 L122 16 L142 11 L160 15 L180 11 L200 16 L220 11 L240 15 L260 11 L280 16 L300 11 L320 15 L340 11 L360 16 L380 11 L399 15 L399 28" fill="none" stroke="var(--w-stroke)" stroke-width="1.6" vector-effect="non-scaling-stroke"/><rect x="155" y="2" width="90" height="16" rx="2" fill="color-mix(in srgb, var(--accent) 26%, transparent)" stroke="color-mix(in srgb, var(--accent) 55%, transparent)" stroke-width="1.2" transform="rotate(-1.8 200 10)"/></svg>`,
       bot: ""
-    },
-    {
-      id: "pin", label: "Pushpin Tack",
-      preview: `<svg viewBox="0 0 64 42"><rect x="8" y="8" width="48" height="29" rx="3" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/><circle cx="32" cy="8" r="4.5" fill="var(--accent)" stroke="#fff" stroke-width="1.2"/></svg>`,
-      top: "", bot: ""
-    },
-    {
-      id: "stamp", label: "Postage Stamp",
-      preview: `<svg viewBox="0 0 64 42"><rect x="7" y="5" width="50" height="32" rx="1" fill="var(--surface)" stroke="currentColor" stroke-width="2.4" stroke-dasharray="2.5 2.5"/><rect x="12" y="10" width="40" height="22" fill="none" stroke="var(--accent)" stroke-width="1"/></svg>`,
-      top: "", bot: ""
     }
   ];
 
@@ -2902,18 +2673,18 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       sound: true, seenWelcome: false,
       ruleMode: "flex", targetDays: 75, currentDay: 1, streak: 0, bestStreak: 0, graceLeft: 3,
       restDays: [0],
-      macroTargets: { protein: 180, cals: 2000 },
+      macroTargets: { protein: 180, cals: 2000, carbs: 200, fat: 65 },
+      geminiApiKey: "",
+      geminiModel: "gemini-2.5-flash",
       weeklyReview: { win: "", next: "" },
       customTemplates: [], // { id, name, schedule:{} }
       customStickers: [],  // { id, label, img }
       defaultWidgetShapes: {}, // widgetId -> { shape, tint }
-      hiddenWidgets: [],       // array of hidden daily widget IDs
       dailyLogs: {},       // dateKey -> { intention, highlight, todos, progress, macros, schedule }
       tasks: VAULT_TASKS.slice(0, 5).map(t => ({ ...t, days: [...t.days] })),
       days: {},
       journal: [],
       photos: { first: null, latest: null },
-      vision2027: { word: "Momentum", motto: "Show up daily, build things that last, and enjoy the ride.", backdrop: "grid", items: [] },
       proteinHits: 0,
       iron: {
         unit: "lbs", week: 1,
@@ -2940,11 +2711,9 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         customTemplates: Array.isArray(p.customTemplates) ? p.customTemplates : [],
         customStickers: Array.isArray(p.customStickers) ? p.customStickers : [],
         defaultWidgetShapes: (p.defaultWidgetShapes && typeof p.defaultWidgetShapes === 'object') ? p.defaultWidgetShapes : {},
-        hiddenWidgets: Array.isArray(p.hiddenWidgets) ? p.hiddenWidgets : [],
         macroTargets: { ...b.macroTargets, ...(p.macroTargets || {}) },
         weeklyReview: { ...b.weeklyReview, ...(p.weeklyReview || {}) },
         photos: { ...b.photos, ...(p.photos || {}) },
-        vision2027: { ...b.vision2027, ...(p.vision2027 || {}), items: Array.isArray(p.vision2027 && p.vision2027.items) ? p.vision2027.items : [] },
         dailyLogs: p.dailyLogs || {},
         iron: {
           ...b.iron, ...(p.iron || {}),
@@ -2960,13 +2729,101 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
   let state = loadState();
 
+  const MICRO_DEFS = [
+    { key: "fiber",       label: "Fiber",       unit: "g",  dv: 28 },
+    { key: "sugar",       label: "Sugar",       unit: "g",  dv: 50 },
+    { key: "satFat",      label: "Sat. Fat",    unit: "g",  dv: 20 },
+    { key: "sodium",      label: "Sodium",      unit: "mg", dv: 2300 },
+    { key: "potassium",   label: "Potassium",   unit: "mg", dv: 3500 },
+    { key: "cholesterol", label: "Cholesterol", unit: "mg", dv: 300 },
+    { key: "calcium",     label: "Calcium",     unit: "mg", dv: 1000 },
+    { key: "iron",        label: "Iron",        unit: "mg", dv: 18 },
+    { key: "vitC",        label: "Vitamin C",   unit: "mg", dv: 90 },
+    { key: "vitD",        label: "Vitamin D",   unit: "mcg",dv: 20 }
+  ];
+
+  function emptyMicros() {
+    const o = {};
+    MICRO_DEFS.forEach(d => { o[d.key] = 0; });
+    return o;
+  }
+
+  function sumMealItems(items) {
+    const tot = { cals: 0, protein: 0, carbs: 0, fat: 0, micros: emptyMicros() };
+    (items || []).forEach(it => {
+      tot.cals += Number(it.cals) || 0;
+      tot.protein += Number(it.protein) || 0;
+      tot.carbs += Number(it.carbs) || 0;
+      tot.fat += Number(it.fat) || 0;
+      const mi = it.micros || {};
+      MICRO_DEFS.forEach(d => { tot.micros[d.key] += Number(mi[d.key]) || 0; });
+    });
+    tot.cals = Math.round(tot.cals);
+    tot.protein = Math.round(tot.protein);
+    tot.carbs = Math.round(tot.carbs);
+    tot.fat = Math.round(tot.fat);
+    MICRO_DEFS.forEach(d => {
+      tot.micros[d.key] = d.unit === "mg" ? Math.round(tot.micros[d.key]) : Math.round(tot.micros[d.key] * 10) / 10;
+    });
+    return tot;
+  }
+
+  function syncDayMacros(log) {
+    const man = log.manualMacros || { protein: 0, cals: 0, carbs: 0, fat: 0 };
+    const tot = {
+      protein: Number(man.protein) || 0,
+      cals: Number(man.cals) || 0,
+      carbs: Number(man.carbs) || 0,
+      fat: Number(man.fat) || 0,
+      micros: emptyMicros(),
+      proHit: Boolean(log.macros && log.macros.proHit)
+    };
+    (log.meals || []).forEach(meal => {
+      const mt = meal.totals || sumMealItems(meal.items);
+      tot.protein += Number(mt.protein) || 0;
+      tot.cals += Number(mt.cals) || 0;
+      tot.carbs += Number(mt.carbs) || 0;
+      tot.fat += Number(mt.fat) || 0;
+      const mi = mt.micros || {};
+      MICRO_DEFS.forEach(d => { tot.micros[d.key] += Number(mi[d.key]) || 0; });
+    });
+    tot.protein = Math.max(0, Math.round(tot.protein));
+    tot.cals = Math.max(0, Math.round(tot.cals));
+    tot.carbs = Math.max(0, Math.round(tot.carbs));
+    tot.fat = Math.max(0, Math.round(tot.fat));
+    MICRO_DEFS.forEach(d => {
+      tot.micros[d.key] = d.unit === "mg" ? Math.round(tot.micros[d.key]) : Math.round(tot.micros[d.key] * 10) / 10;
+    });
+    if (tot.protein >= (state.macroTargets.protein || 180) && !tot.proHit) {
+      tot.proHit = true;
+      state.proteinHits = (state.proteinHits || 0) + 1;
+    }
+    log.macros = tot;
+  }
+
   function getDayLog(dKey) {
     if (!state.dailyLogs[dKey]) {
-      state.dailyLogs[dKey] = { intention: "", highlight: "", todos: [], progress: {}, macros: { protein: 0, cals: 0, proHit: false }, schedule: {} };
+      state.dailyLogs[dKey] = {
+        intention: "", highlight: "", todos: [], progress: {},
+        manualMacros: { protein: 0, cals: 0, carbs: 0, fat: 0 },
+        macros: { protein: 0, cals: 0, carbs: 0, fat: 0, micros: emptyMicros(), proHit: false },
+        meals: [],
+        schedule: {}
+      };
     }
     const log = state.dailyLogs[dKey];
     if (!Array.isArray(log.todos)) log.todos = [];
-    if (!log.macros) log.macros = { protein: 0, cals: 0, proHit: false };
+    if (!log.macros) log.macros = { protein: 0, cals: 0, carbs: 0, fat: 0, micros: emptyMicros(), proHit: false };
+    if (!log.macros.micros) log.macros.micros = emptyMicros();
+    if (!Array.isArray(log.meals)) log.meals = [];
+    if (!log.manualMacros) {
+      log.manualMacros = {
+        protein: Number(log.macros.protein) || 0,
+        cals: Number(log.macros.cals) || 0,
+        carbs: Number(log.macros.carbs) || 0,
+        fat: Number(log.macros.fat) || 0
+      };
+    }
     if (!log.schedule) log.schedule = {};
     if (typeof log.highlight !== "string") log.highlight = "";
     if (!Array.isArray(log.stickers)) log.stickers = [];
@@ -3119,6 +2976,10 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   }
 
   function allScheduleTemplates() { return DEFAULT_TEMPLATES.concat(state.customTemplates || []); }
+
+  function escHtml(str) {
+    return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
 
   // ===== APPEARANCE & PERSONALIZATION =====
   function applyAppearance() {
@@ -3298,13 +3159,52 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         </div>`).join("");
     }
 
-    // Macros
+    // Macros, Micros & Logged Meals
+    syncDayMacros(log);
     const mt = state.macroTargets, m = log.macros;
+    const tCarb = mt.carbs || 200, tFat = mt.fat || 65;
     document.getElementById("macro-date-lbl").textContent = isToday ? "(Today)" : `(${MONTHS[dObj.getMonth()]} ${dObj.getDate()})`;
     document.getElementById("macro-pro-val").textContent = `${m.protein} / ${mt.protein}g`;
     document.getElementById("macro-pro-bar").style.width = Math.min(100, Math.round((m.protein / Math.max(1, mt.protein)) * 100)) + "%";
     document.getElementById("macro-cal-val").textContent = `${m.cals} / ${mt.cals}`;
     document.getElementById("macro-cal-bar").style.width = Math.min(100, Math.round((m.cals / Math.max(1, mt.cals)) * 100)) + "%";
+    document.getElementById("macro-carb-val").textContent = `${m.carbs || 0} / ${tCarb}g`;
+    document.getElementById("macro-carb-bar").style.width = Math.min(100, Math.round(((m.carbs || 0) / Math.max(1, tCarb)) * 100)) + "%";
+    document.getElementById("macro-fat-val").textContent = `${m.fat || 0} / ${tFat}g`;
+    document.getElementById("macro-fat-bar").style.width = Math.min(100, Math.round(((m.fat || 0) / Math.max(1, tFat)) * 100)) + "%";
+
+    const mi = m.micros || emptyMicros();
+    document.getElementById("micro-grid").innerHTML = MICRO_DEFS.map(d => {
+      const val = mi[d.key] || 0;
+      const pct = Math.min(999, Math.round((val / d.dv) * 100));
+      return `<div class="micro-item"><span>${d.label}</span><strong>${val}${d.unit} <span style="font-weight:500;color:var(--text-muted);">(${pct}%)</span></strong></div>`;
+    }).join("");
+
+    const meals = log.meals || [];
+    const mSec = document.getElementById("meal-log-section");
+    mSec.style.display = meals.length ? "block" : "none";
+    document.getElementById("meal-log-list").innerHTML = meals.map(ml => {
+      const t = ml.totals || sumMealItems(ml.items);
+      const thumb = ml.imageThumb
+        ? `<img src="${ml.imageThumb}" class="meal-thumb" alt="">`
+        : `<div class="meal-thumb-ph">&#127869;</div>`;
+      return `
+        <div class="meal-card">
+          ${thumb}
+          <div class="meal-info">
+            <div class="meal-name">${escHtml(ml.title || "Meal")}</div>
+            <div class="meal-meta">
+              <span>${escHtml(ml.mealType || "Meal")}</span>
+              <span style="color:var(--accent);font-weight:700;">${t.cals} kcal</span>
+              <span>P ${t.protein}g · C ${t.carbs}g · F ${t.fat}g</span>
+            </div>
+          </div>
+          <div class="meal-actions">
+            <button type="button" class="btn xs sec" data-meal-refine="${ml.id}">Refine</button>
+            <button type="button" class="btn xs" style="color:var(--text-muted);" data-meal-del="${ml.id}" title="Delete">&times;</button>
+          </div>
+        </div>`;
+    }).join("");
 
     // Recurring Habits
     document.getElementById("checkin-date-banner").textContent =
@@ -3701,105 +3601,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     }).join("");
   }
 
-
-  // ===== RENDER TAB: 2027 VISION BOARD =====
-  const VISION_CATS = ["All", "Fitness", "Travel", "Career", "Finance", "Lifestyle", "Creative"];
-  let visionCatFilter = "All";
-
-  function renderVisionBoard() {
-    const v = state.vision2027 || { word: "", motto: "", backdrop: "grid", items: [] };
-    const wInp = document.getElementById("vision-word-input");
-    const mInp = document.getElementById("vision-motto-input");
-    if (document.activeElement !== wInp) wInp.value = v.word || "";
-    if (document.activeElement !== mInp) mInp.value = v.motto || "";
-
-    const bd = v.backdrop || "grid";
-    const bdSel = document.getElementById("vision-backdrop-select");
-    if (bdSel) bdSel.value = bd;
-    const bdWrap = document.getElementById("vision-board-wrap");
-    if (bdWrap) bdWrap.setAttribute("data-backdrop", bd);
-
-
-    const items = v.items || [];
-    const doneCount = items.filter(x => x.achieved).length;
-    document.getElementById("vision-progress-pill").textContent = `${doneCount} / ${items.length} Achieved`;
-
-    document.getElementById("vision-cat-chips").innerHTML = VISION_CATS.map(c =>
-      `<button class="chip ${visionCatFilter === c ? "active" : ""}" data-vis-cat="${c}">${c}</button>`
-    ).join("");
-
-    const filtered = items.filter(x => visionCatFilter === "All" || x.cat === visionCatFilter);
-    const grid = document.getElementById("vision-board-grid");
-    if (!filtered.length) {
-      grid.innerHTML = `
-        <div class="card" style="grid-column:1/-1;text-align:center;padding:30px 16px;">
-          <strong style="font-family:var(--font-heading);font-size:16px;">Your 2027 Vision Board is open</strong>
-          <p class="card-sub" style="margin-top:5px;">Tap <strong>+ Pin Vision</strong> above to add photos, milestones, or focus notes for 2027.</p>
-        </div>`;
-      return;
-    }
-
-    grid.innerHTML = filtered.map(it => {
-      const target = Math.max(0, parseInt(it.target, 10) || 0);
-      const entries = Array.isArray(it.entries) ? it.entries : [];
-      const curCount = entries.length;
-      const unitStr = (it.unit || "").trim();
-      const pct = target > 0 ? Math.min(100, Math.round((curCount / target) * 100)) : 0;
-      const placeholder = unitStr ? `Add ${unitStr.replace(/ies$/i, "y").replace(/s$/i, "")}...` : "Add milestone...";
-      const angle = Number(it.angle) || 0;
-      const vstyle = it.style || "tape";
-      const isWide = it.size === "wide";
-
-      const progHtml = target > 0 ? `
-        <div class="vis-prog-wrap">
-          <div class="vis-prog-head">
-            <span>Progress</span>
-            <span class="vis-prog-frac">${curCount} / ${target}${unitStr ? " " + unitStr : ""}</span>
-          </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-          ${entries.length ? `
-            <div class="vis-log-chips">
-              ${entries.map((entry, idx) => `
-                <span class="vis-log-chip">
-                  <span>${entry}</span>
-                  <button type="button" data-vis-rm-entry="${it.id}" data-entry-idx="${idx}" title="Remove">&times;</button>
-                </span>`).join("")}
-            </div>` : ""}
-          <div class="vis-add-row">
-            <input type="text" class="input vis-add-input" data-vis-entry-input="${it.id}" placeholder="${placeholder}" maxlength="32">
-            <button type="button" class="btn xs primary" data-vis-add-entry="${it.id}" title="Log item">+ Add</button>
-          </div>
-        </div>` : "";
-
-      return `
-      <div class="vision-card ${it.achieved ? "achieved" : ""} ${isWide ? "is-wide" : ""}" data-vtint="${it.tint || "auto"}" data-vstyle="${vstyle}" style="--v-rot:${angle}deg;">
-        ${it.img ? `<div class="vision-img-wrap"><img src="${it.img}" alt="${it.title}">${it.achieved ? `<span class="vision-done-seal">ACHIEVED</span>` : ""}</div>`
-                 : (it.achieved ? `<span class="tag-pill core" style="align-self:flex-start;">&#10003; ACHIEVED</span>` : "")}
-        <h3 class="vision-title">${it.title}</h3>
-        ${it.note ? `<p class="vision-note">${it.note}</p>` : ""}
-        ${progHtml}
-        <div class="vision-meta">
-          <div class="vision-meta-tags" style="display:flex;gap:4px;flex-wrap:wrap;">
-            <span class="tag-pill">${it.cat}</span>
-            <span class="tag-pill">${it.quarter || "2027"}</span>
-          </div>
-          <div class="vision-actions">
-            ${visionCatFilter === "All" ? `
-              <button class="btn xs" data-vis-move="${it.id}" data-dir="-1" title="Move left">&lsaquo;</button>
-              <button class="btn xs" data-vis-move="${it.id}" data-dir="1" title="Move right">&rsaquo;</button>
-            ` : ""}
-            <button class="btn xs" data-vis-tilt="${it.id}" title="Cycle angle (${angle}°)">&#8635;</button>
-            <button class="btn xs ${it.achieved ? "primary" : "sec"}" data-vis-done="${it.id}" title="Toggle Achieved">${it.achieved ? "&#10003;" : "Done"}</button>
-            <button class="btn xs" data-vis-edit="${it.id}" title="Edit">&#9998;</button>
-            <button class="btn xs" style="color:var(--text-muted);" data-vis-del="${it.id}" title="Remove">&times;</button>
-          </div>
-        </div>
-      </div>`;
-    }).join("");
-  }
-
   function renderAll() {
-    renderDaily(); renderTraining(); renderOverview(); renderVisionBoard(); renderIndex(); updateBackupUI();
+    renderDaily(); renderTraining(); renderOverview(); renderIndex(); updateBackupUI();
   }
 
   // ===== 100% OFFLINE PURE-JS PDF GENERATOR =====
@@ -3912,291 +3715,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     buildSinglePagePDF(s, `hibi-techo-${state.targetDays}-day-stamps.pdf`);
   }
 
-  function strToAsciiBytes(str) {
-    const arr = new Uint8Array(str.length);
-    for (let i = 0; i < str.length; i++) arr[i] = str.charCodeAt(i) & 0xFF;
-    return arr;
-  }
-
-  function dataUrlToJpegBytes(dataUrl) {
-    const b64 = dataUrl.split(",")[1] || "";
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return bytes;
-  }
-
-  function cropImageToJpeg(dataUrl, outW, outH, fitMode) {
-    return new Promise((resolve) => {
-      if (!dataUrl) { resolve(null); return; }
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const c = document.createElement("canvas");
-          c.width = outW; c.height = outH;
-          const ctx = c.getContext("2d");
-          ctx.fillStyle = "#F7F4EE";
-          ctx.fillRect(0, 0, outW, outH);
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = "high";
-          if (fitMode === "contain") {
-            const scale = Math.min(outW / img.width, outH / img.height);
-            const dw = img.width * scale, dh = img.height * scale;
-            ctx.drawImage(img, (outW - dw) / 2, (outH - dh) / 2, dw, dh);
-          } else {
-            const scale = Math.max(outW / img.width, outH / img.height);
-            const sw = outW / scale, sh = outH / scale;
-            const sx = (img.width - sw) / 2;
-            const sy = fitMode === "top" ? 0 : (fitMode === "bottom" ? (img.height - sh) : (img.height - sh) / 2);
-            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
-          }
-          const jpegUrl = c.toDataURL("image/jpeg", 0.90);
-          resolve({ bytes: dataUrlToJpegBytes(jpegUrl), width: outW, height: outH });
-        } catch (err) { resolve(null); }
-      };
-      img.onerror = () => resolve(null);
-      img.src = dataUrl;
-    });
-  }
-
-  function buildMultiPageImagePDF(pages, filename) {
-    const chunks = [];
-    let byteLen = 0;
-    const pushStr = (s) => { const b = strToAsciiBytes(s); chunks.push(b); byteLen += b.length; };
-    const pushBytes = (b) => { chunks.push(b); byteLen += b.length; };
-
-    pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
-    const offsets = [0]; // 1-indexed object offsets
-    let nextId = 1;
-
-    const writeStrObj = (body) => {
-      const id = nextId++;
-      offsets.push(byteLen);
-      pushStr(`${id} 0 obj\n${body}\nendobj\n`);
-      return id;
-    };
-
-    const writeImgObj = (imgData) => {
-      const id = nextId++;
-      offsets.push(byteLen);
-      pushStr(`${id} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgData.width} /Height ${imgData.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgData.bytes.length} >>\nstream\n`);
-      pushBytes(imgData.bytes);
-      pushStr(`\nendstream\nendobj\n`);
-      return id;
-    };
-
-    const f1 = writeStrObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-    const f2 = writeStrObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
-    const f3 = writeStrObj("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>");
-
-    // Reserve IDs: we'll write image & content objects first, then page objects after we know pagesId
-    const pageMeta = [];
-    pages.forEach(pg => {
-      const xobjs = [];
-      (pg.images || []).forEach(im => {
-        const imId = writeImgObj(im);
-        xobjs.push(`/${im.name} ${imId} 0 R`);
-      });
-      const streamBytes = strToAsciiBytes(pg.stream);
-      const cId = nextId++;
-      offsets.push(byteLen);
-      pushStr(`${cId} 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`);
-      pushBytes(streamBytes);
-      pushStr(`\nendstream\nendobj\n`);
-      pageMeta.push({ cId, xobjs });
-    });
-
-    const firstPageId = nextId;
-    const pagesId = firstPageId + pageMeta.length;
-    const pageIds = [];
-    pageMeta.forEach(pm => {
-      const xobjStr = pm.xobjs.length ? ` /XObject << ${pm.xobjs.join(" ")} >>` : "";
-      const pId = writeStrObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R /F3 ${f3} 0 R >>${xobjStr} >> /Contents ${pm.cId} 0 R >>`);
-      pageIds.push(pId);
-    });
-
-    const actualPagesId = writeStrObj(`<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`);
-    const catalogId = writeStrObj(`<< /Type /Catalog /Pages ${actualPagesId} 0 R >>`);
-
-    const xrefOffset = byteLen;
-    pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
-    for (let i = 1; i < offsets.length; i++) {
-      pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
-    }
-    pushStr(`trailer\n<< /Size ${offsets.length} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
-    downloadBlob(new Blob(chunks, { type: "application/pdf" }), filename);
-    showToast("2027 Vision Board PDF downloaded!");
-  }
-
-  async function exportVisionBoardPDF() {
-    const v = state.vision2027 || { word: "Momentum", motto: "", backdrop: "grid", items: [] };
-    const allItems = v.items || [];
-    const doneCount = allItems.filter(x => x.achieved).length;
-
-    const TINT_RGB = {
-      auto:      { bg: "1 0.992 0.976",      stroke: "0.78 0.75 0.70", dark: false },
-      sky:       { bg: "0.933 0.965 0.992",  stroke: "0.545 0.714 0.875", dark: false },
-      cream:     { bg: "1 0.976 0.863",      stroke: "0.847 0.749 0.471", dark: false },
-      parchment: { bg: "0.957 0.922 0.843",  stroke: "0.722 0.608 0.431", dark: false },
-      sage:      { bg: "0.925 0.957 0.933",  stroke: "0.533 0.682 0.576", dark: false },
-      blush:     { bg: "0.992 0.941 0.933",  stroke: "0.851 0.608 0.573", dark: false },
-      obsidian:  { bg: "0.118 0.110 0.102",  stroke: "0.784 0.294 0.192", dark: true }
-    };
-    const BD_RGB = {
-      grid:  { bg: "0.98 0.973 0.953", grid: "0.90 0.88 0.84", dark: false },
-      cork:  { bg: "0.847 0.737 0.588", grid: "0.76 0.64 0.49", dark: false },
-      linen: { bg: "0.953 0.929 0.886", grid: "0.88 0.85 0.80", dark: false },
-      dark:  { bg: "0.118 0.114 0.106", grid: "0.20 0.19 0.18", dark: true }
-    };
-    const bd = BD_RGB[v.backdrop || "grid"] || BD_RGB.grid;
-
-    // Pre-crop all photos at 300 DPI (940x384 px for 226x92 pt box) for razor-sharp printing
-    const preparedImgs = await Promise.all(allItems.map(it => it.img ? cropImageToJpeg(it.img, 940, 384, it.fit || "center") : Promise.resolve(null)));
-
-    const perPage = 6;
-    const totalPages = Math.max(1, Math.ceil(allItems.length / perPage));
-    const pages = [];
-
-    for (let pIdx = 0; pIdx < totalPages; pIdx++) {
-      let s = "";
-      const pageImages = [];
-
-      // Page background + subtle grid
-      s += `${bd.bg} rg 0 0 612 792 re f\n`;
-      s += `${bd.grid} RG 0.35 w\n`;
-      for (let gx = 36; gx <= 576; gx += 18) s += `${gx} 36 m ${gx} 756 l S\n`;
-      for (let gy = 36; gy <= 756; gy += 18) s += `36 ${gy} m 576 ${gy} l S\n`;
-      s += `${bd.dark ? "0.40 0.38 0.35" : "0.45 0.43 0.40"} RG 0.8 w 36 36 540 720 re S\n`;
-
-      // Masthead
-      const headMain = bd.dark ? "0.94 0.91 0.87" : "0.15 0.14 0.13";
-      const headMuted = bd.dark ? "0.70 0.67 0.62" : "0.40 0.38 0.35";
-      s += `0.78 0.29 0.19 rg BT /F3 22 Tf 52 722 Td (2027 Vision Board${totalPages > 1 ? ` - Page ${pIdx + 1}/${totalPages}` : ""}) Tj ET\n`;
-      const wordStr = v.word ? `Word of 2027: ${v.word}` : (state.notebookTitle || "Hibi Techo");
-      s += `${headMain} rg BT /F2 11 Tf 345 726 Td (${pdfEsc(wordStr.slice(0, 32))}) Tj ET\n`;
-      if (v.motto) {
-        s += `${headMuted} rg BT /F1 9.5 Tf 52 702 Td (${pdfEsc(v.motto.slice(0, 86))}) Tj ET\n`;
-      }
-      s += `${headMuted} rg BT /F1 8.5 Tf 52 686 Td (${doneCount} / ${allItems.length} Achieved) Tj ET\n`;
-      s += `${bd.dark ? "0.35 0.33 0.30" : "0.35 0.33 0.30"} RG 0.8 w 52 678 m 560 678 l S\n`;
-
-      const slice = allItems.slice(pIdx * perPage, (pIdx + 1) * perPage);
-      if (!slice.length) {
-        s += `${headMuted} rg BT /F1 11 Tf 52 640 Td (No 2027 vision cards pinned yet.) Tj ET\n`;
-      } else {
-        const colW = 246, cardH = 192, gapX = 16, gapY = 16, startX = 52, startY = 472;
-        slice.forEach((it, idx) => {
-          const globalIdx = pIdx * perPage + idx;
-          const col = idx % 2, row = Math.floor(idx / 2);
-          const x = startX + col * (colW + gapX);
-          const y = startY - row * (cardH + gapY);
-          const cx = x + colW / 2, cy = y + cardH / 2;
-
-          const vstyle = it.style || "tape";
-          const tint = vstyle === "polaroid" ? { bg: "1 1 1", stroke: "0.82 0.80 0.76", dark: false } : (TINT_RGB[it.tint || "auto"] || TINT_RGB.auto);
-          const txtCol = tint.dark ? "0.95 0.92 0.88" : "0.12 0.11 0.10";
-          const subCol = tint.dark ? "0.74 0.70 0.65" : "0.38 0.36 0.33";
-
-          // Keep printed cards straight (0 deg) so 300 DPI photos & text print razor-sharp
-          s += `q\n`;
-
-          // Subtle drop shadow + Card fill & border
-          s += `0.15 0.13 0.11 rg 0.12 w\n`;
-          s += `${tint.bg} rg ${x} ${y} ${colW} ${cardH} re f\n`;
-          if (it.achieved) s += `0.78 0.29 0.19 RG 1.3 w ${x} ${y} ${colW} ${cardH} re S\n`;
-          else s += `${tint.stroke} RG 0.8 w ${x} ${y} ${colW} ${cardH} re S\n`;
-
-          // Card Style Decor in PDF
-          if (vstyle === "tape" || vstyle === "polaroid") {
-            s += `0.89 0.73 0.68 rg ${(cx - 26).toFixed(1)} ${(y + cardH - 5).toFixed(1)} 52 10 re f\n`;
-            s += `0.78 0.29 0.19 RG 0.5 w ${(cx - 26).toFixed(1)} ${(y + cardH - 5).toFixed(1)} 52 10 re S\n`;
-          } else if (vstyle === "corner-tape") {
-            s += `0.89 0.73 0.68 rg ${(x + 6).toFixed(1)} ${(y + cardH - 5).toFixed(1)} 40 9 re f\n`;
-            s += `0.78 0.29 0.19 RG 0.5 w ${(x + 6).toFixed(1)} ${(y + cardH - 5).toFixed(1)} 40 9 re S\n`;
-          } else if (vstyle === "clip") {
-            s += `0.24 0.22 0.20 rg 0.55 0.52 0.48 RG 0.8 w ${(cx - 16).toFixed(1)} ${(y + cardH - 4).toFixed(1)} 32 10 re B\n`;
-          } else if (vstyle === "corners") {
-            const cm = 11;
-            s += `0.78 0.29 0.19 rg `;
-            s += `${x} ${y + cardH} m ${x + cm} ${y + cardH} l ${x} ${y + cardH - cm} l h f `;
-            s += `${x + colW} ${y + cardH} m ${x + colW - cm} ${y + cardH} l ${x + colW} ${y + cardH - cm} l h f `;
-            s += `${x} ${y} m ${x + cm} ${y} l ${x} ${y + cm} l h f `;
-            s += `${x + colW} ${y} m ${x + colW - cm} ${y} l ${x + colW} ${y + cm} l h f\n`;
-          } else if (vstyle === "index") {
-            s += `0.78 0.29 0.19 rg ${x} ${(y + cardH - 3).toFixed(1)} ${colW} 3 re f\n`;
-            s += `0.86 0.83 0.78 RG 0.35 w\n`;
-            for (let ly = y + 20; ly < y + cardH - 12; ly += 16) s += `${x + 6} ${ly} m ${x + colW - 6} ${ly} l S\n`;
-          } else if (vstyle === "gallery" || vstyle === "stamp") {
-            s += `${vstyle === "gallery" ? "0.22 0.20 0.18" : "0.78 0.29 0.19"} RG 0.6 w ${x + 4} ${y + 4} ${colW - 8} ${cardH - 8} re S\n`;
-          } else if (vstyle === "pin") {
-            const pr = 5.5, pk = pr * 0.55228, px = cx, py = y + cardH;
-            s += `0.78 0.29 0.19 rg 1 1 1 RG 0.6 w ` +
-              `${px.toFixed(1)} ${(py + pr).toFixed(1)} m ` +
-              `${(px + pk).toFixed(1)} ${(py + pr).toFixed(1)} ${(px + pr).toFixed(1)} ${(py + pk).toFixed(1)} ${(px + pr).toFixed(1)} ${py.toFixed(1)} c ` +
-              `${(px + pr).toFixed(1)} ${(py - pk).toFixed(1)} ${(px + pk).toFixed(1)} ${(py - pr).toFixed(1)} ${px.toFixed(1)} ${(py - pr).toFixed(1)} c ` +
-              `${(px - pk).toFixed(1)} ${(py - pr).toFixed(1)} ${(px - pr).toFixed(1)} ${(py - pk).toFixed(1)} ${(px - pr).toFixed(1)} ${py.toFixed(1)} c ` +
-              `${(px - pr).toFixed(1)} ${(py + pk).toFixed(1)} ${(px - pk).toFixed(1)} ${(py + pr).toFixed(1)} ${px.toFixed(1)} ${(py + pr).toFixed(1)} c h B\n`;
-          }
-
-          // Photo (if present)
-          const imgObj = preparedImgs[globalIdx];
-          let cursorY = y + cardH - 18;
-          if (imgObj) {
-            const imName = `Im${pageImages.length}`;
-            pageImages.push({ name: imName, bytes: imgObj.bytes, width: imgObj.width, height: imgObj.height });
-            const imgW = colW - 20, imgH = 92;
-            const imgX = x + 10, imgY = y + cardH - 10 - imgH;
-            s += `q ${imgW} 0 0 ${imgH} ${imgX} ${imgY} cm /${imName} Do Q\n`;
-            s += `${tint.stroke} RG 0.45 w ${imgX} ${imgY} ${imgW} ${imgH} re S\n`;
-            cursorY = imgY - 12;
-          }
-
-          // Category + Quarter + Status kicker
-          const meta = `${it.cat || "Goal"} | ${it.quarter || "2027"}${it.achieved ? " | ACHIEVED" : ""}`;
-          s += `0.78 0.29 0.19 rg BT /F2 7.5 Tf ${x + 10} ${cursorY} Td (${pdfEsc(meta)}) Tj ET\n`;
-
-          // Title
-          cursorY -= 14;
-          s += `${txtCol} rg BT /F2 10.5 Tf ${x + 10} ${cursorY} Td (${pdfEsc((it.title || "").slice(0, 34))}) Tj ET\n`;
-
-          // Note
-          const note = (it.note || "").replace(/\s+/g, " ").trim();
-          const maxNoteLines = imgObj ? 2 : 4;
-          if (note) {
-            for (let ln = 0; ln < maxNoteLines; ln++) {
-              const part = note.slice(ln * 44, (ln + 1) * 44).trim();
-              if (!part) break;
-              cursorY -= 12;
-              if (cursorY < y + 40) break;
-              s += `${subCol} rg BT /F1 8 Tf ${x + 10} ${cursorY} Td (${pdfEsc(part)}) Tj ET\n`;
-            }
-          }
-
-          // Progress tracker bar & logged items
-          const target = Math.max(0, parseInt(it.target, 10) || 0);
-          const entries = Array.isArray(it.entries) ? it.entries : [];
-          if (target > 0) {
-            const pct = Math.min(1, entries.length / target);
-            const frac = `Progress: ${entries.length} / ${target}${it.unit ? " " + it.unit : ""}`;
-            s += `${txtCol} rg BT /F2 7.8 Tf ${x + 10} ${y + 28} Td (${pdfEsc(frac.slice(0, 38))}) Tj ET\n`;
-            const bw = colW - 20;
-            s += `${tint.dark ? "0.24 0.22 0.20" : "0.90 0.88 0.84"} rg ${x + 10} ${y + 18} ${bw} 5.5 re f\n`;
-            if (pct > 0) s += `0.78 0.29 0.19 rg ${x + 10} ${y + 18} ${(bw * pct).toFixed(1)} 5.5 re f\n`;
-            if (entries.length) {
-              s += `${subCol} rg BT /F1 7.2 Tf ${x + 10} ${y + 7} Td (${pdfEsc(entries.join(", ").slice(0, 48))}) Tj ET\n`;
-            }
-          }
-
-          s += `Q\n`;
-        });
-      }
-
-      pages.push({ stream: s, images: pageImages });
-    }
-
-    buildMultiPageImagePDF(pages, "hibi-techo-2027-vision-board.pdf");
-  }
-
   // ===== MODALS: ADD/EDIT HABIT, REST DAYS, PERSONALIZE =====
   let editingTaskId = null;
   let draftDays = [...ALL_DOWS];
@@ -4256,10 +3774,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 
   function applyDailyWidgetShapes() {
     const log = getDayLog(activeDateKey);
-    const hiddenSet = new Set(state.hiddenWidgets || []);
     document.querySelectorAll('#tab-daily .daily-widget').forEach(el => {
       const wid = el.dataset.widget;
-      el.classList.toggle("w-hidden", hiddenSet.has(wid));
       const cfg = getWidgetStyleForDay(wid, log);
       const spec = WIDGET_SHAPES.find(s => s.id === cfg.shape) || WIDGET_SHAPES[0];
       el.setAttribute("data-wshape", spec.id);
@@ -4328,18 +3844,12 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.getElementById("pers-font").value = state.font || "serif";
     document.getElementById("pers-clock").value = state.clockFormat || "12";
     document.getElementById("pers-days").value = String(state.targetDays || 75);
-    const hiddenSet = new Set(state.hiddenWidgets || []);
-    document.getElementById("pers-widgets-grid").innerHTML = Object.entries(WIDGET_META).map(([wid, label]) => `
-      <label class="pers-widget-chk">
-        <input type="checkbox" data-pers-widget="${wid}" ${hiddenSet.has(wid) ? "" : "checked"}>
-        <span>${label}</span>
-      </label>`).join("");
     openModal("modal-personalize");
   }
 
   // ===== SAMPLE PLANNER & EXPORTS =====
   function loadSamplePlanner() {
-    const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar, hiddenWidgets: [...(state.hiddenWidgets || [])] };
+    const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
     state = { ...defaultState(), ...keep, seenWelcome: true };
     state.currentDay = 14; state.streak = 11; state.bestStreak = 11; state.graceLeft = 2; state.proteinHits = 10;
     for (let d = 1; d <= 13; d++) state.days[d] = d === 7 ? "grace" : "won";
@@ -4369,11 +3879,11 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     tLog.stickers = ["st-iron", "st-coffee", "st-peak"];
     tLog.widgetShapes = {
       priorities: { shape: "sticky", tint: "cream" },
-      habits:     { shape: "pin",    tint: "auto" },
+      habits:     { shape: "paper",  tint: "auto" },
       timeline:   { shape: "paper",  tint: "parchment" },
       macros:     { shape: "paper",  tint: "sage" },
-      timer:      { shape: "pin",    tint: "sky" },
-      stamp:      { shape: "stamp",  tint: "blush" },
+      timer:      { shape: "paper",  tint: "sky" },
+      stamp:      { shape: "paper",  tint: "blush" },
       memo:       { shape: "sticky", tint: "cream" }
     };
     tLog.todos = [
@@ -4382,23 +3892,12 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       { id: "td3", text: "Read 10 pages before bed (no phone)", done: false }
     ];
     tLog.schedule = { 7: "Morning walk & coffee", 12: "High-protein lunch", 17: "Week 3 Strength session", 21: "Read 10 pages & wind down" };
-    tLog.macros = { protein: 125, cals: 1380, proHit: false };
+    tLog.manualMacros = { protein: 125, cals: 1380, carbs: 115, fat: 38 }; tLog.meals = []; syncDayMacros(tLog);
     state.weeklyReview = { win: "Hit every lifting session and 10k steps 6 days straight.", next: "Start reading 30 minutes earlier." };
     state.journal = [
       { date: tKey, mood: "Focused", text: "Week 2 squats moved cleanly. Morning routine felt calm and unhurried." },
       { date: shiftDateKey(tKey, -1), mood: "Calm", text: "Kept things simple—cooked at home and slept 8 hours." }
     ];
-    state.vision2027 = {
-      word: "Momentum",
-      motto: "Stay consistent, travel light, and ship what I build.",
-      backdrop: "cork",
-      items: [
-        { id: "vis1", title: "Visit 6 Countries in 2027", note: "Pack personal-item only and maximize miles & points.", cat: "Travel", quarter: "2027", tint: "sky", style: "pin", size: "normal", angle: -2, img: null, target: 6, unit: "countries", entries: ["Japan"], achieved: false },
-        { id: "vis2", title: "Read 12 Books in 2027", note: "10 pages every night before sleep, zero doomscrolling.", cat: "Creative", quarter: "2027", tint: "parchment", style: "tape", size: "normal", angle: 2, img: null, target: 12, unit: "books", entries: ["Dungeon Crawler Carl"], achieved: false },
-        { id: "vis3", title: "Complete 4 Strength Cycles", note: "Stay consistent on the 8-week progressive overload plan.", cat: "Fitness", quarter: "2027", tint: "sage", style: "tape", size: "normal", angle: -1, img: null, target: 4, unit: "cycles", entries: [], achieved: false },
-        { id: "vis4", title: "Grow Offline App Portfolio", note: "Polish and launch new no-subscription tools with clean UX.", cat: "Career", quarter: "2027", tint: "cream", style: "pin", size: "normal", angle: 3, img: null, target: 0, unit: "", entries: [], achieved: false }
-      ]
-    };
     activeDateKey = tKey;
     saveState(false); applyAppearance(); renderAll();
     showToast("Sample planner loaded");
@@ -4554,11 +4053,13 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       const prev = JSON.parse(JSON.stringify(log.widgetShapes || {}));
       const pool = [
         { shape: "paper",  tint: "auto" },
+        { shape: "paper",  tint: "sky" },
+        { shape: "paper",  tint: "parchment" },
+        { shape: "paper",  tint: "sage" },
+        { shape: "paper",  tint: "blush" },
         { shape: "sticky", tint: "cream" },
-        { shape: "pin",    tint: "sky" },
-        { shape: "stamp",  tint: "parchment" },
-        { shape: "pin",    tint: "sage" },
-        { shape: "stamp",  tint: "blush" }
+        { shape: "sticky", tint: "sky" },
+        { shape: "sticky", tint: "blush" }
       ];
       Object.keys(WIDGET_META).forEach((wid, idx) => {
         const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -4646,11 +4147,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       state.font = document.getElementById("pers-font").value;
       state.clockFormat = document.getElementById("pers-clock").value;
       state.targetDays = parseInt(document.getElementById("pers-days").value, 10) || 75;
-      const hidden = [];
-      document.querySelectorAll("[data-pers-widget]").forEach(cb => {
-        if (!cb.checked) hidden.push(cb.dataset.persWidget);
-      });
-      state.hiddenWidgets = hidden;
       saveState(true); applyAppearance(); renderAll(); closeModal("modal-personalize");
       showToast("Personalization saved");
     });
@@ -4658,7 +4154,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     // Modals
     document.getElementById("btn-open-welcome").addEventListener("click", () => openModal("modal-welcome"));
     document.getElementById("btn-welcome-fresh").addEventListener("click", () => {
-      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar, hiddenWidgets: [...(state.hiddenWidgets || [])] };
+      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
       state = { ...defaultState(), ...keep, seenWelcome: true };
       activeDateKey = todayKey();
       saveState(false); applyAppearance(); renderAll(); closeModal("modal-welcome");
@@ -4790,64 +4286,617 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.getElementById("memo-search").addEventListener("input", renderMemoArchive);
     document.getElementById("memo-mood-filter").addEventListener("change", renderMemoArchive);
 
-    // Macros
+    // Macros, Micros & AI Meal Scanner
+    document.getElementById("btn-micro-toggle").addEventListener("click", () => {
+      document.getElementById("micro-drawer").classList.toggle("open");
+    });
+    document.getElementById("btn-rev-micro-toggle").addEventListener("click", () => {
+      document.getElementById("rev-micro-drawer").classList.toggle("open");
+    });
+
     document.querySelectorAll("[data-pro]").forEach(b => b.addEventListener("click", () => {
       const log = getDayLog(activeDateKey);
-      log.macros.protein = Math.max(0, log.macros.protein + parseInt(b.dataset.pro, 10));
-      if (log.macros.protein >= state.macroTargets.protein && !log.macros.proHit) {
-        log.macros.proHit = true; state.proteinHits = (state.proteinHits || 0) + 1;
+      const wasHit = Boolean(log.macros && log.macros.proHit);
+      const delta = parseInt(b.dataset.pro, 10);
+      log.manualMacros.protein = Math.max(0, (log.manualMacros.protein || 0) + delta);
+      syncDayMacros(log);
+      if (log.macros.proHit && !wasHit) {
         chime([587, 784], 0.12); showToast("Daily protein goal reached");
       } else chime([440], 0.05);
       saveState(true); renderAll();
     }));
     document.querySelectorAll("[data-cal]").forEach(b => b.addEventListener("click", () => {
       const log = getDayLog(activeDateKey);
-      log.macros.cals = Math.max(0, log.macros.cals + parseInt(b.dataset.cal, 10));
+      const delta = parseInt(b.dataset.cal, 10);
+      log.manualMacros.cals = Math.max(0, (log.manualMacros.cals || 0) + delta);
+      syncDayMacros(log);
       chime([415], 0.04); saveState(true); renderDaily();
     }));
-    function applyExactProtein(mode) {
-      const inp = document.getElementById("exact-pro-input");
-      const val = parseInt(inp.value, 10);
-      if (isNaN(val) || val < 0) { showToast("Enter a valid protein number"); return; }
-      const log = getDayLog(activeDateKey);
-      log.macros.protein = mode === "set" ? val : Math.max(0, log.macros.protein + val);
-      inp.value = "";
-      if (log.macros.protein >= state.macroTargets.protein && !log.macros.proHit) {
-        log.macros.proHit = true; state.proteinHits = (state.proteinHits || 0) + 1;
-        chime([587, 784], 0.12); showToast("Daily protein goal reached");
-      } else chime([440], 0.05);
-      saveState(true); renderAll();
-    }
-    function applyExactCals(mode) {
-      const inp = document.getElementById("exact-cal-input");
-      const val = parseInt(inp.value, 10);
-      if (isNaN(val) || val < 0) { showToast("Enter a valid calorie number"); return; }
-      const log = getDayLog(activeDateKey);
-      log.macros.cals = mode === "set" ? val : Math.max(0, log.macros.cals + val);
-      inp.value = "";
-      chime([415], 0.04); saveState(true); renderDaily();
-    }
-    document.getElementById("btn-exact-pro-add").addEventListener("click", () => applyExactProtein("add"));
-    document.getElementById("btn-exact-pro-set").addEventListener("click", () => applyExactProtein("set"));
-    document.getElementById("exact-pro-input").addEventListener("keydown", e => { if (e.key === "Enter") applyExactProtein("add"); });
-    document.getElementById("btn-exact-cal-add").addEventListener("click", () => applyExactCals("add"));
-    document.getElementById("btn-exact-cal-set").addEventListener("click", () => applyExactCals("set"));
-    document.getElementById("exact-cal-input").addEventListener("keydown", e => { if (e.key === "Enter") applyExactCals("add"); });
     document.getElementById("btn-macro-reset").addEventListener("click", () => {
-      const log = getDayLog(activeDateKey), prev = { ...log.macros };
-      log.macros = { protein: 0, cals: 0, proHit: false };
+      const log = getDayLog(activeDateKey);
+      const prevMan = { ...log.manualMacros };
+      const prevMeals = JSON.parse(JSON.stringify(log.meals || []));
+      const prevHit = Boolean(log.macros && log.macros.proHit);
+      log.manualMacros = { protein: 0, cals: 0, carbs: 0, fat: 0 };
+      log.meals = [];
+      log.macros.proHit = false;
+      syncDayMacros(log);
       saveState(true); renderDaily();
-      showToast("Nutrition log reset", "Undo", () => { log.macros = prev; saveState(false); renderDaily(); });
+      showToast("Nutrition log reset", "Undo", () => {
+        log.manualMacros = prevMan; log.meals = prevMeals; log.macros.proHit = prevHit;
+        syncDayMacros(log); saveState(false); renderDaily();
+      });
     });
-    document.getElementById("btn-macro-targets").addEventListener("click", () => {
-      document.getElementById("mt-pro").value = state.macroTargets.protein;
-      document.getElementById("mt-cal").value = state.macroTargets.cals;
+
+    function openMacrosSettings(focusKey) {
+      document.getElementById("mt-pro").value = state.macroTargets.protein || 180;
+      document.getElementById("mt-cal").value = state.macroTargets.cals || 2000;
+      document.getElementById("mt-carb").value = state.macroTargets.carbs || 200;
+      document.getElementById("mt-fat").value = state.macroTargets.fat || 65;
+      const keyInp = document.getElementById("mt-api-key");
+      keyInp.value = state.geminiApiKey || "";
+      keyInp.type = "password";
+      document.getElementById("btn-toggle-key-vis").textContent = "Show";
+      document.getElementById("mt-api-model").value = state.geminiModel || "gemini-2.5-flash";
       openModal("modal-macros");
+      if (focusKey) setTimeout(() => keyInp.focus(), 80);
+    }
+    document.getElementById("btn-macro-targets").addEventListener("click", () => openMacrosSettings(false));
+    document.getElementById("btn-toggle-key-vis").addEventListener("click", e => {
+      const inp = document.getElementById("mt-api-key");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      e.target.textContent = show ? "Hide" : "Show";
     });
     document.getElementById("btn-save-macros").addEventListener("click", () => {
       state.macroTargets.protein = Math.max(40, parseInt(document.getElementById("mt-pro").value, 10) || 180);
       state.macroTargets.cals = Math.max(1000, parseInt(document.getElementById("mt-cal").value, 10) || 2000);
-      saveState(true); renderDaily(); closeModal("modal-macros"); showToast("Nutrition targets saved");
+      state.macroTargets.carbs = Math.max(0, parseInt(document.getElementById("mt-carb").value, 10) || 200);
+      state.macroTargets.fat = Math.max(20, parseInt(document.getElementById("mt-fat").value, 10) || 65);
+      state.geminiApiKey = document.getElementById("mt-api-key").value.trim();
+      state.geminiModel = document.getElementById("mt-api-model").value || "gemini-2.5-flash";
+      saveState(true); renderDaily(); closeModal("modal-macros"); showToast("Nutrition & AI settings saved");
+    });
+
+    // ---- AI Meal Photo Scanner & Refine Engine ----
+    let scanState = {
+      editingMealId: null,
+      mealType: "Lunch",
+      imageB64: null,
+      imageMime: "image/jpeg",
+      imageThumb: null,
+      title: "",
+      assumptions: "",
+      refinements: [],
+      items: []
+    };
+
+    function guessMealType() {
+      const h = new Date().getHours();
+      if (h < 11) return "Breakfast";
+      if (h < 15) return "Lunch";
+      if (h < 21) return "Dinner";
+      return "Snack";
+    }
+
+    function setScanStatus(elId, type, htmlMsg) {
+      const el = document.getElementById(elId);
+      el.className = "scan-status" + (type ? " " + type : "");
+      el.innerHTML = htmlMsg || "";
+    }
+
+    function showScanStep(step) {
+      const isRev = step === "review";
+      document.getElementById("scan-step-capture").style.display = isRev ? "none" : "grid";
+      document.getElementById("scan-step-review").style.display = isRev ? "grid" : "none";
+      document.getElementById("btn-rev-back").style.display = (isRev && !scanState.editingMealId) ? "inline-flex" : "none";
+      document.getElementById("btn-rev-save").style.display = isRev ? "inline-flex" : "none";
+      document.getElementById("meal-scan-title").textContent = scanState.editingMealId
+        ? "Refine Logged Meal"
+        : (isRev ? "Review & Refine Meal" : "Scan or Log Meal");
+    }
+
+    function resetScanModal() {
+      scanState = {
+        editingMealId: null,
+        mealType: guessMealType(),
+        imageB64: null,
+        imageMime: "image/jpeg",
+        imageThumb: null,
+        title: "",
+        assumptions: "",
+        refinements: [],
+        items: []
+      };
+      document.querySelectorAll("#scan-mealtype-chips [data-mtype]").forEach(c => {
+        c.classList.toggle("active", c.dataset.mtype === scanState.mealType);
+      });
+      document.getElementById("scan-empty-prompt").style.display = "block";
+      document.getElementById("scan-preview-wrap").style.display = "none";
+      document.getElementById("scan-preview-img").src = "";
+      document.getElementById("scan-note-input").value = "";
+      document.getElementById("rev-refine-input").value = "";
+      document.getElementById("rev-delta-banner").classList.remove("show");
+      setScanStatus("scan-capture-status", "", "");
+      setScanStatus("scan-refine-status", "", "");
+      showScanStep("capture");
+    }
+
+    function compressMealImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image file."));
+        reader.onload = () => {
+          const rawUrl = reader.result;
+          const img = new Image();
+          img.onerror = () => {
+            const parts = String(rawUrl).split(",");
+            const mimeMatch = parts[0].match(/data:([^;]+);/);
+            resolve({ b64: parts[1] || "", mime: (mimeMatch && mimeMatch[1]) || file.type || "image/jpeg", previewUrl: rawUrl, thumbUrl: null });
+          };
+          img.onload = () => {
+            try {
+              const maxDim = 1024;
+              const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+              const c = document.createElement("canvas");
+              c.width = Math.max(1, Math.round(img.width * scale));
+              c.height = Math.max(1, Math.round(img.height * scale));
+              c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+              const jpegUrl = c.toDataURL("image/jpeg", 0.82);
+
+              const tScale = Math.min(120 / img.width, 120 / img.height, 1);
+              const tc = document.createElement("canvas");
+              tc.width = Math.max(1, Math.round(img.width * tScale));
+              tc.height = Math.max(1, Math.round(img.height * tScale));
+              tc.getContext("2d").drawImage(img, 0, 0, tc.width, tc.height);
+              const thumbUrl = tc.toDataURL("image/jpeg", 0.65);
+
+              resolve({ b64: jpegUrl.split(",")[1], mime: "image/jpeg", previewUrl: jpegUrl, thumbUrl });
+            } catch (err) {
+              const parts = String(rawUrl).split(",");
+              resolve({ b64: parts[1] || "", mime: file.type || "image/jpeg", previewUrl: rawUrl, thumbUrl: null });
+            }
+          };
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMealPhotoFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      try {
+        setScanStatus("scan-capture-status", "loading", `<span class="scan-spinner"></span><span>Preparing photo...</span>`);
+        const res = await compressMealImage(file);
+        scanState.imageB64 = res.b64;
+        scanState.imageMime = res.mime;
+        scanState.imageThumb = res.thumbUrl;
+        document.getElementById("scan-preview-img").src = res.previewUrl;
+        document.getElementById("scan-empty-prompt").style.display = "none";
+        document.getElementById("scan-preview-wrap").style.display = "inline-block";
+        setScanStatus("scan-capture-status", "", "");
+      } catch (err) {
+        setScanStatus("scan-capture-status", "error", `<span>${escHtml(err.message)}</span>`);
+      }
+    }
+
+    ["meal-cam-input", "meal-gal-input"].forEach(id => {
+      document.getElementById(id).addEventListener("change", e => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = "";
+        if (f) handleMealPhotoFile(f);
+      });
+    });
+
+    const dropZone = document.getElementById("scan-drop-zone");
+    dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("dragover"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", e => {
+      e.preventDefault(); dropZone.classList.remove("dragover");
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleMealPhotoFile(f);
+    });
+    document.getElementById("modal-meal-scan").addEventListener("paste", e => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.startsWith("image/")) {
+          const f = items[i].getAsFile();
+          if (f) { handleMealPhotoFile(f); break; }
+        }
+      }
+    });
+
+    document.getElementById("btn-scan-clear-img").addEventListener("click", () => {
+      scanState.imageB64 = null; scanState.imageThumb = null;
+      document.getElementById("scan-preview-img").src = "";
+      document.getElementById("scan-preview-wrap").style.display = "none";
+      document.getElementById("scan-empty-prompt").style.display = "block";
+    });
+
+    document.getElementById("scan-mealtype-chips").addEventListener("click", e => {
+      const b = e.target.closest("[data-mtype]"); if (!b) return;
+      scanState.mealType = b.dataset.mtype;
+      document.querySelectorAll("#scan-mealtype-chips [data-mtype]").forEach(x => x.classList.toggle("active", x === b));
+    });
+
+    document.getElementById("btn-open-meal-scan").addEventListener("click", () => {
+      resetScanModal();
+      openModal("modal-meal-scan");
+    });
+    document.getElementById("btn-scan-open-key").addEventListener("click", () => openMacrosSettings(true));
+    document.getElementById("btn-rev-back").addEventListener("click", () => showScanStep("capture"));
+
+    function normalizeAiItem(raw) {
+      const mi = emptyMicros();
+      const src = raw && raw.micros ? raw.micros : {};
+      MICRO_DEFS.forEach(d => { mi[d.key] = Math.max(0, Number(src[d.key]) || 0); });
+      const base = {
+        cals: Math.max(0, Math.round(Number(raw.cals) || 0)),
+        protein: Math.max(0, Math.round(Number(raw.protein) || 0)),
+        carbs: Math.max(0, Math.round(Number(raw.carbs) || 0)),
+        fat: Math.max(0, Math.round(Number(raw.fat) || 0)),
+        micros: { ...mi }
+      };
+      return {
+        name: String(raw.name || "Food item").trim(),
+        portion: String(raw.portion || "1 serving").trim(),
+        mult: 1,
+        base,
+        cals: base.cals,
+        protein: base.protein,
+        carbs: base.carbs,
+        fat: base.fat,
+        micros: mi
+      };
+    }
+
+    async function callGeminiNutrition(promptText, includeImage) {
+      const apiKey = (state.geminiApiKey || "").trim();
+      if (!apiKey) {
+        const err = new Error("NO_API_KEY");
+        throw err;
+      }
+      const model = state.geminiModel || "gemini-2.5-flash";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const parts = [{ text: promptText }];
+      if (includeImage && scanState.imageB64) {
+        parts.push({ inline_data: { mime_type: scanState.imageMime || "image/jpeg", data: scanState.imageB64 } });
+      }
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: "application/json"
+          }
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        throw new Error((data.error && data.error.message) || `Gemini API error (${resp.status})`);
+      }
+      const txt = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+        ? data.candidates[0].content.parts.map(p => p.text || "").join("")
+        : "";
+      if (!txt) throw new Error("Empty response from Gemini.");
+      const cleaned = txt.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+      return JSON.parse(cleaned);
+    }
+
+    const JSON_SCHEMA_HINT = `Return ONLY valid JSON with this exact shape:
+{
+  "title": "Short descriptive meal title",
+  "assumptions": "1-2 concise sentences explaining cooking methods, oils, and portion sizes assumed",
+  "items": [
+    {
+      "name": "Item name",
+      "portion": "e.g. 6 oz or 1 cup",
+      "cals": 250,
+      "protein": 35,
+      "carbs": 0,
+      "fat": 6,
+      "micros": { "fiber": 0, "sugar": 0, "satFat": 1.5, "sodium": 380, "potassium": 360, "cholesterol": 95, "calcium": 20, "iron": 1.1, "vitC": 0, "vitD": 0 }
+    }
+  ]
+}`;
+
+    function renderReviewScreen() {
+      document.getElementById("rev-meal-title").value = scanState.title || "";
+      document.getElementById("rev-meal-type").value = scanState.mealType || "Lunch";
+
+      const aBox = document.getElementById("rev-assumptions-box");
+      if (scanState.assumptions) {
+        aBox.style.display = "block";
+        document.getElementById("rev-assumptions-text").textContent = scanState.assumptions;
+      } else {
+        aBox.style.display = "none";
+      }
+
+      const pillsEl = document.getElementById("rev-applied-pills");
+      if (scanState.refinements.length) {
+        pillsEl.style.display = "flex";
+        pillsEl.innerHTML = scanState.refinements.map((r, idx) =>
+          `<span class="refine-pill">${escHtml(r)} <button type="button" data-rm-ref="${idx}" style="font-weight:800;color:inherit;">&times;</button></span>`
+        ).join("");
+      } else {
+        pillsEl.style.display = "none";
+        pillsEl.innerHTML = "";
+      }
+
+      const tot = sumMealItems(scanState.items);
+      document.getElementById("rev-tot-cal").textContent = tot.cals;
+      document.getElementById("rev-tot-pro").textContent = tot.protein + "g";
+      document.getElementById("rev-tot-carb").textContent = tot.carbs + "g";
+      document.getElementById("rev-tot-fat").textContent = tot.fat + "g";
+
+      document.getElementById("rev-micro-grid").innerHTML = MICRO_DEFS.map(d =>
+        `<div class="micro-item"><span>${d.label}</span><strong>${tot.micros[d.key] || 0}${d.unit}</strong></div>`
+      ).join("");
+
+      document.getElementById("rev-items-list").innerHTML = scanState.items.map((it, idx) => `
+        <div class="ai-item-card" data-item-idx="${idx}">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input type="text" class="input" data-it-field="name" value="${escHtml(it.name)}" style="flex:1;padding:5px 8px;font-size:12.5px;font-weight:700;" placeholder="Food item">
+            <input type="text" class="input" data-it-field="portion" value="${escHtml(it.portion)}" style="width:100px;padding:5px 7px;font-size:11.5px;" placeholder="Portion">
+            <button type="button" class="btn xs" style="color:var(--danger);" data-it-del="${idx}" title="Remove">&times;</button>
+          </div>
+          <div class="chip-row">
+            <span style="font-size:10.5px;color:var(--text-muted);font-family:var(--font-mono);">Portion:</span>
+            ${[0.5, 1, 1.5, 2].map(m => `<button type="button" class="chip ${it.mult === m ? "active" : ""}" data-it-mult="${m}" data-it-idx="${idx}">${m}x</button>`).join("")}
+          </div>
+          <div class="ai-item-nums">
+            <label>kcal<input type="number" class="input" data-it-field="cals" value="${it.cals}" min="0"></label>
+            <label>Protein (g)<input type="number" class="input" data-it-field="protein" value="${it.protein}" min="0"></label>
+            <label>Carbs (g)<input type="number" class="input" data-it-field="carbs" value="${it.carbs}" min="0"></label>
+            <label>Fat (g)<input type="number" class="input" data-it-field="fat" value="${it.fat}" min="0"></label>
+          </div>
+        </div>`).join("");
+    }
+
+    document.getElementById("btn-scan-analyze").addEventListener("click", async () => {
+      const note = document.getElementById("scan-note-input").value.trim();
+      if (!scanState.imageB64 && !note) {
+        setScanStatus("scan-capture-status", "error", `<span>Add a meal photo or type what you ate first.</span>`);
+        return;
+      }
+      setScanStatus("scan-capture-status", "loading", `<span class="scan-spinner"></span><span>Analyzing meal nutrients with Gemini...</span>`);
+      document.getElementById("btn-scan-analyze").disabled = true;
+      try {
+        const prompt = `You are a precise nutritionist. Analyze the ${scanState.imageB64 ? "attached meal photo" : "described meal"} and estimate calories, macros (protein, carbs, fat), and micronutrients for each distinct food item.
+${note ? `User note / context: "${note}"` : ""}
+Be realistic about cooking oils/methods and state them clearly in "assumptions".
+${JSON_SCHEMA_HINT}`;
+        const parsed = await callGeminiNutrition(prompt, Boolean(scanState.imageB64));
+        scanState.title = parsed.title || "Logged Meal";
+        scanState.assumptions = parsed.assumptions || "";
+        scanState.refinements = note ? [note] : [];
+        scanState.items = Array.isArray(parsed.items) && parsed.items.length
+          ? parsed.items.map(normalizeAiItem)
+          : [normalizeAiItem({ name: scanState.title, portion: "1 serving", cals: 0, protein: 0, carbs: 0, fat: 0 })];
+        setScanStatus("scan-capture-status", "", "");
+        document.getElementById("rev-delta-banner").classList.remove("show");
+        showScanStep("review");
+        renderReviewScreen();
+      } catch (err) {
+        if (err.message === "NO_API_KEY") {
+          setScanStatus("scan-capture-status", "error", `
+            <span>Add your free Gemini API key to enable AI photo scanning.</span>
+            <button type="button" class="btn xs primary" id="btn-inline-add-key">Add Free API Key</button>
+          `);
+          const b = document.getElementById("btn-inline-add-key");
+          if (b) b.addEventListener("click", () => openMacrosSettings(true));
+        } else {
+          setScanStatus("scan-capture-status", "error", `<span>${escHtml(err.message)}</span>`);
+        }
+      } finally {
+        document.getElementById("btn-scan-analyze").disabled = false;
+      }
+    });
+
+    document.getElementById("btn-scan-manual-entry").addEventListener("click", () => {
+      const note = document.getElementById("scan-note-input").value.trim();
+      scanState.title = note || "Custom Meal";
+      scanState.assumptions = "";
+      scanState.refinements = [];
+      scanState.items = [normalizeAiItem({ name: note || "Food item", portion: "1 serving", cals: 0, protein: 0, carbs: 0, fat: 0 })];
+      document.getElementById("rev-delta-banner").classList.remove("show");
+      showScanStep("review");
+      renderReviewScreen();
+    });
+
+    // Quick-tap Refine Chips
+    document.getElementById("rev-refine-chips").addEventListener("click", e => {
+      const c = e.target.closest("[data-rchip]"); if (!c) return;
+      const inp = document.getElementById("rev-refine-input");
+      const val = c.dataset.rchip;
+      inp.value = inp.value.trim() ? `${inp.value.trim()}, ${val}` : val;
+      inp.focus();
+    });
+
+    document.getElementById("rev-applied-pills").addEventListener("click", e => {
+      const rm = e.target.closest("[data-rm-ref]"); if (!rm) return;
+      scanState.refinements.splice(parseInt(rm.dataset.rmRef, 10), 1);
+      renderReviewScreen();
+    });
+
+    document.getElementById("btn-rev-reanalyze").addEventListener("click", async () => {
+      const note = document.getElementById("rev-refine-input").value.trim();
+      if (!note) { showToast("Enter a correction or tap a quick chip first"); return; }
+      const beforeTot = sumMealItems(scanState.items);
+      const nextRefs = [...scanState.refinements, note];
+      setScanStatus("scan-refine-status", "loading", `<span class="scan-spinner"></span><span>Recalculating macros &amp; micros...</span>`);
+      document.getElementById("btn-rev-reanalyze").disabled = true;
+      try {
+        const currentJson = JSON.stringify({
+          title: document.getElementById("rev-meal-title").value.trim() || scanState.title,
+          assumptions: scanState.assumptions,
+          items: scanState.items.map(it => ({
+            name: it.name, portion: it.portion, cals: it.cals, protein: it.protein, carbs: it.carbs, fat: it.fat, micros: it.micros
+          }))
+        });
+        const prompt = `You are a precise nutritionist. Update the meal nutrition breakdown below based on the user's corrections.
+Current meal JSON:
+${currentJson}
+
+User corrections to apply (all of them):
+- ${nextRefs.join("\n- ")}
+
+Adjust calories, fat, protein, carbs, and micronutrients accurately (for example, switching from baked/pan-fried with oil to air-fried with no oil reduces fat and calories; changing cut of meat or portion size adjusts all macros/micros). Update "assumptions" to reflect the corrections.
+${JSON_SCHEMA_HINT}`;
+        const parsed = await callGeminiNutrition(prompt, Boolean(scanState.imageB64));
+        scanState.title = parsed.title || scanState.title;
+        scanState.assumptions = parsed.assumptions || scanState.assumptions;
+        scanState.refinements = nextRefs;
+        if (Array.isArray(parsed.items) && parsed.items.length) {
+          scanState.items = parsed.items.map(normalizeAiItem);
+        }
+        document.getElementById("rev-refine-input").value = "";
+        setScanStatus("scan-refine-status", "", "");
+        const afterTot = sumMealItems(scanState.items);
+        const dCal = afterTot.cals - beforeTot.cals;
+        const dPro = afterTot.protein - beforeTot.protein;
+        const dCarb = afterTot.carbs - beforeTot.carbs;
+        const dFat = afterTot.fat - beforeTot.fat;
+        const fmtD = (n, u) => `${n >= 0 ? "+" : ""}${n}${u}`;
+        const banner = document.getElementById("rev-delta-banner");
+        banner.textContent = `Updated: ${fmtD(dCal, " kcal")} · ${fmtD(dPro, "g P")} · ${fmtD(dCarb, "g C")} · ${fmtD(dFat, "g F")}`;
+        banner.classList.add("show");
+        chime([523, 659], 0.09);
+        renderReviewScreen();
+      } catch (err) {
+        if (err.message === "NO_API_KEY") {
+          setScanStatus("scan-refine-status", "error", `
+            <span>Add your free Gemini API key to re-analyze with AI.</span>
+            <button type="button" class="btn xs primary" id="btn-inline-add-key-2">Add Free API Key</button>
+          `);
+          const b = document.getElementById("btn-inline-add-key-2");
+          if (b) b.addEventListener("click", () => openMacrosSettings(true));
+        } else {
+          setScanStatus("scan-refine-status", "error", `<span>${escHtml(err.message)}</span>`);
+        }
+      } finally {
+        document.getElementById("btn-rev-reanalyze").disabled = false;
+      }
+    });
+
+    // Review item edits, multipliers, add/remove
+    document.getElementById("rev-meal-title").addEventListener("input", e => { scanState.title = e.target.value; });
+    document.getElementById("rev-meal-type").addEventListener("change", e => { scanState.mealType = e.target.value; });
+    document.getElementById("btn-rev-add-item").addEventListener("click", () => {
+      scanState.items.push(normalizeAiItem({ name: "Extra item", portion: "1 serving", cals: 0, protein: 0, carbs: 0, fat: 0 }));
+      renderReviewScreen();
+    });
+    document.getElementById("rev-items-list").addEventListener("click", e => {
+      const del = e.target.closest("[data-it-del]");
+      if (del) {
+        scanState.items.splice(parseInt(del.dataset.itDel, 10), 1);
+        renderReviewScreen();
+        return;
+      }
+      const multBtn = e.target.closest("[data-it-mult]");
+      if (multBtn) {
+        const idx = parseInt(multBtn.dataset.itIdx, 10);
+        const m = parseFloat(multBtn.dataset.itMult);
+        const it = scanState.items[idx];
+        if (!it || !it.base) return;
+        it.mult = m;
+        it.cals = Math.round(it.base.cals * m);
+        it.protein = Math.round(it.base.protein * m);
+        it.carbs = Math.round(it.base.carbs * m);
+        it.fat = Math.round(it.base.fat * m);
+        MICRO_DEFS.forEach(d => {
+          const v = (it.base.micros[d.key] || 0) * m;
+          it.micros[d.key] = d.unit === "mg" ? Math.round(v) : Math.round(v * 10) / 10;
+        });
+        renderReviewScreen();
+      }
+    });
+    document.getElementById("rev-items-list").addEventListener("input", e => {
+      const card = e.target.closest("[data-item-idx]"); if (!card) return;
+      const idx = parseInt(card.dataset.itemIdx, 10);
+      const it = scanState.items[idx]; if (!it) return;
+      const field = e.target.dataset.itField;
+      if (field === "name" || field === "portion") {
+        it[field] = e.target.value;
+      } else if (["cals", "protein", "carbs", "fat"].includes(field)) {
+        const val = Math.max(0, Number(e.target.value) || 0);
+        it[field] = val;
+        if (it.base) it.base[field] = it.mult ? val / it.mult : val;
+        const tot = sumMealItems(scanState.items);
+        document.getElementById("rev-tot-cal").textContent = tot.cals;
+        document.getElementById("rev-tot-pro").textContent = tot.protein + "g";
+        document.getElementById("rev-tot-carb").textContent = tot.carbs + "g";
+        document.getElementById("rev-tot-fat").textContent = tot.fat + "g";
+      }
+    });
+
+    // Save meal to active date
+    document.getElementById("btn-rev-save").addEventListener("click", () => {
+      const log = getDayLog(activeDateKey);
+      const totals = sumMealItems(scanState.items);
+      const payload = {
+        id: scanState.editingMealId || ("ml-" + Date.now()),
+        title: document.getElementById("rev-meal-title").value.trim() || "Meal",
+        mealType: document.getElementById("rev-meal-type").value || "Lunch",
+        imageThumb: scanState.imageThumb || null,
+        assumptions: scanState.assumptions || "",
+        refinements: [...scanState.refinements],
+        items: scanState.items.map(it => ({
+          name: it.name, portion: it.portion, mult: it.mult || 1,
+          base: it.base, cals: it.cals, protein: it.protein, carbs: it.carbs, fat: it.fat, micros: it.micros
+        })),
+        totals
+      };
+      const existingIdx = log.meals.findIndex(x => x.id === payload.id);
+      if (existingIdx >= 0) log.meals[existingIdx] = payload;
+      else log.meals.unshift(payload);
+
+      const wasHit = Boolean(log.macros && log.macros.proHit);
+      syncDayMacros(log);
+      saveState(true); renderAll(); closeModal("modal-meal-scan");
+      chime([523, 659, 784], 0.11);
+      showToast(existingIdx >= 0 ? "Meal updated" : (log.macros.proHit && !wasHit ? "Meal logged · Daily protein goal hit!" : "Meal logged"));
+    });
+
+    // Logged meals list: Refine or Delete (with Undo)
+    document.getElementById("meal-log-list").addEventListener("click", e => {
+      const log = getDayLog(activeDateKey);
+      const refBtn = e.target.closest("[data-meal-refine]");
+      if (refBtn) {
+        const ml = log.meals.find(x => x.id === refBtn.dataset.mealRefine);
+        if (!ml) return;
+        resetScanModal();
+        scanState.editingMealId = ml.id;
+        scanState.mealType = ml.mealType || "Lunch";
+        scanState.imageThumb = ml.imageThumb || null;
+        scanState.title = ml.title || "Meal";
+        scanState.assumptions = ml.assumptions || "";
+        scanState.refinements = Array.isArray(ml.refinements) ? [...ml.refinements] : [];
+        scanState.items = (ml.items || []).map(it => ({
+          ...it,
+          mult: it.mult || 1,
+          base: it.base || { cals: it.cals, protein: it.protein, carbs: it.carbs, fat: it.fat, micros: { ...(it.micros || emptyMicros()) } },
+          micros: { ...emptyMicros(), ...(it.micros || {}) }
+        }));
+        showScanStep("review");
+        renderReviewScreen();
+        openModal("modal-meal-scan");
+        return;
+      }
+      const delBtn = e.target.closest("[data-meal-del]");
+      if (delBtn) {
+        const idx = log.meals.findIndex(x => x.id === delBtn.dataset.mealDel);
+        if (idx < 0) return;
+        const removed = log.meals.splice(idx, 1)[0];
+        syncDayMacros(log);
+        saveState(true); renderAll();
+        showToast(`Removed "${removed.title}"`, "Undo", () => {
+          log.meals.splice(idx, 0, removed); syncDayMacros(log); saveState(false); renderAll();
+        });
+      }
     });
 
     // Rest Days & Presets
@@ -5129,268 +5178,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       showToast("Photos cleared", "Undo", () => { state.photos = prev; saveState(false); renderOverview(); });
     });
 
-
-    // ===== 2027 VISION BOARD EVENTS =====
-    let editingVisionId = null;
-    let draftVisionTint = "auto";
-    let draftVisionImg = null;
-
-    function renderVisionTintPicker() {
-      document.getElementById("vis-tint-row").innerHTML = WIDGET_TINTS.map(wt => `
-        <button type="button" class="wtint-btn ${draftVisionTint === wt.id ? "active" : ""}" data-vis-tint="${wt.id}">
-          <span class="wtint-dot" style="background:${wt.color};"></span><span>${wt.label}</span>
-        </button>`).join("");
-    }
-
-    function updateVisionPhotoUI() {
-      const prev = document.getElementById("vis-photo-preview");
-      const img = document.getElementById("vis-photo-img");
-      const clr = document.getElementById("btn-vis-clear-img");
-      const st = document.getElementById("vis-photo-status");
-      if (draftVisionImg) {
-        img.src = draftVisionImg; prev.style.display = "block"; clr.style.display = "inline-flex"; st.textContent = "Photo ready";
-      } else {
-        img.src = ""; prev.style.display = "none"; clr.style.display = "none"; st.textContent = "No photo selected";
-      }
-    }
-
-    function openVisionModal(item) {
-      if (item) {
-        editingVisionId = item.id;
-        document.getElementById("vision-modal-title").textContent = "Edit 2027 Vision";
-        document.getElementById("vis-title").value = item.title || "";
-        document.getElementById("vis-note").value = item.note || "";
-        document.getElementById("vis-cat").value = item.cat || "Fitness";
-        document.getElementById("vis-quarter").value = item.quarter || "2027";
-        document.getElementById("vis-target").value = item.target || 0;
-        document.getElementById("vis-unit").value = item.unit || "";
-        document.getElementById("vis-style").value = item.style || "tape";
-        document.getElementById("vis-size").value = item.size || "normal";
-
-        const ang = Number(item.angle) || 0;
-        document.getElementById("vis-angle").value = String(ang);
-        document.getElementById("vis-angle-val").textContent = `${ang > 0 ? "+" : ""}${ang}°`;
-        draftVisionTint = item.tint || "auto";
-        draftVisionImg = item.img || null;
-      } else {
-        editingVisionId = null;
-        document.getElementById("vision-modal-title").textContent = "Pin to 2027 Vision Board";
-        document.getElementById("vis-title").value = "";
-        document.getElementById("vis-note").value = "";
-        document.getElementById("vis-cat").value = "Fitness";
-        document.getElementById("vis-quarter").value = "2027";
-        document.getElementById("vis-target").value = 0;
-        document.getElementById("vis-unit").value = "";
-        document.getElementById("vis-style").value = "tape";
-        document.getElementById("vis-size").value = "normal";
-
-        document.getElementById("vis-angle").value = "0";
-        document.getElementById("vis-angle-val").textContent = "0°";
-        draftVisionTint = "cream";
-        draftVisionImg = null;
-      }
-      renderVisionTintPicker();
-      updateVisionPhotoUI();
-      openModal("modal-vision");
-    }
-
-    document.getElementById("vision-word-input").addEventListener("input", e => {
-      state.vision2027.word = e.target.value; saveState(false);
-    });
-    document.getElementById("vision-motto-input").addEventListener("input", e => {
-      state.vision2027.motto = e.target.value; saveState(false);
-    });
-    document.getElementById("vision-backdrop-select").addEventListener("change", e => {
-      state.vision2027.backdrop = e.target.value; saveState(true); renderVisionBoard();
-    });
-
-    document.getElementById("vis-angle").addEventListener("input", e => {
-      const a = parseInt(e.target.value, 10) || 0;
-      document.getElementById("vis-angle-val").textContent = `${a > 0 ? "+" : ""}${a}°`;
-    });
-    document.getElementById("btn-vis-angle-zero").addEventListener("click", () => {
-      document.getElementById("vis-angle").value = "0";
-      document.getElementById("vis-angle-val").textContent = "0°";
-    });
-    document.getElementById("btn-vis-shuffle-angles").addEventListener("click", () => {
-      const items = state.vision2027.items || [];
-      if (!items.length) return;
-      const prev = items.map(x => Number(x.angle) || 0);
-      const angles = [-4, -3, -2, -1, 1, 2, 3, 4];
-      items.forEach((it, idx) => {
-        it.angle = angles[(idx * 3 + Math.floor(Math.random() * angles.length)) % angles.length];
-      });
-      chime([523, 659], 0.07); saveState(true); renderVisionBoard();
-      showToast("Tilted vision board cards", "Undo", () => {
-        items.forEach((it, idx) => { it.angle = prev[idx]; });
-        saveState(false); renderVisionBoard();
-      });
-    });
-    document.getElementById("btn-vis-straighten").addEventListener("click", () => {
-      const items = state.vision2027.items || [];
-      if (!items.length) return;
-      const prev = items.map(x => Number(x.angle) || 0);
-      items.forEach(it => { it.angle = 0; });
-      saveState(true); renderVisionBoard();
-      showToast("Straightened all cards", "Undo", () => {
-        items.forEach((it, idx) => { it.angle = prev[idx]; });
-        saveState(false); renderVisionBoard();
-      });
-    });
-    document.getElementById("btn-add-vision").addEventListener("click", () => openVisionModal(null));
-    document.getElementById("vision-cat-chips").addEventListener("click", e => {
-      const b = e.target.closest("[data-vis-cat]"); if (!b) return;
-      visionCatFilter = b.dataset.visCat; renderVisionBoard();
-    });
-    document.getElementById("vis-tint-row").addEventListener("click", e => {
-      const b = e.target.closest("[data-vis-tint]"); if (!b) return;
-      draftVisionTint = b.dataset.visTint; renderVisionTintPicker();
-    });
-    document.getElementById("vis-photo-file").addEventListener("change", e => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement("canvas");
-          const scale = Math.min(1200 / img.width, 900 / img.height, 1);
-          c.width = Math.max(1, Math.round(img.width * scale));
-          c.height = Math.max(1, Math.round(img.height * scale));
-          const ctx = c.getContext("2d");
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = "high";
-          ctx.drawImage(img, 0, 0, c.width, c.height);
-          draftVisionImg = c.toDataURL("image/jpeg", 0.86);
-          updateVisionPhotoUI();
-        };
-        img.src = r.result;
-      };
-      r.readAsDataURL(f); e.target.value = "";
-    });
-    document.getElementById("btn-vis-clear-img").addEventListener("click", () => {
-      draftVisionImg = null; updateVisionPhotoUI();
-    });
-    document.getElementById("btn-save-vision").addEventListener("click", () => {
-      const title = document.getElementById("vis-title").value.trim();
-      if (!title) { showToast("Enter a title for your vision card"); return; }
-      const payload = {
-        title,
-        note: document.getElementById("vis-note").value.trim(),
-        cat: document.getElementById("vis-cat").value,
-        quarter: document.getElementById("vis-quarter").value,
-        target: Math.max(0, parseInt(document.getElementById("vis-target").value, 10) || 0),
-        unit: document.getElementById("vis-unit").value.trim(),
-        style: document.getElementById("vis-style").value || "tape",
-        size: document.getElementById("vis-size").value || "normal",
-
-        angle: parseInt(document.getElementById("vis-angle").value, 10) || 0,
-        tint: draftVisionTint,
-        img: draftVisionImg
-      };
-      if (editingVisionId) {
-        const idx = state.vision2027.items.findIndex(x => x.id === editingVisionId);
-        if (idx >= 0) state.vision2027.items[idx] = { ...state.vision2027.items[idx], ...payload };
-        showToast("Vision card updated");
-      } else {
-        state.vision2027.items.unshift({ id: "vis" + Date.now(), achieved: false, entries: [], ...payload });
-        chime([523, 659], 0.09);
-        showToast("Pinned to 2027 Vision Board");
-      }
-      saveState(true); renderVisionBoard(); closeModal("modal-vision");
-    });
-    function addVisionEntry(vid) {
-      const it = state.vision2027.items.find(x => x.id === vid);
-      if (!it) return;
-      if (!Array.isArray(it.entries)) it.entries = [];
-      const inp = document.querySelector(`[data-vis-entry-input="${vid}"]`);
-      const txt = inp ? inp.value.trim() : "";
-      const label = txt || `#${it.entries.length + 1}`;
-      it.entries.push(label);
-      if (it.target > 0 && it.entries.length >= it.target && !it.achieved) {
-        it.achieved = true;
-        chime([523, 659, 784], 0.14);
-        showToast(`Goal achieved: "${it.title}"!`);
-      } else {
-        chime([523], 0.06);
-      }
-      saveState(true); renderVisionBoard();
-    }
-    document.getElementById("vision-board-grid").addEventListener("keydown", e => {
-      if (e.key !== "Enter") return;
-      const inp = e.target.closest("[data-vis-entry-input]");
-      if (inp) { e.preventDefault(); addVisionEntry(inp.dataset.visEntryInput); }
-    });
-    document.getElementById("vision-board-grid").addEventListener("click", e => {
-      const addE = e.target.closest("[data-vis-add-entry]");
-      if (addE) { addVisionEntry(addE.dataset.visAddEntry); return; }
-      const rmE = e.target.closest("[data-vis-rm-entry]");
-      if (rmE) {
-        const it = state.vision2027.items.find(x => x.id === rmE.dataset.visRmEntry);
-        const idx = parseInt(rmE.dataset.entryIdx, 10);
-        if (it && Array.isArray(it.entries) && idx >= 0 && idx < it.entries.length) {
-          const removed = it.entries.splice(idx, 1)[0];
-          if (it.target > 0 && it.entries.length < it.target) it.achieved = false;
-          saveState(true); renderVisionBoard();
-          showToast(`Removed "${removed}"`, "Undo", () => {
-            it.entries.splice(idx, 0, removed);
-            if (it.target > 0 && it.entries.length >= it.target) it.achieved = true;
-            saveState(false); renderVisionBoard();
-          });
-        }
-        return;
-      }
-      const mv = e.target.closest("[data-vis-move]");
-      if (mv) {
-        const idx = state.vision2027.items.findIndex(x => x.id === mv.dataset.visMove);
-        const dir = parseInt(mv.dataset.dir, 10);
-        const targetIdx = idx + dir;
-        if (idx >= 0 && targetIdx >= 0 && targetIdx < state.vision2027.items.length) {
-          const [moved] = state.vision2027.items.splice(idx, 1);
-          state.vision2027.items.splice(targetIdx, 0, moved);
-          saveState(true); renderVisionBoard();
-        }
-        return;
-      }
-      const tl = e.target.closest("[data-vis-tilt]");
-      if (tl) {
-        const it = state.vision2027.items.find(x => x.id === tl.dataset.visTilt);
-        if (it) {
-          const cycle = [0, -3, 3, -5, 5];
-          const cur = Number(it.angle) || 0;
-          const nextIdx = (cycle.indexOf(cur) + 1) % cycle.length;
-          it.angle = cycle[nextIdx];
-          chime([500], 0.04); saveState(true); renderVisionBoard();
-        }
-        return;
-      }
-      const dn = e.target.closest("[data-vis-done]");
-      if (dn) {
-        const it = state.vision2027.items.find(x => x.id === dn.dataset.visDone);
-        if (it) {
-          it.achieved = !it.achieved;
-          if (it.achieved) chime([523, 659, 784], 0.12);
-          saveState(true); renderVisionBoard();
-        }
-        return;
-      }
-      const ed = e.target.closest("[data-vis-edit]");
-      if (ed) {
-        const it = state.vision2027.items.find(x => x.id === ed.dataset.visEdit);
-        if (it) openVisionModal(it);
-        return;
-      }
-      const dl = e.target.closest("[data-vis-del]");
-      if (dl) {
-        const idx = state.vision2027.items.findIndex(x => x.id === dl.dataset.visDel);
-        if (idx < 0) return;
-        const removed = state.vision2027.items.splice(idx, 1)[0];
-        saveState(true); renderVisionBoard();
-        showToast("Vision card removed", "Undo", () => {
-          state.vision2027.items.splice(idx, 0, removed); saveState(false); renderVisionBoard();
-        });
-      }
-    });
-
     // Index, Offline PDFs & Backup
     document.getElementById("vault-cat-chips").addEventListener("click", e => { const b = e.target.closest("[data-vcat]"); if (b) { vaultCat = b.dataset.vcat; renderIndex(); } });
     document.getElementById("vault-grid").addEventListener("click", e => {
@@ -5402,8 +5189,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     });
     document.getElementById("btn-pdf-daily").addEventListener("click", exportDailyTechoPDF);
     document.getElementById("btn-pdf-grid").addEventListener("click", exportStampGridPDF);
-    document.getElementById("btn-pdf-vision").addEventListener("click", exportVisionBoardPDF);
-    document.getElementById("btn-pdf-vision-idx").addEventListener("click", exportVisionBoardPDF);
 
     document.getElementById("btn-pwa-install").addEventListener("click", async () => {
       if (!deferredPrompt) return;
@@ -5447,7 +5232,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.getElementById("btn-load-sample").addEventListener("click", loadSamplePlanner);
     document.getElementById("btn-reset-all").addEventListener("click", () => {
       if (!confirm("Reset all Hibi Techo pages, training logs, and macros?")) return;
-      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar, hiddenWidgets: [...(state.hiddenWidgets || [])] };
+      const keep = { mode: state.mode, theme: state.theme, stamp: state.stamp, frame: state.frame, paper: state.paper, font: state.font, clockFormat: state.clockFormat, notebookTitle: state.notebookTitle, notebookSub: state.notebookSub, sealChar: state.sealChar };
       state = { ...defaultState(), ...keep, seenWelcome: true };
       activeDateKey = todayKey();
       saveState(false); applyAppearance(); renderAll(); showToast("Planner reset to blank");
@@ -5455,5 +5240,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   });
 })();
 </script>
+<!-- Permanent photo capture inputs for reliable mobile/WebView triggering -->
+<input type="file" id="meal-cam-input" accept="image/*" capture="environment" class="sr-only-input">
+<input type="file" id="meal-gal-input" accept="image/*" class="sr-only-input">
 </body>
 </html>
