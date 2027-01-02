@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hibi-techo-v2-4';
+const CACHE_NAME = 'hibi-techo-v2-5';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -1329,39 +1329,68 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
   z-index: 4;
 }
 
-/* Board Column Density */
-@media (min-width: 680px) {
-  .vision-grid[data-cols="2"] { grid-template-columns: repeat(2, 1fr) !important; }
-  .vision-grid[data-cols="3"] { grid-template-columns: repeat(3, 1fr) !important; }
+/* Expanded Card Styles (v2.5) */
+/* 1. Corner Mounts (Photo Album Tabs) */
+.vision-card[data-vstyle="corners"]::before { display: none; }
+.vision-card[data-vstyle="corners"] {
+  border-radius: 2px;
+  box-shadow: 0 3px 10px rgba(31, 30, 28, 0.08);
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 78%, transparent) 12px, transparent 12.5px),
+    linear-gradient(225deg, color-mix(in srgb, var(--accent) 78%, transparent) 12px, transparent 12.5px),
+    linear-gradient(45deg,  color-mix(in srgb, var(--accent) 78%, transparent) 12px, transparent 12.5px),
+    linear-gradient(315deg, color-mix(in srgb, var(--accent) 78%, transparent) 12px, transparent 12.5px);
+  background-position: top left, top right, bottom left, bottom right;
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
 }
 
-/* Custom Tape / Pin Accent Colors */
-.vision-card[data-vtape="kraft"]::before { background: rgba(199, 168, 130, 0.72); border-color: rgba(140, 90, 43, 0.45); }
-.vision-card[data-vtape="gold"]::before  { background: rgba(226, 178, 72, 0.65);  border-color: rgba(184, 115, 20, 0.45); }
-.vision-card[data-vtape="sage"]::before  { background: rgba(116, 165, 132, 0.55); border-color: rgba(63, 106, 78, 0.45); }
-.vision-card[data-vtape="slate"]::before { background: rgba(75, 105, 148, 0.55);  border-color: rgba(43, 76, 126, 0.45); }
-.vision-card[data-vtape="blush"]::before { background: rgba(224, 146, 138, 0.60); border-color: rgba(184, 75, 65, 0.45); }
-.vision-card[data-vstyle="pin"][data-vtape="kraft"]::before { background: radial-gradient(circle at 35% 35%, #E3C7A3, #8C5A2B 65%, #523214 100%); }
-.vision-card[data-vstyle="pin"][data-vtape="gold"]::before  { background: radial-gradient(circle at 35% 35%, #FCE29A, #B87314 65%, #6E4207 100%); }
-.vision-card[data-vstyle="pin"][data-vtape="sage"]::before  { background: radial-gradient(circle at 35% 35%, #A7D4B6, #3F6A4E 65%, #203A29 100%); }
-.vision-card[data-vstyle="pin"][data-vtape="slate"]::before { background: radial-gradient(circle at 35% 35%, #9BBCE8, #2B4C7E 65%, #162A4A 100%); }
-.vision-card[data-vstyle="pin"][data-vtape="blush"]::before { background: radial-gradient(circle at 35% 35%, #F7C2BC, #C46A61 65%, #75342E 100%); }
+/* 2. Binder Clip / Metal Tab */
+.vision-card[data-vstyle="clip"]::before {
+  width: 34px; height: 14px; top: -10px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #524E49 0%, #2C2926 100%);
+  border: 1.5px solid #8A847C;
+  box-shadow: 0 2px 4px rgba(0,0,0,.28), inset 0 2px 0 rgba(255,255,255,.25);
+  transform: translateX(-50%);
+}
 
-/* Photo Aspect Ratios & Fit/Crop */
-.vision-img-wrap[data-ratio="1:1"]  { aspect-ratio: 1 / 1 !important; }
-.vision-img-wrap[data-ratio="3:4"]  { aspect-ratio: 3 / 4 !important; }
-.vision-img-wrap[data-ratio="16:9"] { aspect-ratio: 16 / 9 !important; }
-.vision-img-wrap[data-fit="top"] img     { object-position: center top; }
-.vision-img-wrap[data-fit="bottom"] img  { object-position: center bottom; }
-.vision-img-wrap[data-fit="contain"] img { object-fit: contain; background: var(--surface-2); }
+/* 3. Index Card (Ruled + Top Red/Accent Margin Line) */
+.vision-card[data-vstyle="index"]::before { display: none; }
+.vision-card[data-vstyle="index"] {
+  border-radius: 3px;
+  border-top: 3px solid var(--accent);
+  background-image:
+    linear-gradient(to bottom, transparent 22px, color-mix(in srgb, var(--accent) 32%, transparent) 22px, color-mix(in srgb, var(--accent) 32%, transparent) 23.5px, transparent 23.5px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 23px, color-mix(in srgb, var(--border) 55%, transparent) 23px, color-mix(in srgb, var(--border) 55%, transparent) 24px);
+}
 
-/* Card Title Font Styles */
-.vision-card[data-vfont="sans"] .vision-title   { font-family: var(--font-sans); }
-.vision-card[data-vfont="mono"] .vision-title   { font-family: var(--font-mono); font-size: 14px; }
-.vision-card[data-vfont="italic"] .vision-title { font-family: var(--font-serif); font-style: italic; }
+/* 4. Postage Stamp (Perforated Border + Inner Dashed Rule) */
+.vision-card[data-vstyle="stamp"]::before { display: none; }
+.vision-card[data-vstyle="stamp"] {
+  border-radius: 2px;
+  border: 3px dotted var(--v-stroke, var(--border));
+  box-shadow: inset 0 0 0 4px var(--v-bg, var(--surface)), inset 0 0 0 5px color-mix(in srgb, var(--accent) 38%, transparent), 0 4px 12px rgba(31,30,28,.08);
+  padding: 16px 15px 14px;
+}
 
-/* Minimal Photo-First Card Mode */
-.vision-card.is-minimal .vision-meta-tags { display: none; }
+/* 5. Gallery Mat (Museum Double-Line Frame) */
+.vision-card[data-vstyle="gallery"]::before { display: none; }
+.vision-card[data-vstyle="gallery"] {
+  border-radius: 2px;
+  border: 1.5px solid var(--text);
+  box-shadow: inset 0 0 0 4px var(--v-bg, var(--surface)), inset 0 0 0 5px color-mix(in srgb, var(--text) 35%, transparent), 0 5px 14px rgba(31,30,28,.09);
+  padding: 17px 16px 15px;
+}
+
+/* 6. Diagonal Corner Tape (Scrapbook) */
+.vision-card[data-vstyle="corner-tape"]::before {
+  left: 16px; top: -6px; width: 46px; height: 14px;
+  transform: rotate(-28deg);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
 @media (min-width: 640px) {
   .vision-card.is-wide {
     grid-column: span 2;
@@ -2031,11 +2060,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <option value="linen">Surface: Soft Linen</option>
             <option value="dark">Surface: Dark Desk</option>
           </select>
-          <select id="vision-cols-select" class="select" style="padding:4px 8px;font-size:11.5px;font-weight:600;" title="Board columns">
-            <option value="auto">Cols: Auto</option>
-            <option value="2">Cols: 2</option>
-            <option value="3">Cols: 3</option>
-          </select>
           <button type="button" class="btn xs sec" id="btn-vis-shuffle-angles" title="Give cards a natural hand-pinned tilt">&#9861; Tilt Board</button>
           <button type="button" class="btn xs" id="btn-vis-straighten" title="Snap all cards straight (0°)">Straighten</button>
         </div>
@@ -2498,6 +2522,12 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
             <option value="tape">Washi Tape Top</option>
             <option value="polaroid">Polaroid Frame</option>
             <option value="pin">Pushpin Tack</option>
+            <option value="corners">Photo Corner Mounts</option>
+            <option value="clip">Binder Clip</option>
+            <option value="index">Ruled Index Card</option>
+            <option value="stamp">Postage Stamp</option>
+            <option value="gallery">Gallery Double Frame</option>
+            <option value="corner-tape">Diagonal Corner Tape</option>
             <option value="clean">Clean Hairline</option>
           </select>
         </div>
@@ -2509,51 +2539,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           </select>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div>
-          <label style="font-size:12px;font-weight:700;">Tape / Pin Color</label>
-          <select id="vis-tape-color" class="select" style="width:100%;margin-top:4px;">
-            <option value="accent">Theme Accent</option>
-            <option value="kraft">Kraft Paper</option>
-            <option value="gold">Warm Gold</option>
-            <option value="sage">Sage Green</option>
-            <option value="slate">Indigo Slate</option>
-            <option value="blush">Dusty Blush</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:700;">Title Font</label>
-          <select id="vis-font" class="select" style="width:100%;margin-top:4px;">
-            <option value="serif">Editorial Serif</option>
-            <option value="italic">Italic Serif</option>
-            <option value="sans">Clean Sans</option>
-            <option value="mono">Typewriter Mono</option>
-          </select>
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div>
-          <label style="font-size:12px;font-weight:700;">Photo Shape</label>
-          <select id="vis-ratio" class="select" style="width:100%;margin-top:4px;">
-            <option value="4:3">4:3 Classic</option>
-            <option value="1:1">1:1 Square</option>
-            <option value="16:9">16:9 Wide</option>
-            <option value="3:4">3:4 Portrait</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:700;">Photo Crop / Fit</label>
-          <select id="vis-fit" class="select" style="width:100%;margin-top:4px;">
-            <option value="center">Fill (Center)</option>
-            <option value="top">Fill (Top / Faces)</option>
-            <option value="bottom">Fill (Bottom)</option>
-            <option value="contain">Fit Full Photo</option>
-          </select>
-        </div>
-      </div>
-      <label style="font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;">
-        <input type="checkbox" id="vis-minimal"> Minimal Aesthetic Mode (hide category &amp; quarter tags)
-      </label>
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <label style="font-size:12px;font-weight:700;">Card Angle / Tilt</label>
@@ -2596,7 +2581,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
 <div class="modal-backdrop" id="modal-welcome">
   <div class="modal" style="max-width:480px;">
     <div class="modal-head">
-      <h2>Welcome to Hibi Techo v2.4</h2>
+      <h2>Welcome to Hibi Techo v2.5</h2>
       <button class="btn sm" data-close="modal-welcome">&times;</button>
     </div>
     <div class="modal-body" style="font-size:13.5px;">
@@ -3709,11 +3694,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     if (bdSel) bdSel.value = bd;
     const bdWrap = document.getElementById("vision-board-wrap");
     if (bdWrap) bdWrap.setAttribute("data-backdrop", bd);
-    const cols = v.cols || "auto";
-    const colsSel = document.getElementById("vision-cols-select");
-    if (colsSel) colsSel.value = cols;
-    const vGridEl = document.getElementById("vision-board-grid");
-    if (vGridEl) vGridEl.setAttribute("data-cols", cols);
+
 
     const items = v.items || [];
     const doneCount = items.filter(x => x.achieved).length;
@@ -3743,11 +3724,6 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
       const placeholder = unitStr ? `Add ${unitStr.replace(/ies$/i, "y").replace(/s$/i, "")}...` : "Add milestone...";
       const angle = Number(it.angle) || 0;
       const vstyle = it.style || "tape";
-      const vtape = it.tapeColor || "accent";
-      const vfont = it.font || "serif";
-      const vratio = it.ratio || "4:3";
-      const vfit = it.fit || "center";
-      const isMin = Boolean(it.minimal);
       const isWide = it.size === "wide";
 
       const progHtml = target > 0 ? `
@@ -3772,8 +3748,8 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         </div>` : "";
 
       return `
-      <div class="vision-card ${it.achieved ? "achieved" : ""} ${isWide ? "is-wide" : ""} ${isMin ? "is-minimal" : ""}" data-vtint="${it.tint || "auto"}" data-vstyle="${vstyle}" data-vtape="${vtape}" data-vfont="${vfont}" style="--v-rot:${angle}deg;">
-        ${it.img ? `<div class="vision-img-wrap" data-ratio="${vratio}" data-fit="${vfit}"><img src="${it.img}" alt="${it.title}">${it.achieved ? `<span class="vision-done-seal">ACHIEVED</span>` : ""}</div>`
+      <div class="vision-card ${it.achieved ? "achieved" : ""} ${isWide ? "is-wide" : ""}" data-vtint="${it.tint || "auto"}" data-vstyle="${vstyle}" style="--v-rot:${angle}deg;">
+        ${it.img ? `<div class="vision-img-wrap"><img src="${it.img}" alt="${it.title}">${it.achieved ? `<span class="vision-done-seal">ACHIEVED</span>` : ""}</div>`
                  : (it.achieved ? `<span class="tag-pill core" style="align-self:flex-start;">&#10003; ACHIEVED</span>` : "")}
         <h3 class="vision-title">${it.title}</h3>
         ${it.note ? `<p class="vision-note">${it.note}</p>` : ""}
@@ -4106,10 +4082,28 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
           if (it.achieved) s += `0.78 0.29 0.19 RG 1.3 w ${x} ${y} ${colW} ${cardH} re S\n`;
           else s += `${tint.stroke} RG 0.8 w ${x} ${y} ${colW} ${cardH} re S\n`;
 
-          // Top decor (Washi tape or Pushpin)
+          // Card Style Decor in PDF
           if (vstyle === "tape" || vstyle === "polaroid") {
             s += `0.89 0.73 0.68 rg ${(cx - 26).toFixed(1)} ${(y + cardH - 5).toFixed(1)} 52 10 re f\n`;
             s += `0.78 0.29 0.19 RG 0.5 w ${(cx - 26).toFixed(1)} ${(y + cardH - 5).toFixed(1)} 52 10 re S\n`;
+          } else if (vstyle === "corner-tape") {
+            s += `0.89 0.73 0.68 rg ${(x + 6).toFixed(1)} ${(y + cardH - 5).toFixed(1)} 40 9 re f\n`;
+            s += `0.78 0.29 0.19 RG 0.5 w ${(x + 6).toFixed(1)} ${(y + cardH - 5).toFixed(1)} 40 9 re S\n`;
+          } else if (vstyle === "clip") {
+            s += `0.24 0.22 0.20 rg 0.55 0.52 0.48 RG 0.8 w ${(cx - 16).toFixed(1)} ${(y + cardH - 4).toFixed(1)} 32 10 re B\n`;
+          } else if (vstyle === "corners") {
+            const cm = 11;
+            s += `0.78 0.29 0.19 rg `;
+            s += `${x} ${y + cardH} m ${x + cm} ${y + cardH} l ${x} ${y + cardH - cm} l h f `;
+            s += `${x + colW} ${y + cardH} m ${x + colW - cm} ${y + cardH} l ${x + colW} ${y + cardH - cm} l h f `;
+            s += `${x} ${y} m ${x + cm} ${y} l ${x} ${y + cm} l h f `;
+            s += `${x + colW} ${y} m ${x + colW - cm} ${y} l ${x + colW} ${y + cm} l h f\n`;
+          } else if (vstyle === "index") {
+            s += `0.78 0.29 0.19 rg ${x} ${(y + cardH - 3).toFixed(1)} ${colW} 3 re f\n`;
+            s += `0.86 0.83 0.78 RG 0.35 w\n`;
+            for (let ly = y + 20; ly < y + cardH - 12; ly += 16) s += `${x + 6} ${ly} m ${x + colW - 6} ${ly} l S\n`;
+          } else if (vstyle === "gallery" || vstyle === "stamp") {
+            s += `${vstyle === "gallery" ? "0.22 0.20 0.18" : "0.78 0.29 0.19"} RG 0.6 w ${x + 4} ${y + 4} ${colW - 8} ${cardH - 8} re S\n`;
           } else if (vstyle === "pin") {
             const pr = 5.5, pk = pr * 0.55228, px = cx, py = y + cardH;
             s += `0.78 0.29 0.19 rg 1 1 1 RG 0.6 w ` +
@@ -5150,11 +5144,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         document.getElementById("vis-unit").value = item.unit || "";
         document.getElementById("vis-style").value = item.style || "tape";
         document.getElementById("vis-size").value = item.size || "normal";
-        document.getElementById("vis-tape-color").value = item.tapeColor || "accent";
-        document.getElementById("vis-font").value = item.font || "serif";
-        document.getElementById("vis-ratio").value = item.ratio || "4:3";
-        document.getElementById("vis-fit").value = item.fit || "center";
-        document.getElementById("vis-minimal").checked = Boolean(item.minimal);
+
         const ang = Number(item.angle) || 0;
         document.getElementById("vis-angle").value = String(ang);
         document.getElementById("vis-angle-val").textContent = `${ang > 0 ? "+" : ""}${ang}°`;
@@ -5171,11 +5161,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         document.getElementById("vis-unit").value = "";
         document.getElementById("vis-style").value = "tape";
         document.getElementById("vis-size").value = "normal";
-        document.getElementById("vis-tape-color").value = "accent";
-        document.getElementById("vis-font").value = "serif";
-        document.getElementById("vis-ratio").value = "4:3";
-        document.getElementById("vis-fit").value = "center";
-        document.getElementById("vis-minimal").checked = false;
+
         document.getElementById("vis-angle").value = "0";
         document.getElementById("vis-angle-val").textContent = "0°";
         draftVisionTint = "cream";
@@ -5195,9 +5181,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
     document.getElementById("vision-backdrop-select").addEventListener("change", e => {
       state.vision2027.backdrop = e.target.value; saveState(true); renderVisionBoard();
     });
-    document.getElementById("vision-cols-select").addEventListener("change", e => {
-      state.vision2027.cols = e.target.value; saveState(true); renderVisionBoard();
-    });
+
     document.getElementById("vis-angle").addEventListener("input", e => {
       const a = parseInt(e.target.value, 10) || 0;
       document.getElementById("vis-angle-val").textContent = `${a > 0 ? "+" : ""}${a}°`;
@@ -5276,11 +5260,7 @@ button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-
         unit: document.getElementById("vis-unit").value.trim(),
         style: document.getElementById("vis-style").value || "tape",
         size: document.getElementById("vis-size").value || "normal",
-        tapeColor: document.getElementById("vis-tape-color").value || "accent",
-        font: document.getElementById("vis-font").value || "serif",
-        ratio: document.getElementById("vis-ratio").value || "4:3",
-        fit: document.getElementById("vis-fit").value || "center",
-        minimal: document.getElementById("vis-minimal").checked,
+
         angle: parseInt(document.getElementById("vis-angle").value, 10) || 0,
         tint: draftVisionTint,
         img: draftVisionImg
